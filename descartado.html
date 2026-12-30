@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descartado y fuera de alcance · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Esta página reúne lo que el equipo decidió no hacer, lo que quedó fuera del alcance de una versión y lo que está en pausa. Los pendientes activos viven en pendientes.md y el backlog de…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/descartado.html">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <img src="assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="descartado.html" aria-current="page"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Fuera de alcance y pausas</p>
+    <h1>Descartado y fuera de alcance</h1>
+    <p class="page-sub">Fuente: <code>docs/descartado.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#descartado-definitivo">Descartado definitivo</a></li><li><a href="#retirado">Retirado</a></li><li><a href="#en-pausa-no-descartado">En pausa, no descartado</a></li></ul></nav><article class="prose">
+<p>Esta página reúne lo que el equipo decidió no hacer, lo que quedó fuera del alcance de una versión y lo que está en pausa. Los pendientes activos viven en <a href="pendientes.html"><code>pendientes.md</code></a> y el backlog de comodidad en <a href="docs/qol.html"><code>QoL.md</code></a>.</p>
+<h2 id="descartado-definitivo">Descartado definitivo</h2>
+<ul><li><strong>Registro de pitcheo lanzamiento por lanzamiento (T-44).</strong> No se registran lanzamientos individuales ni se usa <code>game_pitches</code>. El conteo de bolas y strikes solo se guarda al sustituir un bateador para aplicar 9.15(b). Fuente: <a href="pendientes.html"><code>docs/pendientes.md</code></a> y <a href="docs/qol.html"><code>QoL.md</code></a>.</li><li><strong>Statcast y métricas de tracking.</strong> No se capturan velocidad de salida, ángulo de salida, spin ni datos de seguimiento. La pestaña Statcast queda fuera de Prensa. Fuente: <a href="adr/0027-estadisticas-prensa-estilo-mlb.html">ADR 0027</a>.</li><li><strong>“Todos batean” con orden variable.</strong> El scorer soporta lineups de 9 con DH/EH y bateadores extra 1..5; no hay orden variable ni entradas tardías. Fuente: <a href="pendientes.html"><code>docs/pendientes.md</code></a> y <a href="docs/qol.html"><code>QoL.md</code></a>.</li><li><strong>Reingreso general de jugadores.</strong> La regla MLB 5.10(d) no lo permite. Solo existe la política de torneo <code>allow_reentry</code>, limitada a lesión y una vez; <code>strict</code> es el comportamiento por defecto. Fuente: <a href="pendientes.html"><code>docs/pendientes.md</code></a>.</li><li><strong>Protestas.</strong> No se registran protestas (7.04). Fuente: <a href="pendientes.html"><code>docs/pendientes.md</code></a>.</li><li><strong>Doble cambio completo de 5.11.</strong> Queda bloqueado a propósito, igual que en la versión legacy. Fuente: <a href="pendientes.html"><code>docs/pendientes.md</code></a>.</li><li><strong>Tema claro.</strong> La webapp, el sitio de Prensa y el lanzador usan solo Dark Mode. Fuente: <a href="adr/0023-dark-mode-unico-y-tipografia-local.html">ADR 0023</a>.</li><li><strong>Más pestañas o modales en el modal de sincronización.</strong> La sincronización pendiente → confirmar → enviar → fusionar se mantiene con la estructura actual. Fuente: <a href="docs/qol.html"><code>QoL.md</code></a>.</li></ul>
+<h2 id="retirado">Retirado</h2>
+<ul><li><strong>Exportación HTML/PDF del Post-Game.</strong> Se retiró en la versión 1.2.8. Compartir estadísticas queda para una implementación futura. Fuente: <a href="pendientes.html"><code>docs/pendientes.md</code></a>.</li><li><strong>Publicación pública de la webapp y del sitio de Prensa.</strong> La versión hosteada queda privada hasta implementar autenticación, autorización y seguridad. El sitio de Prensa actual es solo lectura y se publica aparte desde <code>web/</code>. Fuente: <a href="https://github.com/Enddox/ExcessScorer/blob/main/AGENTS.md"><code>AGENTS.md</code></a> y <a href="pendientes.html"><code>docs/pendientes.md</code></a>.</li></ul>
+<h2 id="en-pausa-no-descartado">En pausa, no descartado</h2>
+<ul><li><strong>Juego móvil completo de siete entradas.</strong> El E2E móvil cubre turnos, sustituciones, correcciones, DH/EH, bloqueos, walk-off y cierre; falta un juego completo a ≤768 px. Está en pausa por la decisión desktop primero. Fuente: <a href="adr/0003-desktop-primero.html">ADR 0003</a> y <a href="pendientes.html"><code>docs/pendientes.md</code></a>.</li><li><strong>Prueba manual con lector de pantalla.</strong> Axe y teclado están cubiertos; falta la prueba con NVDA o VoiceOver. También queda en pausa por <a href="adr/0003-desktop-primero.html">ADR 0003</a>.</li><li><strong>Autenticación y roles públicos.</strong> Están en la checklist de transición a público; no son una mejora de comodidad. Fuente: <a href="pendientes.html"><code>docs/pendientes.md</code></a>.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/descartado.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/descartado.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="pendientes.html">Pendientes</a>
+      <a href="changelogs/index.html">Changelogs</a>
+      <a href="releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excess Scorer 2.0 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Scorer de béisbol para torneos: anotación de juegos, rosters, estadísticas, playoffs y sincronización entre dispositivos. App local-first en React: Dexie es la copia de trabajo y Supabase…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/readme.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Excess Scorer 2.0</h1>
+    <p class="page-sub">Fuente: <code>README.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#stack">Stack</a></li><li><a href="#estructura">Estructura</a></li><li><a href="#documentación">Documentación</a></li><li><a href="#funcionalidad">Funcionalidad</a></li><li><a href="#desarrollo">Desarrollo</a><ul><li><a href="#sitio-de-prensa">Sitio de prensa</a></li></ul></li><li><a href="#datos-y-sincronización">Datos y sincronización</a></li><li><a href="#deploy">Deploy</a></li></ul></nav><article class="prose">
+<p>Scorer de béisbol para torneos: anotación de juegos, rosters, estadísticas, playoffs y sincronización entre dispositivos. App local-first en React: <strong>Dexie</strong> es la copia de trabajo y <strong>Supabase</strong> es Main.</p>
+<p>La versión anterior (vanilla) quedó archivada en la rama <code>legacy-vanilla</code>.</p>
+<p>Versiones actuales: webapp/scorer 2.8.0, sitio de prensa 2.15.0 y lanzador de escritorio 2.12.0.</p>
+<h2 id="stack">Stack</h2>
+<ul><li>React 19 + TypeScript</li><li>Vite</li><li>Tailwind CSS 4</li><li>TanStack Query</li><li>Supabase JS</li><li>Dexie (IndexedDB)</li></ul>
+<h2 id="estructura">Estructura</h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Ruta</th><th class="align-left">Propósito</th></tr></thead><tbody><tr><td class="align-left"><code>src/pages/</code></td><td class="align-left">Vistas: Dashboard, Categorías, Torneos, Equipos, Jugadores, Juegos, Estadísticas, Sincronización, Configuración y el scorer</td></tr><tr><td class="align-left"><code>src/engines/</code></td><td class="align-left">Motores de dominio en TypeScript: scoring, stats, decisiones, cierre y playoffs</td></tr><tr><td class="align-left"><code>src/sync/</code></td><td class="align-left">Motor local-first portado: <code>db</code>, <code>repo</code>, <code>git</code> y <code>sync</code></td></tr><tr><td class="align-left"><code>src/data/</code></td><td class="align-left">Núcleo local, adaptador de estadísticas y capa de escritura</td></tr><tr><td class="align-left"><code>public/</code></td><td class="align-left">Manifest, Service Worker y favicon</td></tr><tr><td class="align-left"><code>web/</code></td><td class="align-left">Sitio de prensa independiente (React + Vite, solo lectura)</td></tr><tr><td class="align-left"><code>launcher/</code></td><td class="align-left">Lanzador de escritorio en Rust con WebView2 embebido para App y Prensa (Windows x86 universal, ventana con pestañas, bandeja y autoactualización)</td></tr><tr><td class="align-left"><code>supabase_schema.sql</code></td><td class="align-left">Esquema de la base, funciones y sync</td></tr><tr><td class="align-left"><code>docs/adr/</code></td><td class="align-left">Decisiones de arquitectura</td></tr><tr><td class="align-left"><code>GLOSSARY.md</code></td><td class="align-left">Vocabulario del dominio</td></tr></tbody></table></div>
+<h2 id="documentación">Documentación</h2>
+<ul><li><a href="guia-sincronizacion.html">Guía de sincronización</a>: cómo confirmar, enviar, traer y fusionar cambios, y dónde ver el detalle de cada uno.</li><li><a href="offline-first.html">Modelo offline-first</a>: arquitectura, tablas y funciones de sincronización.</li><li><a href="glossary.html">Glosario</a>: vocabulario del dominio.</li><li><a href="https://github.com/Enddox/ExcessScorer/tree/main/docs/adr">Decisiones de arquitectura</a>: ADRs del proyecto.</li><li><a href="../pendientes.html">Pendientes</a>: tareas abiertas y QA por release.</li><li><a href="../changelogs/index.html">Changelogs</a>: cambios por versión de la webapp, del sitio de prensa y del lanzador.</li><li><a href="https://github.com/Enddox/ExcessScorer/blob/main/launcher/README.md">Lanzador de escritorio</a>: compilación, ventana WebView2 con pestañas, bandeja y pruebas del <code>.exe</code> único.</li></ul>
+<h2 id="funcionalidad">Funcionalidad</h2>
+<ul><li><strong>Dashboard</strong>: resumen del torneo y actividad reciente.</li><li><strong>CRUD</strong> completo de categorías, torneos, equipos, jugadores y juegos.</li><li><strong>Roster por torneo</strong>: alta y baja, dorsal y posición en línea.</li><li><strong>Estadísticas</strong>: bateo, picheo, fildeo y posiciones, con filtros.</li><li><strong>Playoffs</strong>: clasificación, cruces y generación de semifinales y final.</li><li><strong>Pre-Game</strong>: alineaciones, DH, EH, validación y arranque; corrección del lineup con el juego en curso.</li><li><strong>In-Game</strong>: jugadas con avances automáticos, corridos, fildeo, sustituciones, decisiones en vivo, probabilidad de victoria, WPA por jugada, MVP provisional, notas, anulación y edición con recálculo, tiempo cumplido y cierre.</li><li><strong>Resumen</strong>: line score, probabilidad de victoria, WPA por jugada, MVP del juego, decisiones de picheo con corrección oficial y box score.</li><li><strong>Sincronización</strong>: confirmar, enviar, traer, fusionar, conflictos, historial, deshacer y restaurar. Etiquetas en español con el término inglés en tooltip accesible.</li><li><strong>Respaldos</strong>: exportación JSON e importación JSON/ZIP sobre la copia local.</li><li><strong>Apariencia</strong>: Dark Mode único con el lenguaje visual de Prensa (Barlow/Barlow Condensed, paleta oscura, paneles y tablas densas) y tipografía personalizada importable (.ttf, .otf, .woff y .woff2) guardada solo en el navegador.</li><li><strong>Offline y PWA</strong>: el shell queda cacheado y las escrituras van a la cola local.</li></ul>
+<h2 id="desarrollo">Desarrollo</h2>
+<pre><code class="language-bash">npm install
+npm run dev        # http://localhost:5174/
+npm run typecheck
+npm test           # Vitest: motores y utilidades
+npm run test:e2e   # Playwright: smoke de la app en Chromium
+npm run verify     # typecheck + tests + E2E + build
+npm run build</code></pre>
+<p>Después de cambios en configuración de Vite o TypeScript, usar <code>npm run dev:clean</code> para evitar un grafo de módulos viejo.</p>
+<p>En Windows, <code>start.bat</code> levanta el servidor en la LAN (<code>0.0.0.0:5174</code>), muestra las IPv4 del equipo y abre la app. Si el puerto ya está ocupado por un Vite del proyecto, lo reinicia; si lo ocupa otro programa, avisa y no lo toca. Desde otro equipo, entrá con <code>http://IP_DEL_DESKTOP:5174/</code>.</p>
+<p>Los E2E viven en <code>e2e/</code> con extensión <code>.e2e.ts</code> para que Vitest no los recoja. La primera vez hay que instalar el navegador con <code>npx playwright install chromium</code>.</p>
+<p>El conflicto real entre dos instalaciones es opt-in porque escribe en Main:</p>
+<pre><code class="language-powershell">$env:E2E_SYNC='1'
+npx playwright test e2e/conflicts.opt-in.e2e.ts --project=chromium</code></pre>
+<p>Crea un jugador temporal, provoca el conflicto y lo elimina al terminar. El procedimiento manual está en <a href="qa-conflictos.html"><code>docs/qa-conflictos.md</code></a>.</p>
+<h3 id="sitio-de-prensa">Sitio de prensa</h3>
+<pre><code class="language-bash">cd web
+npm install
+npm run dev        # http://localhost:5173/</code></pre>
+<h2 id="datos-y-sincronización">Datos y sincronización</h2>
+<ul><li>Toda escritura pasa por <code>src/sync/repo.js</code>; nunca escribir directo a Supabase.</li><li><code>Main</code> es el estado compartido; cada instalación tiene su rama.</li><li>Las vistas leen de Dexie; una jugada pendiente aparece de inmediato en el marcador y el resumen.</li><li>El esquema vive en <code>supabase_schema.sql</code>; los triggers y funciones <code>sync_*</code>/<code>git_*</code> son parte del motor.</li></ul>
+<h2 id="deploy">Deploy</h2>
+<p>Sitio estático sin build en el servidor: <code>npm run build</code> y publicar <code>dist/</code>. El sitio de prensa se publica por separado desde <code>web/</code>.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/README.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/README.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

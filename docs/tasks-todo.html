@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todo: DP/TP por jugada continua · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Plan: tasks/plan.md">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/tasks-todo.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Todo: DP/TP por jugada continua</h1>
+    <p class="page-sub">Fuente: <code>tasks/todo.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#fase-1-esquema-y-dominio">Fase 1: Esquema y dominio</a></li><li><a href="#checkpoint-1">Checkpoint 1</a></li><li><a href="#fase-2-creación-y-vínculo">Fase 2: Creación y vínculo</a></li><li><a href="#checkpoint-2">Checkpoint 2</a></li><li><a href="#fase-3-motor">Fase 3: Motor</a></li><li><a href="#checkpoint-3">Checkpoint 3</a></li><li><a href="#fase-4-sitio-de-prensa">Fase 4: Sitio de prensa</a></li><li><a href="#checkpoint-4">Checkpoint 4</a></li><li><a href="#fase-5-ui-documentación-y-cierre">Fase 5: UI, documentación y cierre</a></li></ul></nav><article class="prose">
+<p>Plan: <code>tasks/plan.md</code></p>
+<h2 id="fase-1-esquema-y-dominio">Fase 1: Esquema y dominio</h2>
+<ul><li class="task"><input type="checkbox" disabled> Tarea 1: Migración de esquema (<code>play_id</code>, <code>out_index</code>, índice, backfill).</li><li class="task"><input type="checkbox" disabled> Tarea 2: Tipos y helpers de jugada (<code>playGroups</code>, <code>defaultDpKind</code>, pruebas).</li></ul>
+<h2 id="checkpoint-1">Checkpoint 1</h2>
+<ul><li class="task"><input type="checkbox" disabled> Migración aplicada, sin <code>play_id</code> nulos.</li><li class="task"><input type="checkbox" disabled> <code>npm run typecheck</code> y unitarias pasan.</li></ul>
+<h2 id="fase-2-creación-y-vínculo">Fase 2: Creación y vínculo</h2>
+<ul><li class="task"><input type="checkbox" disabled> Tarea 3: <code>play_id</code> en todos los eventos.</li><li class="task"><input type="checkbox" disabled> Tarea 4: Checkbox “Continúa la jugada anterior” + PBP.</li></ul>
+<h2 id="checkpoint-2">Checkpoint 2</h2>
+<ul><li class="task"><input type="checkbox" disabled> K + PO vinculado comparte <code>play_id</code>.</li><li class="task"><input type="checkbox" disabled> PBP muestra la continuación.</li></ul>
+<h2 id="fase-3-motor">Fase 3: Motor</h2>
+<ul><li class="task"><input type="checkbox" disabled> Tarea 5: Crédito DP/TP por grupo.</li><li class="task"><input type="checkbox" disabled> Tarea 6: RBI fiel a 9.04(b)(1) + RBI por corredor.</li><li class="task"><input type="checkbox" disabled> Tarea 7: 5.08(a) entre eventos.</li></ul>
+<h2 id="checkpoint-3">Checkpoint 3</h2>
+<ul><li class="task"><input type="checkbox" disabled> Unitarias de DP/TP, RBI y 5.08 pasan.</li><li class="task"><input type="checkbox" disabled> <code>computeState</code> y <code>stats</code> coinciden en carreras.</li></ul>
+<h2 id="fase-4-sitio-de-prensa">Fase 4: Sitio de prensa</h2>
+<ul><li class="task"><input type="checkbox" disabled> Tarea 8: Espejo en <code>web/</code>.</li></ul>
+<h2 id="checkpoint-4">Checkpoint 4</h2>
+<ul><li class="task"><input type="checkbox" disabled> <code>web</code> typecheck, tests y build pasan.</li><li class="task"><input type="checkbox" disabled> <code>npm run verify</code> pasa.</li></ul>
+<h2 id="fase-5-ui-documentación-y-cierre">Fase 5: UI, documentación y cierre</h2>
+<ul><li class="task"><input type="checkbox" disabled> Tarea 9: Selector <code>out_index</code> en errores.</li><li class="task"><input type="checkbox" disabled> Tarea 10: ADR, glosario, docs y versión.</li><li class="task"><input type="checkbox" disabled> E2E nuevos: K+PO, apelación, error entre/después, DP de fly con RBI.</li><li class="task"><input type="checkbox" disabled> Commit y push.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/tasks/todo.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/tasks/todo.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

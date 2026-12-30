@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog v2.5.0 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Cambio de pitcher desde el paso 2 (#1). El diálogo Sustitución del paso 2 ofrece también Cambio defensivo, así que permite sacar al pitcher antes de que venga el siguiente bateador. Se…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/changelogs/webapp/v2.5.0.html">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <img src="../../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../../changelogs/index.html" aria-current="page"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Changelog · Webapp / scorer</p>
+    <h1>Changelog v2.5.0</h1>
+    <p class="page-sub">Fuente: <code>changelogs/webapp/v2.5.0.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<ul><li>Fecha: 2026-12-18</li><li>Componente: webapp y scorer</li><li>Versión: 2.5.0 (<code>APP_VERSION</code> en <code>src/config.ts</code>)</li><li>Rama: <code>main</code></li></ul>
+<h2 id="reporte-de-uso-sustituciones-secuencia-del-out-y-exe-portátil">Reporte de uso: sustituciones, secuencia del out y .exe portátil</h2>
+<ul><li><strong>Cambio de pitcher desde el paso 2 (#1).</strong> El diálogo <strong>Sustitución</strong> del paso 2 ofrece también <strong>Cambio defensivo</strong>, así que permite sacar al pitcher antes de que venga el siguiente bateador. Se mantienen las validaciones de mínimo de tres bateadores (5.10(g)), DH y disponibilidad del roster. El editor de turno usa el mismo diálogo mixto y el paso 2 actualizó su texto de ayuda.</li><li><strong>Secuencia del out del bateador desde ¿Dónde cayó? (#2).</strong> En los resultados de contacto con lugar elegido (OUT, GO, FO, LO, POP, FOUL, DP, TP, SAC y SF), la secuencia inicial del out del bateador arranca con el número del fielder de esa posición (RF = 9) y deriva su putout, sin <code>W-PUTOUT-MISSING</code>. El scorer puede editar la secuencia para completar la jugada real (por ejemplo, <code>9-3</code>). Los outs de corredores no cambian.</li><li><strong>Foco automático en la secuencia (#3).</strong> Al abrir <strong>Secuencia del out</strong>, el campo recibe el foco en el Paso 4 y en <strong>Jugada de corredor / Apelación</strong>, incluida la apertura automática cuando el out todavía no tiene secuencia.</li><li><strong>Autoactualización del .exe portátil (#4).</strong> Los ejecutables ahora se llaman <code>ExcessScorer-64bits-2.7.0.exe</code>, <code>ExcessScorer-32bits-2.7.0.exe</code> y sus equivalentes <code>ExcessScorer-Prensa-*</code>. Al abrir consultan los releases del repositorio público <code>Enddox/ExcessScorer-Updates</code> con un timeout corto; si hay una versión mayor descargan su <code>.exe</code> suelto, inician la versión nueva y borran la anterior. Si no hay internet o la actualización falla, abren la versión actual. El paquete 2.7.0 combina app 2.5.0 y prensa 2.9.0; los mismos assets se publican en <code>Enddox/ExcessScorer</code> para la descarga manual.</li><li><strong>Pruebas:</strong> se agregaron pruebas unitarias de <code>defaultSequenceFor</code> y <code>defaultOutSequences</code>, y el E2E <code>e2e/scorer-report-fixes.e2e.ts</code> cubre el cambio de pitcher en el paso 2, la secuencia <code>9</code> con putout del RF y el foco en ambos editores. Se actualizaron las pruebas del paso 2 que esperaban el diálogo anterior.</li></ul>
+<h3 id="verificación">Verificación</h3>
+<ul><li><code>npm run verify</code>: typecheck OK, 473 pruebas unitarias, 167 E2E aprobadas (113 skipped) y build OK.</li><li>Ejecutables 2.7.0 (x64 y x86): PE correcto, sirven la versión 2.5.0 y la actualización automática se probó contra el release v2.7.0.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/changelogs/webapp/v2.5.0.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/changelogs/webapp/v2.5.0.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../../pendientes.html">Pendientes</a>
+      <a href="../../changelogs/index.html">Changelogs</a>
+      <a href="../../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

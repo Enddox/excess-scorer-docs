@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excess Scorer · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Scorer de béisbol para torneos: anotación de juegos, rosters, estadísticas y sincronización entre instalaciones. Este glosario fija el vocabulario de sincronización y de versiones; la UI…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/glossary.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Excess Scorer</h1>
+    <p class="page-sub">Fuente: <code>GLOSSARY.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#sincronización">Sincronización</a></li><li><a href="#versiones">Versiones</a></li><li><a href="#juego">Juego</a></li><li><a href="#interfaz">Interfaz</a></li><li><a href="#modo-lvbp">Modo LVBP</a></li><li><a href="#estadísticas-de-fildeo">Estadísticas de fildeo</a></li><li><a href="#selección-de-torneo">Selección de torneo</a></li><li><a href="#portada-y-avisos-de-prensa">Portada y avisos de prensa</a></li><li><a href="#estadísticas-de-prensa">Estadísticas de prensa</a></li><li><a href="#probabilidad-de-victoria-wpa-y-mvp">Probabilidad de victoria, WPA y MVP</a></li><li><a href="#lanzador-de-escritorio">Lanzador de escritorio</a></li></ul></nav><article class="prose">
+<p>Scorer de béisbol para torneos: anotación de juegos, rosters, estadísticas y sincronización entre instalaciones. Este glosario fija el vocabulario de sincronización y de versiones; la UI usa el término en español y deja el inglés como referencia secundaria.</p>
+<h2 id="sincronización">Sincronización</h2>
+<p><strong>Main</strong>: Rama principal del servidor: el estado compartido y acordado de los datos. _Avoid_: master, producción, principal</p>
+<p><strong>Rama</strong>: Línea de cambios propia de una instalación, separada de Main hasta fusionarse. _Avoid_: branch, copia</p>
+<p><strong>Cola de cambios pendientes</strong> (outbox): Lista ordenada de escrituras locales que todavía no se confirmaron ni enviaron. _Avoid_: buffer, queue</p>
+<p><strong>Cambio pendiente</strong>: Escritura guardada en el equipo que aún no forma parte de un commit. _Avoid_: dirty, sin guardar</p>
+<p><strong>Confirmar</strong> (commit): Agrupar los cambios pendientes en un punto del historial de la rama. _Avoid_: guardar, commitear</p>
+<p><strong>Enviar</strong> (push): Subir los commits de la rama al servidor. _Avoid_: sincronizar, subir</p>
+<p><strong>Traer</strong> (pull): Descargar los cambios de Main y compararlos con los locales. _Avoid_: bajar, actualizar</p>
+<p><strong>Fusionar</strong> (merge): Integrar los cambios de la rama en Main resolviendo conflictos. _Avoid_: mergear, unir</p>
+<p><strong>Atrasado</strong> (behind): La rama todavía no tiene los últimos cambios de Main. _Avoid_: desactualizado, out-of-date</p>
+<p><strong>Adelantado</strong> (ahead): La rama tiene commits que Main todavía no tiene. _Avoid_: pendiente de subir</p>
+<p><strong>Conflicto</strong>: Dos cambios tocan el mismo dato y no se pueden combinar sin decidir cuál vale. _Avoid_: choque, error</p>
+<p><strong>Snapshot</strong>: Copia completa del estado de Main en un momento dado. _Avoid_: backup, respaldo</p>
+<h2 id="versiones">Versiones</h2>
+<p><strong>Versión React</strong>: La app nueva de <code>app/</code>, única versión activa cuando ocurra el corte. _Avoid_: app nueva, React 2.0</p>
+<p><strong>Legacy</strong>: La versión vanilla archivada en la rama <code>legacy-vanilla</code>; no recibe cambios. _Avoid_: vieja, antigua</p>
+<p><strong>Corte</strong>: Momento en que la versión React reemplaza a la vanilla en <code>main</code>. _Avoid_: migración, switch</p>
+<h2 id="juego">Juego</h2>
+<p><strong>Lesión</strong>: Evento que obliga a retirar al jugador en el acto. No es una sustitución táctica y no admite reingreso salvo la política local del torneo. _Avoid_: golpe, molestia</p>
+<p><strong>Banca agotada</strong>: Situación en la que el equipo no tiene jugadores disponibles para reemplazar al lesionado. La política del torneo decide entre no reingreso y forfeit, reingreso local por lesión o jugar con menos de nueve. _Avoid_: sin suplentes</p>
+<p><strong>Reingreso</strong>: Volver al juego después de haber sido sustituido. La regla MLB lo prohíbe; la política local puede permitirlo solo por lesión y una vez. _Avoid_: reentrada, volver</p>
+<p><strong>Forfeit</strong>: Juego declarado por el árbitro a favor del rival porque un equipo no puede o no quiere poner nueve en el campo (7.03). El resultado oficial es X-0, con X igual a las entradas reglamentarias; las acciones hasta el forfeit se conservan. _Avoid_: abandono, default</p>
+<p><strong>Turno vacante</strong>: Lugar del orden al bate que queda sin jugador cuando la política local permite continuar con menos de nueve. Se registra como out automático. _Avoid_: hueco, out fantasma</p>
+<p><strong>Forzado</strong>: Out en el que el corredor pierde la base porque el bateador o otro corredor lo obliga a avanzar. Si es el tercer out, ninguna carrera de la jugada cuenta. _Avoid_: force, out obligado</p>
+<p><strong>Tag</strong>: Out por tocar al corredor con la bola. En el tercer out es una jugada de tiempo: la carrera cuenta solo si cruzó antes. _Avoid_: toque, out por toque</p>
+<p><strong>Robo fallado (CS)</strong>: Corredor que intenta robar una base y es puesto out. El receptor recibe el crédito <code>cCS</code> y el corredor carga el <code>CS</code>. _Avoid_: robo out, caught robo</p>
+<p><strong>Doble play de receptor</strong>: Ponche y robo fallado en el mismo turno (<code>K_CS</code>/<code>KL_CS</code>). Son dos outs en una sola jugada: el bateador se poncha y el corredor de 1B cae en 2B. Se acredita <code>SO</code> al bateador, <code>CS</code> al corredor y <code>DP</code> a los fielders que participan. _Avoid_: GIDP de ponche, doble play de strikeout</p>
+<p><strong>Acción de la jugada</strong>: Primer nivel del flujo de resultados: Ball, Strike, Hit into Play, Hit by Pitch o CI. Ball agrupa BB e IBB; CI es su propia acción; Strike agrupa K, KL y las variantes; Hit into Play abre Out, No Out o Run. _Avoid_: categoría de resultado</p>
+<p><strong>Categoría de Hit into Play</strong>: Out, No Out o Run. Out exige al menos un out; No Out no admite outs; Run exige al menos una carrera válida después del tercer out. La categoría no se guarda: se infiere al editar. _Avoid_: grupo de resultados</p>
+<p><strong>Batter Out</strong>: Resultado del bateador out. El subtipo elige Out simple, Doble play, Triple play, Toque de sacrificio, Elevado de sacrificio, Infield fly o Foul out. El elevado de sacrificio solo aparece en Run, exige menos de dos outs y un corredor en cualquier base que anote después de la atrapada o que habría anotado si la bola se deja caer (9.08(d)). _Avoid_: out genérico</p>
+<p><strong>SF con bola caída (SFD)</strong>: Elevado de sacrificio en el que el jardinero deja caer la bola a propósito y anota un corredor desde cualquier base. Es un resultado directo de Run, no un subtipo de Batter Out: el bateador puede llegar safe y el SF se acredita si el corredor habría anotado después de la atrapada (9.08(d)(2)). _Avoid_: sac fly dropped como out</p>
+<p><strong>SAC con error / SF con error</strong>: Toque o elevado de sacrificio en el que el bateador llega safe por un error. SAC con error es un resultado directo de No Out o Run; SF con error es un resultado directo de Run. No son subtipos de Batter Out y el sacrificio se acredita si se cumplen 9.08(a)/(d). _Avoid_: sacrificio con error como out</p>
+<p><strong>Apelación</strong>: Jugada en la que la defensa reclama que un corredor no tocó una base o salió antes de tiempo. Debe hacerse antes del siguiente lanzamiento o jugada (5.09(c)). _Avoid_: reclamo, protesta</p>
+<p><strong>Interferencia del corredor</strong>: Corredor tocado por una bola bateada antes de que pase a un fielder. El corredor es out, el bateador va a 1B y los demás corredores vuelven salvo la cadena forzada (6.01(a)(11)). _Avoid_: bola que toca al corredor</p>
+<p><strong>Interferencia del bateador</strong>: El bateador obstruye la jugada defensiva. El bateador es out, la bola es muerta y los corredores vuelven (6.03(a)(3)). _Avoid_: obstrucción del bateador</p>
+<p><strong>Elección de fildeo (FC)</strong>: Resultado en el que la defensa intenta sacar a un corredor precedente en vez de al bateador. No es hit, cuenta turno al bate y admite que el out sea de otro corredor o que no haya ningún out (9.05(b)). Elegir FC implica que el bateador habría sido out en 1B con esfuerzo ordinario (9.05(b)(4)); si no, es hit. _Avoid_: fielder's choice como toggle, out del bateador</p>
+<p><strong>Avance fijado</strong>: Destino, resultado y motivo que el resultado de la jugada ya determina para un corredor. El Paso 4 lo muestra en el diamante; el scorer solo corrige lo que terminó distinto. _Avoid_: avance automático, avance obligatorio</p>
+<p><strong>Desvío de avance</strong>: Avance real que no coincide con el plan fijado por el resultado: out al estirar, base extra por tiro o error, carrera, un tramo nuevo o un corredor agregado a mano. Es lo que se edita en el Paso 4. _Avoid_: corrección, excepción</p>
+<p><strong>Diamante de avances</strong>: Vista del Paso 4 que muestra la jugada propuesta en las bases. El scorer toca un corredor y luego una base vacía para moverlo; la misma base marca out y una base ocupada bloquea el movimiento. Los outs y las carreras van a bandejas y la lista compacta abre el editor del corredor. _Avoid_: campo, gráfico de bases</p>
+<p><strong>Ruta de la jugada</strong>: Chips del Paso 3 que muestran las decisiones ya tomadas: acción, categoría, resultado, tipo de out, batazo y lugar. Al tocar un chip se vuelve a ese nivel y se ocultan los controles que no aplican. _Avoid_: breadcrumb, pasos</p>
+<p><strong>Chips del avance</strong>: Fila del editor del Paso 4 que resume el avance del corredor y abre una sola sección a la vez: Mover, Resultado, Motivo, Error, Secuencia y Dividir. Cada chip muestra el valor actual y solo aparece cuando aplica. _Avoid_: tabs, acordeón</p>
+<p><strong>Tramo de avance</strong>: Segmento continuo de un avance con un solo motivo. Puede cubrir una base (2B→3B por un tiro) o varias (home→2B por un doble). Se guarda en <code>legs</code> y el PBP narra cada tramo por separado. _Avoid_: paso, base recorrida</p>
+<p><strong>Motivo de avance</strong>: Razón por la que el corredor llegó a la base: Play, Walk, Hit by Pitch, Catcher's Interference, Strikeout, Fielder's Choice, Sacrifice, Tag Up, Bunt, Error, Throw, Deflection, Cutoff, Stretching, Obstruction, Interference, Runner Interference, Shift Violation, Wild Pitch, Passed Ball, Balk, Stolen Base, Caught Stealing, Pickoff, Defensive Indifference o Appeal. Cada tramo tiene el suyo y el resultado fija el de los avances mínimos. _Avoid_: causa, razón</p>
+<p><strong>Tramo pendiente de motivo</strong>: Tramo creado al mover a un corredor más allá de la base que fija el resultado, o al dividir un tramo, que todavía no tiene motivo elegido. La UI no le asigna Throw ni Play; bloquea Guardar hasta que el scorer elige uno y el valor pendiente no se persiste. _Avoid_: Throw por defecto, motivo vacío</p>
+<p><strong>Error automático</strong>: Error de regla que la app carga al responsable elegido por el scorer, sin obligarlo a crear la fila de fildeo a mano (9.12). _Avoid_: error manual</p>
+<p><strong>Error por avance</strong>: Error que se carga al elegir el motivo Error en un tramo del Paso 4. La app pide el fielder responsable y la clase (fildeo, tiro, recepción o bola caída) y guarda una fila de <code>game_event_fielders</code>. En la llegada del bateador por hit no se permite; solo en una base extra o en el avance de otro corredor (9.05). _Avoid_: error manual, error del editor de fildeo</p>
+<p><strong>Lugar del batazo</strong>: Posición (1-9) hacia donde salió la bola bateada. Es opcional, se usa sobre todo en hits y el PBP lo narra como “por el jardín derecho”. _Avoid_: zona, spray, dirección</p>
+<p><strong>Revisión de RBI</strong>: Veredicto por carrera anotada que aparece al cerrar la mitad, con la recomendación automática de 9.04 y la opción de acreditarla o quitarla. Las carreras que nunca pueden llevar RBI se muestran bloqueadas. La decisión se guarda en <code>game_event_runners.rbi</code> y el evento se marca con <code>meta.rbiReviewed</code>. _Avoid_: RBI manual, ajuste de RBI</p>
+<p><strong>Detalles del turno</strong>: Juicios que no cambian la jugada pero sí su acreditación. El <strong>foul fly fallado (FFM)</strong> es un botón de la pantalla de acciones, al lado de CI, que carga el error; para carreras limpias se reconstruye como el out del foul fly atrapado, marca sucia la carrera anotada en ese turno y deja seguir la entrada si había menos de dos outs. Queda en el historial del turno aunque la jugada se resuelva con CI y la resolución agrega sus propias anotaciones. El <strong>RBI con error</strong> aparece en la ficha del corredor que anota desde 3B. El infield fly se elige como subtipo de Batter Out; el SF con bola caída (SFD), el SAC con error y el SF con error son resultados directos. _Avoid_: detalles de arbitraje, opciones avanzadas, ajustes</p>
+<h2 id="interfaz">Interfaz</h2>
+<p><strong>Dark Mode único</strong>: Paleta oscura de prensa como único tema de la App y del sitio de Prensa. No existe modo claro ni preferencia de tema. _Avoid_: tema claro, toggle de tema</p>
+<p><strong>Tipografía personalizada</strong>: Fuente importada por el usuario desde Configuración &gt; Apariencia, validada con <code>FontFace</code> y guardada solo en IndexedDB del navegador. Se aplica al texto general y no se sincroniza. _Avoid_: fuente del sistema, fuente global, fuente sincronizada</p>
+<p><strong>Vista de anotación sin scroll</strong>: Modo de escritorio de <code>/anotar/:id/juego</code> que oculta el header global y fija la pantalla al viewport desde 1024×620. El marcador, el paso actual y el PBP quedan visibles; solo la lista del PBP tiene scroll interno. Abajo de ese mínimo vuelve el layout con scroll de página. _Avoid_: pantalla completa, modo kiosco, fullscreen (reservados para la Fullscreen API del navegador)</p>
+<p><strong>Foco de anotación</strong>: Estado visual y de layout de la vista de anotación sin scroll. No es un modo de datos ni una ventana modal: los diálogos siguen abriéndose por encima con su propia barrera. _Avoid_: modo scorer, focus mode</p>
+<h2 id="modo-lvbp">Modo LVBP</h2>
+<p><strong>Modo LVBP</strong>: Bandera <code>is_lvbp</code> de un torneo que activa las cuatro fases de las Condiciones del Campeonato: Ronda Eliminatoria, Serie del Comodín, Round Robin Semifinal y Serie Final. No es una liga aparte ni un módulo separado; con la bandera apagada el torneo conserva el formato general. _Avoid_: liga, torneo paralelo</p>
+<p><strong>Ronda Eliminatoria</strong>: Fase regular de 8 equipos y 224 juegos (56 por equipo, 8 contra cada rival, 4 de local y 4 de visitante). Clasifican del 1.º al 4.º al Round Robin; 5.º y 6.º juegan el Comodín. En la app es <code>stage = 'group'</code>. _Avoid_: ronda regular, temporada regular</p>
+<p><strong>Serie del Comodín</strong>: Serie de máximo dos juegos en casa del 5.º puesto. El 5.º clasifica ganando el primero; el 6.º debe ganar los dos. No se cuenta para la posición de la Ronda Eliminatoria. En la app es <code>stage = 'wildcard'</code>. _Avoid_: wild card, repechaje</p>
+<p><strong>Round Robin Semifinal</strong>: Fase de 5 equipos y 40 juegos (16 por equipo, 4 contra cada rival, 2 de local y 2 de visitante). Los dos mejores registros pasan a la Serie Final. En la app es <code>stage = 'round_robin'</code>. _Avoid_: semifinal, liguilla</p>
+<p><strong>Serie Final</strong>: Serie al mejor de siete juegos; gana el primero que sume 4 victorias. El mejor posicionado del Round Robin abre en su sede. El campeón y el subcampeón se derivan de los juegos finalizados. En la app es <code>stage = 'final'</code>. _Avoid_: final four, playoff final</p>
+<p><strong>Desempate pendiente de resolución oficial</strong>: Estado de una igualdad de porcentaje que la app no resuelve por su cuenta. Muestra los equipos empatados, sugiere el orden provisional y espera una resolución confirmada con motivo (sorteo, decisión de la LVBP o juegos de desempate). Los juegos <code>stage = 'tiebreak'</code> no alteran la tabla ni la ventaja de localía. _Avoid_: empate automático, desempate por ID</p>
+<h2 id="estadísticas-de-fildeo">Estadísticas de fildeo</h2>
+<p><strong>Fildeo por posición</strong>: Desglose de las jugadas defensivas de un jugador según la posición que ocupaba en cada una. Se deriva de los lineups, sustituciones, cambios de posición y eventos; no se guarda como total calculado.</p>
+<p><strong>Juego iniciado en la posición (GS)</strong>: Juego en el que el jugador salió como titular en esa posición defensiva.</p>
+<p><strong>Juego completo en la posición (CG)</strong>: Juego que el jugador inició y terminó defendiendo en la misma posición. No es el juego completo del pítcher; en picheo indica que lanzó todo el juego.</p>
+<p><strong>Entradas jugadas en la posición (Inn)</strong>: Tiempo defensivo acreditado por outs mientras el jugador ocupaba la posición. Cada out vale un tercio de entrada: <code>.1</code> es un out, <code>.2</code> dos outs y <code>1.0</code> tres outs.</p>
+<p><strong>Oportunidades defensivas (TC)</strong>: Suma de putouts, asistencias y errores (<code>PO + A + E</code>).</p>
+<p><strong>Factor de rango por juego (RF/G)</strong>: Promedio de jugadas defensivas por juego en la posición: <code>(PO + A) / G</code>.</p>
+<h2 id="selección-de-torneo">Selección de torneo</h2>
+<p><strong>Pre página de torneos</strong>: Vista de <code>/</code> cuando no hay <code>?t=</code> ni torneo guardado. Muestra la misma tabla que <code>/torneos</code> para elegir el primer torneo.</p>
+<p><strong>Último juego del torneo</strong>: Fecha más reciente entre los <code>game_date</code> de los juegos del torneo. Si no hay juegos, se toman <code>end_date</code> y <code>start_date</code>. Ordena la tabla de selección de más reciente a más antiguo.</p>
+<p><strong>Botón de torneo</strong>: Botón único en la cabecera que muestra el torneo activo y abre <code>/torneos</code>; sustituye al desplegable de torneo.</p>
+<h2 id="portada-y-avisos-de-prensa">Portada y avisos de prensa</h2>
+<p><strong>Mi equipo</strong>: equipo marcado como favorito en el dispositivo. Se guarda en <code>favoriteTeams</code> y alimenta el bloque de portada y los avisos locales.</p>
+<p><strong>Novedades de visita</strong>: resultados finalizados nuevos y cambios de líder respecto al snapshot local de la visita anterior del mismo torneo.</p>
+<p><strong>Avisos locales</strong>: notificaciones con permiso explícito del navegador y Service Worker para juegos en vivo y resultados finales de equipos favoritos mientras la Prensa está abierta o instalada. No son push con el sitio cerrado.</p>
+<p><strong>Jugador del día</strong>: MVP del último juego finalizado o en curso, acompañado por el mejor bateador y el mejor lanzador derivados del box score.</p>
+<h2 id="estadísticas-de-prensa">Estadísticas de prensa</h2>
+<p><strong>Calificados</strong>: Filtro que muestra solo bateadores con al menos 3.1 apariciones al bate por juego de equipo, o lanzadores con al menos 1.0 entrada lanzada por juego de equipo. El mínimo se calcula por los juegos del equipo en el período.</p>
+<p><strong>Split</strong>: Corte de estadísticas por mano del rival o por sede: <code>vs LHP</code>/<code>vs RHP</code> en bateo, <code>vs LHB</code>/<code>vs RHB</code> en picheo, y <code>Local</code>/<code>Visitante</code> en bateo, picheo y fildeo de equipo. Se deriva de <code>bats</code>, <code>throws</code>, el lado del lineup y el inning del evento.</p>
+<p><strong>Carrera</strong>: Período que suma todos los torneos en lugar de uno solo. En la URL se activa con <code>periodo=todos</code>.</p>
+<p><strong>Estadística de equipo</strong>: Totales derivados del lado del inning (alto: visitante a la ofensiva; bajo: local a la ofensiva), no del último equipo registrado para cada jugador.</p>
+<p><strong>Statcast</strong>: Métricas de tracking como velocidad de salida, ángulo de lanzamiento y spin. No se capturan en los eventos del scorer y no se muestran en Prensa.</p>
+<h2 id="probabilidad-de-victoria-wpa-y-mvp">Probabilidad de victoria, WPA y MVP</h2>
+<p><strong>Probabilidad de victoria</strong>: Estimación porcentual de que gane cada equipo en el estado actual del juego (entrada, media, outs, bases y marcador), derivada del play-by-play. En juego terminado es 100/0 o 50/50 si hay empate.</p>
+<p><strong>WPA</strong> (Win Probability Added): Diferencia de probabilidad de victoria antes y después de una jugada. En la webapp y en Prensa se muestra por jugada y acumulada por equipo y por jugador; el crédito ofensivo va al bateador o corredor y el negativo al pitcher.</p>
+<p><strong>Valor neutral (RE24)</strong>: Carreras esperadas que aporta una jugada según el estado de bases y outs antes y después, sin depender del momento del marcador. Un triple sin carreras impulsadas suma valor porque deja corredor en tercera.</p>
+<p><strong>MVP del juego</strong>: Jugador más valioso de un solo juego según valor neutral más WPA convertido a carreras. Es provisional mientras el juego está en curso y final cuando termina.</p>
+<p><strong>MVP oficial</strong>: MVP guardado por el official scorer en <code>games.mvp_player_id</code>. Si existe y el jugador participó, reemplaza al MVP calculado en la webapp y en Prensa.</p>
+<p><strong>Decisión oficial de picheo</strong>: Ganador, perdedor o salvamento guardado por el official scorer en <code>games</code>. Si el campo está vacío al terminar el juego, se usa la sugerencia automática de las reglas 9.17 y 9.19.</p>
+<h2 id="lanzador-de-escritorio">Lanzador de escritorio</h2>
+<p><strong>Actualización notificada</strong>: Aviso del Launcher cuando existe una versión pública más nueva. La consulta no descarga ni instala nada; el usuario decide cuándo pulsar <strong>Actualizar a X.Y.Z</strong>. Al actualizar se descarga la última versión, se valida el PE x86 y se reinicia conservando la visibilidad y los sitios cargados. _Avoid_: autoactualización, actualización automática, forzar actualización</p>
+<p><strong>Panel de novedades</strong>: Panel modal dentro de Inicio que muestra las notas de todas las versiones públicas posteriores a la instalada, de la más nueva a la más vieja. Se abre con <strong>Ver cambios</strong> y se cierra con <strong>Cerrar</strong> o <code>Esc</code>. _Avoid_: changelog externo, ventana de notas</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/GLOSSARY.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/GLOSSARY.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

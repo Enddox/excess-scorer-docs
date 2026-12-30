@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migración a React — estado · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Leyenda: [x] hecho · [ ] pendiente. Lo hecho queda tachado.">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/migration.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Migración a React — estado</h1>
+    <p class="page-sub">Fuente: <code>MIGRATION.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#base">Base</a></li><li><a href="#motores">Motores</a></li><li><a href="#vistas">Vistas</a></li><li><a href="#scorer">Scorer</a></li><li><a href="#qa-y-cierre">QA y cierre</a></li></ul></nav><article class="prose">
+<p>Leyenda: <code>[x]</code> hecho · <code>[ ]</code> pendiente. Lo hecho queda tachado.</p>
+<h2 id="base">Base</h2>
+<ul><li class="task"><input type="checkbox" disabled checked> ~~App Vite + React 19 + TypeScript + Tailwind 4~~</li><li class="task"><input type="checkbox" disabled checked> ~~Estética de la prensa y tema claro/oscuro~~</li><li class="task"><input type="checkbox" disabled checked> ~~Routing de las 8 vistas~~</li><li class="task"><input type="checkbox" disabled checked> ~~Cliente Supabase y consultas principales~~</li><li class="task"><input type="checkbox" disabled checked> ~~Realtime: invalida la caché al cambiar las tablas~~</li><li class="task"><input type="checkbox" disabled checked> ~~Caché offline de lectura (IndexedDB)~~</li><li class="task"><input type="checkbox" disabled checked> ~~Caché offline de escritura y outbox (jugadas y notas del scorer)~~</li><li class="task"><input type="checkbox" disabled checked> ~~Motor local-first portado a <code>app/src/sync</code> (db, repo, git y sync)~~</li><li class="task"><input type="checkbox" disabled checked> ~~Categorías leyendo y escribiendo por el motor local, con fusión a Main~~</li><li class="task"><input type="checkbox" disabled checked> ~~UI de sync en español: estado, pendientes, traer, confirmar, enviar, fusionar, conflictos e historial~~</li><li class="task"><input type="checkbox" disabled checked> ~~Resto de vistas leyendo y escribiendo por <code>repo</code> (todas: Categorías, Torneos, Equipos, Jugadores, Juegos, Roster, Playoffs, Resumen, Estadísticas, Configuración y el núcleo del Dashboard)~~</li><li class="task"><input type="checkbox" disabled checked> ~~Deshacer y restaurar versiones desde el historial (confirmación inversa y restauración de Main)~~</li><li class="task"><input type="checkbox" disabled checked> ~~Sync completo: ramas, commits, merges, historial, conflictos, deshacer y restaurar en toda la app~~</li><li class="task"><input type="checkbox" disabled checked> ~~Service Worker / PWA: shell cacheado y manifest~~</li><li class="task"><input type="checkbox" disabled checked> ~~Recuperación ante módulos viejos y vistas que no cargan (esqueleto con tiempo límite, límite de error y recarga en desarrollo)~~</li><li class="task"><input type="checkbox" disabled checked> ~~Importar JSON y ZIP~~</li></ul>
+<h2 id="motores">Motores</h2>
+<ul><li class="task"><input type="checkbox" disabled checked> ~~Decisiones de pitcheo (9.17 y 9.19) con paridad~~</li><li class="task"><input type="checkbox" disabled checked> ~~Scoring: replay, bases, outs, line score y avances~~</li><li class="task"><input type="checkbox" disabled checked> ~~Estadísticas: bateo, picheo, fildeo y posiciones~~</li><li class="task"><input type="checkbox" disabled checked> ~~Cierre de juego: reglamentación, walk-off, knockout, tiempo y extra innings~~</li><li class="task"><input type="checkbox" disabled checked> ~~Corrección de la última jugada con recálculo de flujo~~</li><li class="task"><input type="checkbox" disabled checked> ~~Pruebas de paridad con los juegos reales (<code>VITE_PARITY_REAL=1 npm test</code>)~~</li></ul>
+<h2 id="vistas">Vistas</h2>
+<ul><li class="task"><input type="checkbox" disabled checked> ~~Dashboard~~</li><li class="task"><input type="checkbox" disabled checked> ~~Categorías: crear, editar y eliminar~~</li><li class="task"><input type="checkbox" disabled checked> ~~Torneos: reglas, equipos, grupos y playoffs configurados~~</li><li class="task"><input type="checkbox" disabled checked> ~~Equipos: crear, editar y eliminar~~</li><li class="task"><input type="checkbox" disabled checked> ~~Jugadores: crear, editar y eliminar~~</li><li class="task"><input type="checkbox" disabled checked> ~~Juegos: calendario, etapa, grupo y bracket~~</li><li class="task"><input type="checkbox" disabled checked> ~~Roster por torneo~~</li><li class="task"><input type="checkbox" disabled checked> ~~Estadísticas~~</li><li class="task"><input type="checkbox" disabled checked> ~~Configuración: tipografía, exportar JSON y recalcular edad~~</li><li class="task"><input type="checkbox" disabled checked> ~~Importar respaldo JSON/ZIP~~</li><li class="task"><input type="checkbox" disabled checked> ~~Playoffs: generación de semifinales/final desde la tabla o los grupos~~</li></ul>
+<h2 id="scorer">Scorer</h2>
+<ul><li class="task"><input type="checkbox" disabled checked> ~~Pre-Game e In-Game leyendo y escribiendo por el motor local (<code>repo</code>); el outbox del scorer quedó unificado con la cola general~~</li><li class="task"><input type="checkbox" disabled checked> ~~Pre-Game: alineaciones, DH y EH~~</li><li class="task"><input type="checkbox" disabled checked> ~~In-Game básico: jugadas, avances, anular última~~</li><li class="task"><input type="checkbox" disabled checked> ~~Tiempo cumplido (marca manual)~~</li><li class="task"><input type="checkbox" disabled checked> ~~Cierre anticipado con motivo~~</li><li class="task"><input type="checkbox" disabled checked> ~~Decisiones en vivo dentro del In-Game~~</li><li class="task"><input type="checkbox" disabled checked> ~~Fildeo por jugada: putout, asistencia y error~~</li><li class="task"><input type="checkbox" disabled checked> ~~Jugadas de corredores: SB, CS, WP, PB, PO, POCS, BK, DI, ADV y OUT~~</li><li class="task"><input type="checkbox" disabled checked> ~~Sustituciones: PH, PR y cambios defensivos~~</li><li class="task"><input type="checkbox" disabled checked> ~~Corrección y edición de la última jugada del PBP~~</li><li class="task"><input type="checkbox" disabled checked> ~~Edición de cualquier jugada del PBP con recálculo de bases, outs y entradas; las jugadas que quedan fuera de flujo se marcan para revisión~~</li><li class="task"><input type="checkbox" disabled checked> ~~Cierre automático: reglamentación, walk-off, knockout y tiempo (sugerencia con confirmación)~~</li><li class="task"><input type="checkbox" disabled checked> ~~Validación de tiempo/knockout esperando al Home Club~~</li><li class="task"><input type="checkbox" disabled checked> ~~Pitcheo por lanzamiento: eliminado del proyecto (no se registra pitch by pitch)~~</li><li class="task"><input type="checkbox" disabled checked> ~~Corrección del lineup inicial con el juego en curso y sin jugadas registradas~~</li><li class="task"><input type="checkbox" disabled checked> ~~Edición del PBP: descripción de jugadas y notas del historial~~</li></ul>
+<blockquote><p><strong>Paridad con el scorer legacy:</strong> completa en el flujo soportado. El doble cambio de 5.11 y la validación de posición al entrar un sustituto quedan bloqueados o fuera de alcance, igual que en el legacy. Ver <a href="paridad-legacy-react.html"><code>docs/paridad-legacy-react.md</code></a>.</p></blockquote>
+<h2 id="qa-y-cierre">QA y cierre</h2>
+<ul><li class="task"><input type="checkbox" disabled checked> ~~QA funcional de las 9 vistas, CRUD, realtime local, scorer, respaldos y sync (ver <code>docs/qa-2026-11-23.md</code>)~~</li><li class="task"><input type="checkbox" disabled> Deploy de la app nueva</li><li class="task"><input type="checkbox" disabled checked> ~~Merge de <code>webapp-react</code> a <code>main</code> y retiro de la vanilla (archivada en <code>legacy-vanilla</code>)~~</li><li class="task"><input type="checkbox" disabled checked> ~~App React en la raíz de <code>main</code>~~</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/MIGRATION.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/MIGRATION.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

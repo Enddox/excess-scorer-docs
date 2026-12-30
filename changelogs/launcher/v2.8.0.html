@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog v2.8.0 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Un solo ExcessScorer-2.8.0.exe x86 universal para Windows de 32 y 64 bits, con subsistema Windows (sin consola). Detecta la arquitectura del sistema y la muestra en la ventana y el tooltip…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/changelogs/launcher/v2.8.0.html">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <img src="../../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../../changelogs/index.html" aria-current="page"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Changelog · Lanzador de escritorio</p>
+    <h1>Changelog v2.8.0</h1>
+    <p class="page-sub">Fuente: <code>changelogs/launcher/v2.8.0.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<ul><li>Fecha: 2026-12-19</li><li>Componente: lanzador portable (<code>launcher/</code>)</li><li>Versión: 2.8.0</li><li>Rama: <code>main</code></li></ul>
+<h2 id="lanzador-único-con-ventana-bandeja-y-autoactualización-11-13">Lanzador único con ventana, bandeja y autoactualización (#11, #13)</h2>
+<ul><li>Un solo <code>ExcessScorer-2.8.0.exe</code> x86 universal para Windows de 32 y 64 bits, con subsistema Windows (sin consola). Detecta la arquitectura del sistema y la muestra en la ventana y el tooltip de la bandeja junto con las versiones del paquete, de la app (2.5.0) y de la prensa (2.10.0).</li><li>Al abrir el <code>.exe</code> aparece una ventana nativa centrada de 520x392 lógicos con cabecera negra y acento amarillo de prensa, icono del proyecto y pintado GDI con doble búfer. Muestra tarjetas de App y prensa con su estado en vivo (Sin iniciar o Activo en localhost:5174/5173), botones Abrir app, Abrir prensa y Abrir app y prensa, panel de actualización con estado y Buscar actualizaciones, y pie con Ocultar en bandeja y Salir.</li><li>Teclado y mouse: Tab y Shift+Tab recorren controles, Enter y Espacio activan, Esc oculta y el foco visible sigue al control activo. El cursor cambia a mano sobre botones y los estados hover y pressed se pintan en la ventana.</li><li>X, Alt+F4 y Esc ocultan la ventana en la bandeja sin detener el proceso ni los servidores. El primer ocultamiento avisa con un globo que sigue abierto en la bandeja. Clic izquierdo o doble clic en el icono muestra la ventana; el menú derecho ofrece Mostrar ventana, Abrir app, Abrir prensa, Abrir ambas, Buscar actualizaciones y Salir. Ejecutar otra vez el <code>.exe</code> recupera la ventana existente.</li><li>Los servidores se inician por demanda con los assets embebidos en <code>http://localhost:5174/</code> (app) y <code>http://localhost:5173/</code> (prensa). Los puertos son fijos para conservar IndexedDB; si otro programa los ocupa, el error se muestra como aviso en el pie de la ventana y en la bandeja, sin cambiar el origen. Una instancia única evita duplicados.</li><li>Autoactualización al arrancar en segundo plano y desde la ventana o el menú. La ventana muestra Buscando actualizaciones…, Descargando versión X…, Al día o el error, y deshabilita el botón mientras trabaja. Descarga el asset único <code>ExcessScorer-&lt;versión&gt;.exe</code> de <code>Enddox/ExcessScorer-Updates</code>, valida que sea PE x86, reemplaza el archivo, reinicia y conserva la visibilidad (ventana visible sigue visible con aviso de versión actualizada; oculta arranca oculta con globo) y los sitios que estaban servidos en 5174/5173 sin abrir pestañas nuevas. Si falla, sigue la versión actual.</li><li>Código Rust en <code>launcher/</code> como crate de Cargo sin dependencias externas, con <code>build.rs</code> para embeber <code>dist/</code>, <code>web/dist/</code>, el icono y las versiones; <code>ui.rs</code> para el pintado y la interacción; <code>win.rs</code> para Win32; <code>launcher/build.ps1</code> para compilar todo y <code>launcher/e2e.ps1</code> para el smoke del <code>.exe</code> real. Log en <code>%LOCALAPPDATA%\ExcessScorer\launcher.log</code>.</li><li>El release v2.8.0 se reemplaza en <code>Enddox/ExcessScorer</code> y <code>Enddox/ExcessScorer-Updates</code> con el asset único <code>ExcessScorer-2.8.0.exe</code>. Los <code>.exe</code> 2.8.0 anteriores no se autoactualizan al launcher: la migración es manual una vez.</li><li>ADR 0022, ADR 0020, AGENTS.md, README del proyecto y del lanzador actualizados.</li></ul>
+<h3 id="verificación">Verificación</h3>
+<ul><li><code>cargo test</code> en <code>launcher/</code>: 11 pruebas aprobadas (target i686), incluidas hit testing, foco, versiones, release y PE.</li><li><code>launcher/e2e.ps1</code> sobre el <code>.exe</code> publicado: PE x86 sin consola; ventana visible; icono embebido; cerrar con X/Escape oculta a bandeja y mantiene procesos y servidores; segunda ejecución y clic de bandeja recuperan la ventana; Enter abre app 2.5.0; clic en Abrir prensa sirve 2.10.0; Abrir ambas; clic en Ocultar mantiene los sitios; Salir detiene puertos; puerto 5174 ocupado avisa en ventana y se recupera al liberarlo; autoactualización simulada 2.8.1 al arrancar con ventana visible y manual con ventana oculta que conserva ambos sitios y permite Mostrar ventana.</li><li>Build de producción de app y prensa y build del lanzador con <code>launcher/build.ps1</code>.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/changelogs/launcher/v2.8.0.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/changelogs/launcher/v2.8.0.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../../pendientes.html">Pendientes</a>
+      <a href="../../changelogs/index.html">Changelogs</a>
+      <a href="../../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

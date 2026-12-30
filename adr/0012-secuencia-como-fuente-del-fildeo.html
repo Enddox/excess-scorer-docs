@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La secuencia por out como fuente del fildeo · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El formulario de jugada tenía un solo campo de secuencia para toda la jugada. En un doble play no alcanzaba: el out en segunda se hace con 6-4 y el out en primera con 4-3, y una sola…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0012-secuencia-como-fuente-del-fildeo.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0012 · Decisión de diseño</p>
+    <h1>La secuencia por out como fuente del fildeo</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0012-secuencia-como-fuente-del-fildeo.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>El formulario de jugada tenía un solo campo de secuencia para toda la jugada. En un doble play no alcanzaba: el out en segunda se hace con <code>6-4</code> y el out en primera con <code>4-3</code>, y una sola cadena no permitía decir qué secuencia correspondía a cada corredor. El fildeo tenía que salir de la secuencia de cada out.</p>
+<p><strong>Contexto:</strong> el <a href="0008-fildeo-manual.html">ADR 0008</a> había quitado el fildeo automático porque al elegir un resultado aparecían fielders que el scorer no había pedido. La diferencia es que ahora la secuencia la escribe el scorer y cada out tiene la suya. El resultado solo propone un valor inicial para los outs simples.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li>El formulario de jugada <strong>no muestra el editor manual</strong>. Cada fila de corredor con out tiene su propio campo <strong>Secuencia del out</strong> en el Paso 4.</li><li>La secuencia se guarda en <code>game_event_runners.fielding_sequence</code>. El <code>meta.sequence</code> del evento queda como resumen de compatibilidad con el texto unido de las secuencias.</li><li>Cada secuencia se deriva con <strong>un out</strong>: la última posición es el putout y las anteriores son asistencias. El fildeo del evento es la suma de todos los outs; los errores se conservan.</li><li>Los resultados con un solo out proponen la secuencia por defecto del resultado y del tipo de batazo. En doble y triple play las secuencias arrancan vacías y el scorer carga una por out.</li><li>El PBP muestra cada secuencia con su base: <code>Secuencia 4-3 (out en 1B); 6-4 (out en 2B)</code>. Con un solo out muestra solo la secuencia.</li><li>Los eventos viejos con una secuencia global se siguen leyendo. Si tienen un solo out, al editar se usa esa secuencia; si tienen varios, el scorer carga las secuencias por out.</li><li>Los errores de regla (interferencia del catcher, foul fly muffled, obstrucción, interferencia y shift) se siguen cargando desde su panel y no se borran al recalcular.</li><li>Los resultados viejos <code>GO</code>, <code>FO</code>, <code>LO</code> y <code>POP</code> se conservan para leer eventos históricos; al editar se abren como <code>OUT</code>.</li><li>La jugada de corredor (<code>BR</code>) conserva su editor de fildeo propio, porque no tiene secuencia de batazo.</li></ul>
+<p><strong>Consecuencias:</strong> un doble play necesita dos secuencias y el crédito de fildeo sale de la suma. Una secuencia equivocada acredita mal el putout o la asistencia de ese out, y se corrige cambiando esa secuencia. La columna <code>fielding_sequence</code> se agregó a <code>game_event_runners</code> en Supabase. Los errores que no son de regla, como una bola filtrada o una llegada por error, siguen sin una fila manual en el formulario de jugada; queda pendiente un selector de responsable solo para errores si el flujo lo necesita.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0012-secuencia-como-fuente-del-fildeo.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0012-secuencia-como-fuente-del-fildeo.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

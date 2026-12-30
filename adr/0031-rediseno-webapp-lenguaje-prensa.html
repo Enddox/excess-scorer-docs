@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rediseño de la webapp con el lenguaje visual de Prensa · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="La webapp tenía su propia identidad visual (Poppins, tarjetas redondeadas y cabecera con icono). Prensa ya usa un lenguaje deportivo inspirado en MLB (Barlow/Barlow Condensed, paleta…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0031-rediseno-webapp-lenguaje-prensa.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0031 · Decisión de diseño</p>
+    <h1>Rediseño de la webapp con el lenguaje visual de Prensa</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0031-rediseno-webapp-lenguaje-prensa.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>La webapp tenía su propia identidad visual (Poppins, tarjetas redondeadas y cabecera con icono). Prensa ya usa un lenguaje deportivo inspirado en MLB (Barlow/Barlow Condensed, paleta oscura, amarillo de acento, tablas densas y pestañas subrayadas). Se decide llevar ese lenguaje visual a la webapp sin cambiar su comportamiento.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Alcance.</strong> Todas las vistas de gestión (Dashboard, CRUD, Estadísticas, Juegos, Sincronización y Configuración) adoptan el lenguaje visual completo. El Scorer/In-Game recibe solo la capa visual (paleta, tipografía y bordes) y conserva su vista sin scroll, su layout compacto, sus flujos y sus atajos.</li><li><strong>Marca.</strong> Se mantiene <strong>Excess Scorer</strong>. No se copian el ticker, la marca “Excess Baseball” ni el botón de torneo de Prensa.</li><li><strong>Cambio visual, no funcional.</strong> No se tocan lógica, datos, sincronización, textos funcionales, navegación ni atajos.</li><li><strong>Tipografía.</strong> Barlow y Barlow Condensed se sirven como fuentes locales en <code>public/fonts/</code> (licencia OFL). Son la tipografía por defecto; la fuente personalizada importada en Configuración sigue teniendo prioridad y ahora también se aplica a los títulos.</li><li><strong>Cabecera.</strong> Wordmark tipográfico “Excess Scorer” sin el emoji ⚾, pestaña activa subrayada en amarillo, versión como chip y estado de sincronización como chip con etiqueta corta y descripción accesible completa. Se conservan las etiquetas, los controles y la navegación existentes.</li><li><strong>Paleta.</strong> Se usan los tokens de Prensa: fondo <code>#0e1114</code>, tarjetas <code>#171b1f</code>, bordes <code>#343c44</code>, texto <code>#f3f5f7</code>, amarillo <code>#ffc400</code> y <code>#ffd54f</code>. Los colores semánticos (éxito, aviso, error, información) se mantienen adaptados al fondo oscuro.</li><li><strong>Tablas y controles.</strong> Las tablas de gestión usan texto de 12 px, encabezados Barlow Condensed de 10 px en mayúscula y filas compactas. Los controles interactivos conservan los mínimos de 40 px en escritorio y 44 px en táctil.</li><li><strong>Componentes.</strong> Paneles, modales, formularios, filtros, pestañas, toasts y estados vacíos adoptan radios pequeños, acento superior o lateral en amarillo y ausencia de sombras pesadas, sin cambiar su estructura ni su comportamiento. Los paneles del Scorer quedan excluidos del acento superior para no alterar el alto de la vista sin scroll.</li></ul>
+<p><strong>Consecuencias:</strong> la webapp y Prensa comparten lenguaje visual sin compartir código ni mezclar sus marcas. El rediseño se concentra en tokens y estilos globales, la cabecera y los componentes base, por lo que las vistas mantienen su estructura. Las pruebas de accesibilidad, tipografía personalizada y ajuste del scorer siguen siendo la red de seguridad; se actualizan las expectativas de tipografía predeterminada de Poppins a Barlow.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0031-rediseno-webapp-lenguaje-prensa.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0031-rediseno-webapp-lenguaje-prensa.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

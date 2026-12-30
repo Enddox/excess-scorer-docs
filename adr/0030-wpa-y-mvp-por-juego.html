@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilidad de victoria, WPA y MVP por juego · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="La webapp ya calculaba decisiones de picheo (ganador, perdedor y save) en src/engines/decisions.ts, pero no las usaba para estadísticas si games no tenía los campos guardados. Tampoco…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0030-wpa-y-mvp-por-juego.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0030 · Decisión de diseño</p>
+    <h1>Probabilidad de victoria, WPA y MVP por juego</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0030-wpa-y-mvp-por-juego.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>La webapp ya calculaba decisiones de picheo (ganador, perdedor y save) en <code>src/engines/decisions.ts</code>, pero no las usaba para estadísticas si <code>games</code> no tenía los campos guardados. Tampoco existía una probabilidad de victoria ni un MVP por partido. Se agregan ambos motores con dos copias independientes, una en <code>src/engines/</code> y otra en <code>web/src/domain/</code>, porque la webapp y Prensa no comparten código.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Motor de probabilidad de victoria</strong> (<code>winProbability.ts</code>):<ul><li>Modela cada aparición con probabilidades fijas de out, base por bolas, sencillo, doble, triple y jonrón (<code>PA_PROBS</code>), calibradas para unas 4.5 carreras por equipo cada 9 entradas.</li><li>Deriva la distribución de carreras por media entrada desde cualquier estado de bases y outs y la expectativa de carreras <code>RE24</code>.</li><li>Calcula la probabilidad de ganar con programación dinámica por entrada, media, outs, bases y diferencia: respeta las entradas reglamentarias del torneo, la ventaja de local (<code>HOME_FIELD_ALPHA</code>), el walk-off, que el local no bata si ya gana, entradas extra con o sin corredor automático en segunda, empates y forfeit.</li><li>Cada jugada recibe su WPA como la diferencia de probabilidad antes y después del evento. El crédito ofensivo va al bateador (o al corredor en una jugada de corrido) y el negativo al pitcher; también se acumula por equipo y por jugador.</li><li>Los estados se derivan siempre de los eventos con <code>replay</code>, nunca de totales persistidos. El último evento de un juego finalizado lleva la probabilidad al resultado oficial (1, 0 o 0.5 si hay empate).</li></ul></li><li><strong>Motor de MVP por juego</strong> (<code>gameMvp.ts</code>):<ul><li><strong>Valor neutral:</strong> suma de RE24 por jugada para bateo y corrido; el picheo recibe el negativo del RE24 rival; el fildeo suma ajustes pequeños por error (<code>-0.6</code>), doble play (<code>+0.15</code>) y passed ball (<code>-0.2</code>). Un triple sin carreras impulsadas suma porque cambia la expectativa de carreras.</li><li><strong>WPA:</strong> se convierte a carreras con <code>WPA_RUN_SCALE = 10</code> y se suma al valor neutral. El desglose queda visible para que el número no parezca mágico.</li><li><strong>Un MVP por juego:</strong> en juego en curso es provisional; en juego finalizado o forfeit con jugadas es final. Se prefiere al equipo ganador solo como desempate; después mandan WPA, valor ofensivo y el id del jugador para que el resultado sea determinista.</li><li><strong>Corrección oficial:</strong> <code>games.mvp_player_id</code> es nullable y tiene FK a <code>players</code>. Si tiene un jugador participante del juego, ese es el MVP oficial; si está vacío, manda el calculado. En <code>GameSummary</code> el scorer elige entre el automático y cualquier candidato, o vuelve al automático.</li></ul></li><li><strong>Decisiones de picheo oficiales:</strong> <code>games.win_pitcher_id</code>, <code>loss_pitcher_id</code> y <code>save_pitcher_id</code> se leen como corrección oficial cuando el juego terminó. Si están vacíos, <code>resolvePitcherDecisions</code> usa la sugerencia automática de <code>computePitcherDecisions</code> (reglas 9.17(b) y 9.19). Estadísticas, box score, webapp y Prensa usan la misma resolución.</li><li><strong>Juegos existentes y nuevos:</strong> el WPA por jugada, el MVP calculado y las decisiones automáticas se derivan al vuelo para cualquier juego con eventos. No se escriben decisiones automáticas en <code>games</code> ni en <code>game_events</code> al cerrar un juego: solo se guarda la corrección oficial del scorer. Así no hay datos calculados obsoletos ni escrituras masivas sobre juegos históricos.</li><li><strong>Sincronización:</strong> el único cambio de esquema es <code>games.mvp_player_id</code> (columna nullable con FK). <code>src/sync/repo.js</code> la mapea a <code>players</code> en <code>REFS</code>, y las validaciones aceptan el campo. Las correcciones oficiales pasan por <code>repo.update</code> y la cola local como cualquier otro cambio.</li></ul>
+<p><strong>Consecuencias:</strong> la webapp muestra probabilidad en vivo, WPA por jugada, MVP provisional y decisiones provisionales en <code>InGame</code>; <code>GameSummary</code> agrega el desglose y los selectores oficiales. Prensa muestra barra y gráfico de probabilidad, WPA en el play-by-play, MVP y decisiones de picheo con etiquetas de provisional, calculado u oficial, además del MVP en la portada. En ambos sitios el box score se completa con <code>boxscoreRoster.ts</code>: reconstruye el lineup desde <code>game_lineups</code>, eventos y sustituciones y muestra en cero a los bateadores y pitchers que todavía no tienen estadísticas, para que un juego en vivo nunca pierda integrantes del lineup. Las probabilidades son una estimación del modelo, no una predicción exacta; los pesos viven en constantes documentadas y se pueden recalibrar sin cambiar la UI. No se agrega Statcast ni apuestas.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0030-wpa-y-mvp-por-juego.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0030-wpa-y-mvp-por-juego.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

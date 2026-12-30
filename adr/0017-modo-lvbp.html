@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modo LVBP dentro del torneo · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El torneo ya tenía ronda regular, grupos y playoffs genéricos. La LVBP necesita un formato cerrado de cuatro fases con clasificación propia, desempates que en parte se resuelven en el…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0017-modo-lvbp.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0017 · Decisión de diseño</p>
+    <h1>Modo LVBP dentro del torneo</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0017-modo-lvbp.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>El torneo ya tenía ronda regular, grupos y playoffs genéricos. La LVBP necesita un formato cerrado de cuatro fases con clasificación propia, desempates que en parte se resuelven en el terreno y reglas de juego que cambian por fase. Duplicar la app como «liga LVBP» obligaría a mantener dos versiones de cada pantalla y dos tablas de torneos.</p>
+<p><strong>Contexto:</strong> un torneo LVBP sigue siendo un torneo de la app: tiene categoría, equipos inscritos, juegos y sincronización. La diferencia está en cómo se interpretan las fases, los juegos y las igualdades. Las reglas administrativas de la LVBP (roster activo semanal, importados, draft de adiciones y sustituciones, contratos y SAPVEN) pertenecen a la liga y no se implementan.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Una bandera, no un módulo.</strong> <code>tourneys.is_lvbp</code> activa el formato; <code>tourneys.lvbp_config</code> guarda fechas de fase, resoluciones oficiales y el patrón de sede de la Final. Con la bandera apagada, el torneo usa el flujo existente.</li><li><strong>Fases como etapas de <code>games</code>.</strong> La Ronda Eliminatoria usa <code>stage = 'group'</code>; las demás usan <code>wildcard</code>, <code>round_robin</code>, <code>final</code> y <code>tiebreak</code>. Las estadísticas se filtran por <code>stage</code> y los juegos de desempate no entran en la tabla ni en la ventaja de localía.</li><li><strong>Motor puro y compartido por concepto.</strong> <code>src/engines/lvbp.ts</code> y <code>web/src/domain/lvbp.ts</code> derivan posiciones, series, Comodín, Final y calendarios sin guardar estado. La webapp escribe por <code>repo</code>; el sitio de prensa solo lee.</li><li><strong>Calendarios balanceados.</strong> La Ronda Eliminatoria genera 224 juegos (8 por rival, 4 de local y 4 de visitante) y el Round Robin 40 (5 equipos, 4 por rival, 2 de local y 2 de visitante). Los juegos se crean como programados y con 9 entradas; la doble cartelera se edita a 7 entradas y un juego suspendido que continúa conserva 9.</li><li><strong>Empates sin inventar ganadores.</strong> Si dos o más equipos quedan igualados en porcentaje, la app muestra «Desempate pendiente de resolución oficial» con los criterios aplicables. El scorer confirma el orden final y escribe el motivo; la resolución queda en <code>lvbp_config.resolutions</code>. Los empates de 5.º/6.º y del Round Robin se resuelven en el terreno según las cláusulas 1.04.2, 1.04.3, 1.05.1 y 1.05.2.</li><li><strong>Reglas de juego por fase.</strong> El corredor automático de entradas extra solo se ofrece en la Ronda Eliminatoria y su carrera es sucia. El forfeit oficial es 9-0. Un juego legal empatado no se cierra: se suspende para continuarlo. No se ofrece «Tiempo cumplido» ni knockout en torneos LVBP.</li></ul>
+<p><strong>Consecuencias:</strong> el esquema de Supabase necesita <code>is_lvbp</code>, <code>lvbp_config</code> y los nuevos valores de <code>games.stage</code>; las vistas y el sitio de prensa comparten los mismos conceptos. Cambiar una regla de fases implica tocar el motor y sus pruebas, no la capa de sincronización. El borrado de un torneo o la edición de juegos sigue pasando por el motor local-first.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0017-modo-lvbp.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0017-modo-lvbp.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

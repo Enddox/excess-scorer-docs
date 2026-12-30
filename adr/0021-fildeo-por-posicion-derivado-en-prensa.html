@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fildeo por posición derivado en el sitio de prensa · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="La ficha de jugador del sitio de prensa necesita la tabla de fildeo por posición al estilo de Baseball Reference: G, GS, CG, Inn, TC, PO, A, E, DP, FPCT, RF/G y, para receptores, PB, CS y…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0021-fildeo-por-posicion-derivado-en-prensa.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0021 · Decisión de diseño</p>
+    <h1>Fildeo por posición derivado en el sitio de prensa</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0021-fildeo-por-posicion-derivado-en-prensa.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>La ficha de jugador del sitio de prensa necesita la tabla de fildeo por posición al estilo de Baseball Reference: G, GS, CG, Inn, TC, PO, A, E, DP, FPCT, RF/G y, para receptores, PB, CS y SB. Las vistas SQL actuales agregan el fildeo en una sola fila por jugador y no guardan posición, juegos iniciados, juegos completos ni entradas jugadas.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li>Las estadísticas de fildeo por posición se derivan al leer en el motor de la prensa, igual que el resto de las estadísticas del sitio. No se agregan columnas de estadísticas a Supabase.</li><li>La posición y la permanencia en cancha se reconstruyen con <code>game_lineups</code>, los eventos <code>NOTE</code>/<code>SUB</code> (<code>positionChange</code>, <code>substitution</code>, <code>lineupInactive</code>) y la tabla <code>game_substitutions</code> como respaldo. La posición inicial de un titular se obtiene revirtiendo los cambios de posición desde la posición final de su fila; la de un sustituto sale del evento de sustitución.</li><li>G cuenta apariciones defensivas en una posición. GS cuenta las que inician el juego en esa posición. CG cuenta las que empiezan y se mantienen en esa posición durante todas las entradas defensivas del equipo. Inn cuenta outs defensivos del equipo mientras el jugador está en la posición (tres outs = 1.0; un out = .1).</li><li>PO, A, E y DP salen de <code>game_event_fielders</code>; PB, CS y SB del receptor salen de los eventos del lanzamiento y de corrido. TC es <code>PO + A + E</code>, FPCT es <code>(PO + A) / TC</code> y RF/G es <code>(PO + A) / G</code>.</li><li>Los datos se agrupan por torneo, equipo y posición, con totales por posición. Las tasas se calculan al final sobre contadores sumados; no se promedian porcentajes.</li></ul>
+<p><strong>Consecuencias:</strong> el sitio de prensa no escribe en Supabase y un cambio en los lineups, sustituciones o eventos se refleja la próxima vez que se calcula la ficha. Si en el futuro se necesita una estadística de fildeo que dependa de un hecho que los eventos no guardan, se agrega el hecho al dato crudo y se deriva la estadística, no se persiste el total calculado.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0021-fildeo-por-posicion-derivado-en-prensa.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0021-fildeo-por-posicion-derivado-en-prensa.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

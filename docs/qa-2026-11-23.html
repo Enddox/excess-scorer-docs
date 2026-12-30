@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA final — versión React (23/11/2026) · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Alcance: las 9 vistas, CRUD, realtime local entre pestañas, scorer, respaldos y sincronización. Ejecutado en Edge contra http://localhost:5174 y la base real.">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/qa-2026-11-23.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>QA final — versión React (23/11/2026)</h1>
+    <p class="page-sub">Fuente: <code>docs/qa-2026-11-23.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#vistas">Vistas</a></li><li><a href="#flujos-verificados">Flujos verificados</a></li><li><a href="#hallazgos-corregidos">Hallazgos corregidos</a></li><li><a href="#nota-de-entorno">Nota de entorno</a></li></ul></nav><article class="prose">
+<p>Alcance: las 9 vistas, CRUD, realtime local entre pestañas, scorer, respaldos y sincronización. Ejecutado en Edge contra <code>http://localhost:5174</code> y la base real.</p>
+<h2 id="vistas">Vistas</h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Vista</th><th class="align-left">Resultado</th></tr></thead><tbody><tr><td class="align-left">Dashboard</td><td class="align-left">Renderiza con datos locales; sin <code>undefined</code>/<code>NaN</code></td></tr><tr><td class="align-left">Categorías</td><td class="align-left">CRUD local + sync</td></tr><tr><td class="align-left">Torneos</td><td class="align-left">CRUD con inscripción de equipos reconciliada</td></tr><tr><td class="align-left">Equipos</td><td class="align-left">CRUD local</td></tr><tr><td class="align-left">Jugadores</td><td class="align-left">CRUD local con guardas de borrado</td></tr><tr><td class="align-left">Juegos</td><td class="align-left">CRUD local + equipos inscritos desde Dexie</td></tr><tr><td class="align-left">Estadísticas</td><td class="align-left">Motor sobre <code>localApi</code></td></tr><tr><td class="align-left">Sincronización</td><td class="align-left">Estado, pendientes, traer, confirmar, enviar, fusionar, conflictos, historial, deshacer y restaurar</td></tr><tr><td class="align-left">Configuración</td><td class="align-left">Export/import sobre la copia local</td></tr></tbody></table></div>
+<p>También: Roster, Playoffs, Pre-Game, In-Game y Resumen de juego.</p>
+<h2 id="flujos-verificados">Flujos verificados</h2>
+<ul><li><strong>CRUD + fusión</strong>: alta y baja de categoría, torneo (con equipo), equipo, jugador, juego, roster y jugada; cada una confirmada, enviada y fusionada a Main; limpieza verificada en Supabase.</li><li><strong>Realtime local</strong>: crear y eliminar una categoría en una pestaña se refleja en otra sin recargar (BroadcastChannel del motor).</li><li><strong>Scorer</strong>: jugada local visible en el resumen y en el marcador antes de fusionar; anulación y edición con recálculo.</li><li><strong>Sync</strong>: contadores correctos en cada paso (<code>pendientes → sin enviar → sin fusionar → 0</code>); conflicto de clave única resuelto reconciliando lineups e inscripciones; rama sin cambios netos se cierra con “Volver a Main”.</li><li><strong>Deshacer</strong>: commit local revertido con confirmación inversa y sin tocar Main.</li><li><strong>Respaldos</strong>: exportación local de 13 tablas sin campos internos; importación reemplaza la copia local.</li><li><strong>Accesibilidad</strong>: <code>Esc</code> cierra modales, foco vuelve al disparador, tooltips de sync accesibles con teclado.</li></ul>
+<h2 id="hallazgos-corregidos">Hallazgos corregidos</h2>
+<ol><li><strong>Clave única al iniciar juego</strong>: borrar y reinsertar el lineup chocaba con <code>uq_lineups_batting_order</code>; se cambió a reconciliación en sitio. Igual en la inscripción de equipos.</li><li><strong>Borrado local sin aviso a otras pestañas</strong>: al eliminar una fila que nunca llegó al servidor, el motor no emitía el evento de la cola local; ahora sí.</li><li><strong>Rama sin cambios netos</strong>: fusionar un cambio ya revertido devolvía “No hay cambios para integrar”; la UI lo explica y sugiere “Volver a Main”.</li></ol>
+<h2 id="nota-de-entorno">Nota de entorno</h2>
+<p>Durante la sesión, Edge empezó a devolver <code>502</code> a solicitudes de módulos (<code>/src/...</code>) mientras el servidor respondía <code>200</code> a <code>curl</code> y a <code>fetch</code>. El servidor y el código quedaron verificados; el fallo es del navegador/relay (la extensión de automatización se actualizó y pidió reinicio). Se debe reiniciar Edge/OpenCode para retomar la verificación visual.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/qa-2026-11-23.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/qa-2026-11-23.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

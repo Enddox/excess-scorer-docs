@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tramo extra sin motivo por defecto y hotkeys de motivos · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Al mover un corredor más allá de la base que fija el resultado (por ejemplo, 1B a 3B en un doble y después 3B a Home), el editor creaba el tramo nuevo con motivo Throw. El momento del…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0019-tramo-extra-sin-motivo-y-hotkeys-de-motivos.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0019 · Decisión de diseño</p>
+    <h1>Tramo extra sin motivo por defecto y hotkeys de motivos</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0019-tramo-extra-sin-motivo-y-hotkeys-de-motivos.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>Al mover un corredor más allá de la base que fija el resultado (por ejemplo, 1B a 3B en un doble y después 3B a Home), el editor creaba el tramo nuevo con motivo <code>Throw</code>. El momento del avance no dice que hubo tiro: puede ser error, deflexión, obstrucción u otro motivo, así que el scorer lo tenía que corregir con el mouse. Además, las opciones de motivo no tenían teclas propias.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Sin motivo por defecto.</strong> El tramo extra creado al mover al corredor más allá de la base fijada por el resultado, y el tramo nuevo creado al dividir un tramo, arrancan sin motivo elegido. El tramo original conserva el motivo del resultado (<code>Play</code> en un hit, <code>Walk</code> en base por bolas, etc.). Los outs en la misma base siguen tomando Pickoff o Caught Stealing cuando la regla lo indica.</li><li><strong>Bloqueo hasta elegir.</strong> Mientras haya un tramo pendiente, Guardar/<code>Enter</code>/<code>Ctrl+Enter</code> no guardan; el editor muestra «Elegí el motivo de este tramo.» y el paso 4 muestra «Falta elegir el motivo de un tramo.». El estado pendiente vive solo en la UI (<code>PENDING_ADVANCE_REASON</code> en <code>src/lib/advanceLegs.ts</code>) y nunca se persiste: <code>normalizeLegs</code> lo conserva para detectarlo y los datos viejos siguen funcionando.</li><li><strong>Hotkeys con letras visibles.</strong> En la sección Motivo del Paso 4, cada grupo visible se cambia con <code>Shift+1</code>…<code>Shift+6</code> en su orden visible; cada motivo muestra una letra visible y al pulsarla se elige directo. Las letras son únicas dentro de cada grupo y pueden repetirse entre grupos; la tecla exacta se muestra en el botón. Los números solos (<code>1</code>–<code>4</code>) siguen moviendo al corredor desde cualquier sección, y <code>Tab</code>/<code>Shift+Tab</code>/<code>Enter</code> siguen disponibles.</li><li><strong>Mismo esquema en Jugada de corredor y Apelación.</strong> Los botones de tipo (Robo, Robo fallado, Pickoff, Pickoff + robo fallado, Wild Pitch, Passed Ball, Indiferencia, Avance, Out) muestran su letra; cuando el tipo es Avance u Out, los motivos se agrupan y usan <code>Shift+1</code>…<code>Shift+6</code> y letras visibles igual que el Paso 4.</li><li><strong>Alcance total del teclado.</strong> Las teclas de motivo están activas solo en la sección Motivo y no se disparan cuando el foco está en un campo editable o selector. <code>E</code> en el editor del Paso 4 sigue abriendo la sección Error cuando el motivo ya es Error; en los demás casos <code>E</code> elige Error si el grupo Tiro está activo.</li></ul>
+<p><strong>Consecuencias:</strong> el guardado ahora exige un motivo explícito para los tramos extra o divididos; el campo <code>advance_reason</code> y <code>legs[].reason</code> nunca reciben el valor pendiente. Las pruebas de motivos cubren la cobertura de letras por grupo, los tipos de Jugada de corredor y el flujo real de un doble con corredor de 1B a 3B y luego a Home.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0019-tramo-extra-sin-motivo-y-hotkeys-de-motivos.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0019-tramo-extra-sin-motivo-y-hotkeys-de-motivos.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

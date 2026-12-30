@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog v2.8.13 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El lanzador embebe la App 2.6.3 y el sitio de Prensa 2.10.2. La acción Strike se abre con K y los resultados dentro de Strike siguen usando S, L, W, P, E, C y D.">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/changelogs/launcher/v2.8.13.html">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <img src="../../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../../changelogs/index.html" aria-current="page"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Changelog · Lanzador de escritorio</p>
+    <h1>Changelog v2.8.13</h1>
+    <p class="page-sub">Fuente: <code>changelogs/launcher/v2.8.13.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<ul><li>Fecha: 2026-12-22</li><li>Componente: lanzador de escritorio (<code>launcher/</code>)</li><li>Versión: 2.8.13</li><li>Rama: <code>main</code></li></ul>
+<h2 id="paquete-con-entrada-a-strike-con-k-46">Paquete con entrada a Strike con K (#46)</h2>
+<ul><li>El lanzador embebe la App 2.6.3 y el sitio de Prensa 2.10.2. La acción Strike se abre con <code>K</code> y los resultados dentro de Strike siguen usando <code>S</code>, <code>L</code>, <code>W</code>, <code>P</code>, <code>E</code>, <code>C</code> y <code>D</code>.</li><li>El lanzador pasa a 2.8.13 y el release v2.8.12 queda intacto.</li></ul>
+<h3 id="verificación">Verificación</h3>
+<ul><li><code>cargo test</code> en <code>launcher/</code>: 21 pruebas aprobadas.</li><li><code>launcher/build.ps1</code>: App 2.6.3, Prensa 2.10.2 y <code>releases/ExcessScorer-2.8.13.exe</code> (3.162.112 bytes) generados.</li><li><code>launcher/e2e.ps1</code> sobre <code>releases/ExcessScorer-2.8.13.exe</code>: smoke completo con App 2.6.3, Prensa 2.10.2, aviso de actualización sin descargar, panel de novedades con dos versiones cerrado con <code>Esc</code>, actualización manual a la versión simulada 2.8.15 y consulta manual oculta con reanudación de ambos sitios.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/changelogs/launcher/v2.8.13.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/changelogs/launcher/v2.8.13.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../../pendientes.html">Pendientes</a>
+      <a href="../../changelogs/index.html">Changelogs</a>
+      <a href="../../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

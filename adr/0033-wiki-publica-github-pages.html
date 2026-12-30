@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki pública de documentación en GitHub Pages · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El equipo necesitaba una página única para consultar lo pendiente, lo descartado, las decisiones, los changelogs y las versiones sin abrir el repositorio privado. El repositorio…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0033-wiki-publica-github-pages.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0033 · Decisión de diseño</p>
+    <h1>Wiki pública de documentación en GitHub Pages</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0033-wiki-publica-github-pages.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>El equipo necesitaba una página única para consultar lo pendiente, lo descartado, las decisiones, los changelogs y las versiones sin abrir el repositorio privado. El repositorio <code>Enddox/ExcessScorer</code> es privado y GitHub Pages no está disponible en el plan actual para repositorios privados.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Sitio generado en <code>site/</code>.</strong> <code>tools/build_wiki.py</code> lee los Markdown del repositorio privado (<code>docs/</code>, <code>docs/adr/</code>, <code>QoL.md</code>, <code>GLOSSARY.md</code>, <code>README.md</code>, <code>MIGRATION.md</code>, <code>tasks/</code>, <code>changelogs/</code>) y genera HTML estático en <code>site/</code>. El comando <code>--check</code> valida que el HTML esté al día y que no haya enlaces locales rotos.</li><li><strong>Repositorio público solo para la web.</strong> El contenido de <code>site/</code> se publica en <code>Enddox/excess-scorer-docs</code> con GitHub Pages desde <code>main</code> en la raíz. El repositorio privado sigue siendo la fuente de verdad; el público solo contiene el HTML generado y los assets.</li><li><strong>Contenido de seguimiento.</strong> La portada muestra versiones y accesos; <code>pendientes.html</code> reúne <code>docs/pendientes.md</code> y enlaces a QoL y al plan abierto; <code>descartado.html</code> reúne lo descartado, lo retirado y lo que está en pausa desde <code>docs/descartado.md</code>; el resto del sitio cubre documentación, ADR, changelogs, versiones y búsqueda.</li><li><strong>Publicación manual.</strong> Después de fusionar cambios en <code>main</code>, se ejecuta <code>python tools/build_wiki.py</code> y <code>python tools/publish_wiki.py</code>. El script copia <code>site/</code> al repositorio público y hace commit y push.</li><li><strong>Sin secretos.</strong> El sitio no publica <code>SECURITY_AUDIT_REPORT.md</code>, <code>.env</code> ni credenciales. Los enlaces a archivos no publicados apuntan al repositorio privado.</li></ul>
+<p><strong>Consecuencias:</strong> el equipo puede abrir la documentación desde cualquier navegador, mientras el código y los documentos fuente siguen en el repositorio privado. Si cambia un documento, hay que regenerar <code>site/</code>; <code>python tools/build_wiki.py --check</code> lo detecta en el PR.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0033-wiki-publica-github-pages.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0033-wiki-publica-github-pages.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

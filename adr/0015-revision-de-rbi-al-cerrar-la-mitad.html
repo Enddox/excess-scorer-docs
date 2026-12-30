@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de RBI al cerrar la mitad · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El RBI se calculaba al agregar estadísticas desde los flags rbi de cada corredor y un filtro por evento (DP/TP, error, reverse force). No había una revisión visible: si el filtro se…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0015-revision-de-rbi-al-cerrar-la-mitad.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0015 · Decisión de diseño</p>
+    <h1>Revisión de RBI al cerrar la mitad</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0015-revision-de-rbi-al-cerrar-la-mitad.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>El RBI se calculaba al agregar estadísticas desde los flags <code>rbi</code> de cada corredor y un filtro por evento (<code>DP/TP</code>, error, reverse force). No había una revisión visible: si el filtro se equivocaba, el scorer no tenía dónde corregirlo. Con el FFM disponible en cualquier turno, el error del foul fly podía bloquear el RBI de una carrera impulsada por un hit, aunque el error perteneciera al turno y no a la jugada que la impulsó.</p>
+<p><strong>Contexto:</strong> la revisión de carreras limpias ya existía al cerrar la mitad (<code>buildEarnedRunReview</code> + <code>EarnedRunReviewDialog</code>): el sistema recomienda y el scorer confirma o corrige por carrera. El RBI no tenía ese circuito. Las reglas aplicables son 9.04(a)(1) (hit, sacrificio, jonrón, out de infield, fielder's choice), 9.04(a)(2) (bases llenas por BB, HBP o interferencia), 9.04(a)(3) (error antes de dos outs con corredor desde 3B) y 9.04(b) (sin RBI en doble play force o reverse-force).</p>
+<p><strong>Decisión:</strong></p>
+<ul><li>Al cerrar la mitad se abre una <strong>revisión de RBI</strong> por cada carrera anotada que cuenta, con una recomendación automática y la opción de acreditarla o quitarla.</li><li>La recomendación vive en <code>buildRbiReview</code>: jonrón, hit, sacrificio, fielder's choice y out de infield acreditan; DP/TP, reverse-force, wild pitch, passed ball, robo y jugadas de corrido no. BB/HBP/CI acreditan solo la carrera forzada desde 3B con las bases llenas.</li><li>Las carreras que <strong>nunca pueden llevar RBI</strong> (jugadas de corrido, ponches con WP/PB/robo, interferencia ofensiva, doble/triple play, fuerza invertida y el bateador que anota en una jugada que no es jonrón) se muestran en el modal, pero <strong>bloqueadas</strong>: no tienen botones de corrección y al confirmar quedan en <code>rbi=false</code>.</li><li>El <strong>error del FFM</strong> no bloquea el RBI: se identifica como el error <code>dropped</code> del evento con <code>meta.foulFlyMuffed</code> y se excluye del filtro de error de la jugada. Los errores reales de la jugada sí bloquean salvo que el scorer haya confirmado <code>rbiOnError</code>; la revisión permite corregir en ambos sentidos.</li><li>La decisión se guarda en <code>game_event_runners.rbi</code> (por carrera) y el evento revisado se marca con <code>meta.rbiReviewed</code>.</li><li><code>stats.ts</code> cuenta los flags <code>rbi</code> directamente cuando el evento tiene <code>rbiReviewed</code>. Los eventos sin revisar conservan el filtro anterior, para no alterar juegos viejos ni mitades cerradas antes de esta función.</li><li>La revisión de RBI se encadena después de la de carreras limpias: primero se confirma la limpieza/suciedad y después el RBI, sin superponer modales.</li><li>El marcador <code>rbiReviewed</code> no requiere columnas nuevas; viaja en el <code>meta</code> JSONB del evento y se sincroniza con el resto del evento.</li></ul>
+<p><strong>Consecuencias:</strong> el scorer ve un veredicto por carrera y puede corregirlo, igual que con las carreras limpias. El FFM deja de suprimir RBI por un error que no pertenece a la jugada. Los juegos viejos mantienen su comportamiento anterior hasta que se revise la mitad. La vista SQL <code>v_batting_game</code> sigue contando <code>rbi</code> directamente; la revisión actualiza esos flags, pero la lógica del filtro por evento queda en el motor de la app.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0015-revision-de-rbi-al-cerrar-la-mitad.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0015-revision-de-rbi-al-cerrar-la-mitad.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

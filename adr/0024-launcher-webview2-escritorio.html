@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launcher de escritorio con WebView2 embebido · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El Launcher anterior abría la App y la Prensa en el navegador predeterminado y mostraba una ventana de control en Rust sin dependencias externas. Ese modelo no permite controlar las…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0024-launcher-webview2-escritorio.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0024 · Decisión de diseño</p>
+    <h1>Launcher de escritorio con WebView2 embebido</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0024-launcher-webview2-escritorio.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>El Launcher anterior abría la App y la Prensa en el navegador predeterminado y mostraba una ventana de control en Rust sin dependencias externas. Ese modelo no permite controlar las pestañas del navegador ni cerrar una vista desde el Launcher, y la experiencia cambia según el navegador instalado. El equipo aprobó reemplazarlo por un cliente de escritorio con las vistas embebidas y mantener la versión web hosteada como fase privada posterior. La descarga e instalación automática de versiones se reemplazó después por el aviso con confirmación y panel de novedades del <a href="0025-actualizacion-notificada-y-novedades.html">ADR 0025</a>.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Cliente principal de escritorio.</strong> El Launcher pasa a ser el cliente principal del equipo. Sigue siendo un único <code>ExcessScorer-X.Y.Z.exe</code> x86 universal y el actualizador reemplaza el ejecutable anterior; a partir de 2.8.7 la ventana ya no usa el navegador externo.</li><li><strong>WebView2 embebido con <code>wry</code>.</strong> La ventana usa Win32 propio para la barra y la pantalla de Inicio, y dos <code>WebView2</code> hijos mediante <code>wry 0.58.2</code> para App y Prensa. El runtime Microsoft Edge WebView2 Runtime es obligatorio y no se empaqueta. Si falta, el Launcher muestra un aviso con el enlace de instalación y termina.</li><li><strong>Barra compacta y tres pestañas.</strong> La barra superior mide 40 px lógicos y muestra el nombre, las pestañas Inicio, App y Prensa, y los botones Maximizar/Restaurar y Pantalla completa. Inicio muestra las tarjetas de los sitios, el estado y el botón de actualización, y los botones Ocultar en bandeja y Salir. La ventana conserva <code>WS_POPUP</code> sin barra de título nativa, borde redondeado y arrastre desde la zona libre de la barra.</li><li><strong>Ventana y vistas.</strong> Maximizar ocupa el área de trabajo y respeta la barra de tareas; la barra mantiene su tamaño y los controles se anclan al borde derecho. Pantalla completa cubre el monitor, oculta la barra y se alterna con el botón o <code>F11</code>; <code>Esc</code> sale de pantalla completa. Doble clic en la barra alterna maximizar y restaurar. Cambiar de pestaña oculta una vista y muestra la otra sin detener su servidor.</li><li><strong>Ciclo de vida de cada sitio.</strong> Abrir App o Prensa inicia su servidor embebido en <code>localhost:5174</code> o <code>localhost:5173</code>, crea su WebView2 y lo muestra en la pestaña correspondiente. Cerrar el sitio destruye su WebView2 y detiene su servidor; los botones de cierre se deshabilitan cuando el sitio no está activo. Salir destruye las vistas y detiene ambos servidores. Una instancia única por usuario y una segunda ejecución muestra la ventana existente.</li><li><strong>Toma del puerto.</strong> Si el puerto 5174 o 5173 está ocupado, el Launcher cierra el proceso que lo usa y toma el puerto para conservar el origen fijo de IndexedDB. Si no puede liberarlo, muestra el aviso y no inicia ese sitio.</li><li><strong>Perfil y migración de datos.</strong> Las vistas usan un perfil WebView2 propio en <code>%LOCALAPPDATA%\ExcessScorer\WebView2</code>, separado del navegador. La migración se documenta en <code>launcher/README.md</code>: los datos locales del navegador no se comparten y hay que exportar un respaldo JSON en Configuración › Exportar todo e importarlo en la App, o sincronizar con Main antes de empezar.</li><li><strong>Archivos, descargas y enlaces.</strong> Los selectores de archivo, el portapapeles y la impresión usan las funciones de WebView2. Las descargas se guardan en <code>%USERPROFILE%\Downloads</code> con nombre único si ya existe el archivo. Los enlaces que piden ventana nueva se abren en el navegador externo solo con esquemas <code>http</code>, <code>https</code> o <code>mailto</code>; el resto se bloquea.</li><li><strong>Bandeja y actualización.</strong> Se conservan la bandeja, el ocultar con Alt+F4, <code>Esc</code> en Inicio o cerrar la ventana, el menú contextual, el autoarranque oculto, las banderas internas del actualizador y la búsqueda automática al iniciar más el botón Buscar actualizaciones. La actualización conserva la visibilidad y reanuda App y Prensa con <code>--resume-app</code> y <code>--resume-prensa</code>.</li><li><strong>Versión web hosteada.</strong> La App web no se expone como acceso público en esta etapa. Cuando se publique la versión web, el acceso requiere autenticación, autorización de personas permitidas y RLS/seguridad revisada antes de abrirla. El sitio de Prensa y la app siguen siendo el mismo build que embebe el Launcher.</li></ul>
+<p><strong>Consecuencias:</strong> el crate <code>launcher/</code> agrega <code>wry</code> y <code>webview2-com</code> como dependencias y el build publica un único <code>.exe</code> x86 de tamaño similar al anterior. La compilación y el smoke requieren WebView2 Runtime. Las pruebas pasan a cubrir pestañas, cierre de vistas, toma de puertos, maximizar, pantalla completa y descargas nativas. Esta decisión reemplaza la parte de ventana de control y apertura en navegador del <a href="0022-launcher-unico-portable.html">ADR 0022</a>; el empaquetado único, la bandeja, la regla de versiones y la autoactualización siguen vigentes.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0024-launcher-webview2-escritorio.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0024-launcher-webview2-escritorio.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

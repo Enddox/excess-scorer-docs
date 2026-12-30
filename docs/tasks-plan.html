@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan de implementación: DP/TP por jugada continua · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Hoy el crédito de doble play se calcula por evento. La regla 9.11 lo define por jugada continua: dos o tres outs entre el lanzamiento y el momento en que la bola muere o vuelve al pitcher,…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/tasks-plan.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Plan de implementación: DP/TP por jugada continua</h1>
+    <p class="page-sub">Fuente: <code>tasks/plan.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#resumen">Resumen</a></li><li><a href="#decisiones-de-arquitectura">Decisiones de arquitectura</a></li><li><a href="#modelo-de-datos">Modelo de datos</a></li><li><a href="#reglas-de-cálculo">Reglas de cálculo</a></li><li><a href="#tareas">Tareas</a><ul><li><a href="#fase-1-esquema-y-dominio">Fase 1: Esquema y dominio</a></li><li><a href="#fase-2-creación-de-eventos-y-vínculo">Fase 2: Creación de eventos y vínculo</a></li><li><a href="#fase-3-motor-de-estadísticas">Fase 3: Motor de estadísticas</a></li><li><a href="#fase-4-espejo-del-sitio-de-prensa">Fase 4: Espejo del sitio de prensa</a></li><li><a href="#fase-5-ui-documentación-y-cierre">Fase 5: UI, documentación y cierre</a></li></ul></li><li><a href="#checkpoints">Checkpoints</a><ul><li><a href="#checkpoint-1-esquema-y-dominio">Checkpoint 1: Esquema y dominio</a></li><li><a href="#checkpoint-2-creación-y-vínculo">Checkpoint 2: Creación y vínculo</a></li><li><a href="#checkpoint-3-motor">Checkpoint 3: Motor</a></li><li><a href="#checkpoint-4-espejo-y-cierre">Checkpoint 4: Espejo y cierre</a></li></ul></li><li><a href="#riesgos">Riesgos</a></li><li><a href="#preguntas-abiertas">Preguntas abiertas</a></li></ul></nav><article class="prose">
+<h2 id="resumen">Resumen</h2>
+<p>Hoy el crédito de doble play se calcula por evento. La regla 9.11 lo define por <strong>jugada continua</strong>: dos o tres outs entre el lanzamiento y el momento en que la bola muere o vuelve al pitcher, sin error entre los putouts. Este cambio modela esa jugada con un <code>play_id</code>, agrupa los eventos vinculados y deriva el crédito de DP/TP una sola vez por jugada. También corrige el RBI para que solo se anule en force/reverse-force DP (9.04(b)(1)) y aplica 5.08(a) a las carreras cuando el tercer out ocurre en un evento posterior.</p>
+<h2 id="decisiones-de-arquitectura">Decisiones de arquitectura</h2>
+<ul><li><strong><code>game_events.play_id</code></strong>: columna <code>UUID</code> con default <code>gen_random_uuid()</code>. El cliente genera el UUID al iniciar una jugada y las continuaciones copian el del evento anterior. Los eventos existentes se rellenan con un UUID por evento. Un <code>PA</code> siempre inicia jugada; solo <code>BR</code> y apelación pueden continuar.</li><li><strong><code>game_event_fielders.out_index</code></strong>: entero nullable en las filas de error. Indica cuántos outs había cuando ocurrió el error dentro de la jugada. <code>0</code> = antes del primer out; <code>N</code> = después del último. El DP/TP se suprime solo si <code>0 &lt; out_index &lt; total_outs</code>. Los errores sin <code>out_index</code> (viejos o automáticos) se tratan de forma conservadora: anulan el DP, para no cambiar el pasado.</li><li><strong><code>meta.dpKind</code></strong>: <code>force</code> | <code>reverseForce</code> | <code>none</code> en el evento <code>PA</code> que inicia la jugada. Reemplaza el checkbox <code>reverseForce</code> en la UI. El valor inicial se propone según el batazo y los outs; el scorer lo corrige. Los eventos viejos con <code>reverseForce</code> se siguen leyendo.</li><li><strong>Crédito derivado</strong>: no se guarda el DP/TP. Un módulo compartido agrupa los eventos por <code>play_id</code>, suma outs, fielders y errores, y devuelve el crédito. Lo usan <code>computeState</code>, <code>stats</code> y el espejo de <code>web/</code>.</li><li><strong>RBI fiel</strong>: solo se anula en force/reverse-force DP/TP (9.04(b)(1)). En un DP/TP no force, la carrera puede impulsarse si la regla 9.04(a) lo permite; el scorer lo marca con un checkbox de RBI por corredor que anota. En force/reverse-force el checkbox queda deshabilitado.</li><li><strong>5.08(a) entre eventos</strong>: el tercer out se calcula sobre la jugada completa. Si es force, el bateador antes de primera o una apelación por no tocar base, la carrera no cuenta aunque haya ocurrido en un evento anterior. Afecta el scoreboard, el line score, las estadísticas y las carreras limpias.</li><li><strong><code>K_CS</code>/<code>KL_CS</code></strong>: se mantienen como atajo de un solo evento con dos outs. No necesitan <code>play_id</code> compartido ni <code>dpKind</code> (no es force).</li><li><strong>Compatibilidad</strong>: los eventos sin <code>play_id</code> se tratan como jugadas propias. Los eventos sin <code>dpKind</code> y con resultado <code>DP</code>/<code>TP</code> conservan el comportamiento actual de RBI. No se reescriben eventos existentes.</li><li><strong>Edición/anulación</strong>: se permite desvincular o anular con advertencia; no se reescriben otros eventos de la jugada. El scorer ajusta los demás si quiere separarlos.</li><li><strong>PBP</strong>: el evento vinculado muestra una línea “Continúa la jugada anterior”. No se agrupa visualmente.</li></ul>
+<h2 id="modelo-de-datos">Modelo de datos</h2>
+<pre><code class="language-sql">ALTER TABLE game_events
+    ADD COLUMN IF NOT EXISTS play_id UUID;
+
+UPDATE game_events
+SET play_id = gen_random_uuid()
+WHERE play_id IS NULL;
+
+ALTER TABLE game_events
+    ALTER COLUMN play_id SET DEFAULT gen_random_uuid();
+
+CREATE INDEX IF NOT EXISTS idx_game_events_play
+    ON game_events(game_id, play_id);
+
+ALTER TABLE game_event_fielders
+    ADD COLUMN IF NOT EXISTS out_index INTEGER;</code></pre>
+<p>Los tipos de <code>src/engines/scoring.ts</code>, <code>src/lib/fielding.ts</code> y <code>web/src/domain/types.ts</code> incorporan <code>play_id</code> y <code>out_index</code>. El repo local de Dexie no necesita índice nuevo; los campos viajan en el objeto.</p>
+<h2 id="reglas-de-cálculo">Reglas de cálculo</h2>
+<ol><li>Agrupar los eventos no anulados por <code>play_id</code>; si falta, usar <code>event:&lt;id&gt;</code>.</li><li>Ordenar por <code>seq</code>.</li><li>Contar los outs del grupo (<code>outcome</code> en <code>out</code>/<code>forced</code>/<code>tagged</code>/<code>appealed</code>).</li><li>Si hay 2+ outs y ningún error entre putouts, acreditar DP (2) o TP (3) a cada fielder con putout o asistencia del grupo, una sola vez por jugada.</li><li>Un error anula el crédito si su <code>out_index</code> está entre <code>1</code> y <code>outs - 1</code>; si no tiene <code>out_index</code>, se trata como conservador y anula.</li><li><code>meta.noDpCredit</code> en cualquier evento del grupo sigue anulando el crédito.</li><li>El RBI del grupo se anula si <code>dpKind</code> es <code>force</code> o <code>reverseForce</code>, o si el evento viejo con <code>DP</code>/<code>TP</code> no tiene <code>dpKind</code>. En <code>none</code>, se usa el flag <code>rbi</code> de cada corredor.</li><li>Para 5.08(a), construir los avances del grupo en orden y aplicar el tercer out con <code>applyThirdOut</code> usando los outs previos al grupo y el <code>thirdOutTiming</code> del evento que contiene el tercer out. El resultado manda sobre <code>is_counted</code>.</li></ol>
+<h2 id="tareas">Tareas</h2>
+<h3 id="fase-1-esquema-y-dominio">Fase 1: Esquema y dominio</h3>
+<h4 id="tarea-1-migración-de-esquema">Tarea 1: Migración de esquema</h4>
+<p><strong>Descripción:</strong> Agregar <code>play_id</code> a <code>game_events</code> y <code>out_index</code> a <code>game_event_fielders</code>, con backfill e índice.</p>
+<p><strong>Criterios de aceptación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Las columnas existen en Supabase y en <code>supabase_schema.sql</code>.</li><li class="task"><input type="checkbox" disabled> Todos los eventos existentes tienen <code>play_id</code> no nulo.</li><li class="task"><input type="checkbox" disabled> El índice <code>(game_id, play_id)</code> existe.</li><li class="task"><input type="checkbox" disabled> <code>npm run typecheck</code> pasa.</li></ul>
+<p><strong>Verificación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Consulta SQL de conteo de nulos = 0.</li><li class="task"><input type="checkbox" disabled> <code>npm run typecheck</code>.</li></ul>
+<p><strong>Dependencias:</strong> Ninguna.</p>
+<p><strong>Archivos:</strong> <code>supabase_schema.sql</code>.</p>
+<p><strong>Alcance:</strong> S.</p>
+<h4 id="tarea-2-tipos-y-helpers-de-jugada">Tarea 2: Tipos y helpers de jugada</h4>
+<p><strong>Descripción:</strong> Agregar <code>play_id</code>, <code>out_index</code>, <code>DpKind</code> y helpers para agrupar eventos, contar outs, errores y proponer <code>dpKind</code>.</p>
+<p><strong>Criterios de aceptación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> <code>groupEventsByPlay</code> agrupa por <code>play_id</code> y usa <code>event:&lt;id&gt;</code> como fallback.</li><li class="task"><input type="checkbox" disabled> <code>defaultDpKind</code> propone <code>force</code> para GB/BUNT y <code>none</code> para FB/LD/PU.</li><li class="task"><input type="checkbox" disabled> Los helpers no dependen de React ni de Supabase.</li><li class="task"><input type="checkbox" disabled> Pruebas unitarias cubren grupos, outs y errores.</li></ul>
+<p><strong>Verificación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> <code>npm test</code>.</li></ul>
+<p><strong>Dependencias:</strong> Tarea 1.</p>
+<p><strong>Archivos:</strong> <code>src/engines/scoring.ts</code>, <code>src/lib/fielding.ts</code>, <code>src/lib/playGroups.ts</code> (nuevo), <code>src/lib/playGroups.test.ts</code>.</p>
+<p><strong>Alcance:</strong> M.</p>
+<h3 id="fase-2-creación-de-eventos-y-vínculo">Fase 2: Creación de eventos y vínculo</h3>
+<h4 id="tarea-3-playid-en-todos-los-eventos">Tarea 3: <code>play_id</code> en todos los eventos</h4>
+<p><strong>Descripción:</strong> Asignar <code>play_id</code> al crear eventos. <code>PA</code> siempre nuevo; <code>SUB</code>/<code>NOTE</code> nuevo; <code>BR</code> nuevo salvo que continúe.</p>
+<p><strong>Criterios de aceptación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Todo <code>repo.insert('game_events')</code> incluye <code>play_id</code>.</li><li class="task"><input type="checkbox" disabled> Una jugada nueva tiene un UUID distinto.</li><li class="task"><input type="checkbox" disabled> Una continuación copia el <code>play_id</code> del evento anterior.</li><li class="task"><input type="checkbox" disabled> Si el evento anterior no tiene <code>play_id</code>, se asigna uno a ambos.</li></ul>
+<p><strong>Verificación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Prueba unitaria de creación.</li><li class="task"><input type="checkbox" disabled> <code>npm run typecheck</code>.</li></ul>
+<p><strong>Dependencias:</strong> Tarea 2.</p>
+<p><strong>Archivos:</strong> <code>src/components/ingame/PlayEntry.tsx</code>, <code>BrPlayDialog.tsx</code>, <code>NonPitchDialog.tsx</code>, <code>TurnEditor.tsx</code>, <code>src/pages/InGame.tsx</code>.</p>
+<p><strong>Alcance:</strong> M.</p>
+<h4 id="tarea-4-checkbox-continúa-la-jugada-anterior">Tarea 4: Checkbox “Continúa la jugada anterior”</h4>
+<p><strong>Descripción:</strong> Mostrar el checkbox en el diálogo de jugada de corredor y apelación; guardar el vínculo.</p>
+<p><strong>Criterios de aceptación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Se muestra solo si el evento anterior es <code>PA</code>/<code>BR</code> de la misma mitad.</li><li class="task"><input type="checkbox" disabled> Apelación viene encendida; el resto, apagado.</li><li class="task"><input type="checkbox" disabled> Al desvincular un evento con otros eventos en la jugada, aparece una advertencia.</li><li class="task"><input type="checkbox" disabled> El PBP muestra “Continúa la jugada anterior” en el evento vinculado.</li></ul>
+<p><strong>Verificación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> E2E: K + PO vinculado suma DP; sin vínculo no suma.</li><li class="task"><input type="checkbox" disabled> E2E: apelación vinculada.</li></ul>
+<p><strong>Dependencias:</strong> Tarea 3.</p>
+<p><strong>Archivos:</strong> <code>BrPlayDialog.tsx</code>, <code>src/lib/pbp.ts</code>, <code>src/components/ingame/PlayByPlay.tsx</code>.</p>
+<p><strong>Alcance:</strong> M.</p>
+<h3 id="fase-3-motor-de-estadísticas">Fase 3: Motor de estadísticas</h3>
+<h4 id="tarea-5-crédito-dptp-por-grupo">Tarea 5: Crédito DP/TP por grupo</h4>
+<p><strong>Descripción:</strong> Reemplazar el crédito por evento por el crédito por jugada continua.</p>
+<p><strong>Criterios de aceptación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Un grupo con 2 outs acredita DP a cada fielder con putout/asistencia, una vez.</li><li class="task"><input type="checkbox" disabled> Un grupo con 3 outs acredita TP.</li><li class="task"><input type="checkbox" disabled> Un error con <code>out_index</code> entre putouts anula el crédito.</li><li class="task"><input type="checkbox" disabled> Un error después del último putout no lo anula.</li><li class="task"><input type="checkbox" disabled> Los eventos viejos sin <code>play_id</code> conservan su crédito actual.</li><li class="task"><input type="checkbox" disabled> <code>K_CS</code> sigue sumando DP.</li></ul>
+<p><strong>Verificación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Unitarias: K+PO, apelación, error entre/después, TP, sin vínculo.</li><li class="task"><input type="checkbox" disabled> <code>npm test</code>.</li></ul>
+<p><strong>Dependencias:</strong> Tarea 2.</p>
+<p><strong>Archivos:</strong> <code>src/engines/stats.ts</code>, <code>src/engines/stats.test.ts</code>, <code>src/lib/playGroups.ts</code>.</p>
+<p><strong>Alcance:</strong> M.</p>
+<h4 id="tarea-6-rbi-fiel-a-904b1">Tarea 6: RBI fiel a 9.04(b)(1)</h4>
+<p><strong>Descripción:</strong> Agregar el selector <code>dpKind</code> y el checkbox de RBI por corredor; anular RBI solo en force/reverse-force.</p>
+<p><strong>Criterios de aceptación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> El selector reemplaza <code>reverseForce</code> en el panel de arbitraje.</li><li class="task"><input type="checkbox" disabled> Force/reverse-force anula el RBI del grupo.</li><li class="task"><input type="checkbox" disabled> No force permite marcar RBI por corredor que anota.</li><li class="task"><input type="checkbox" disabled> El checkbox de RBI queda deshabilitado en force/reverse-force.</li><li class="task"><input type="checkbox" disabled> Los eventos viejos sin <code>dpKind</code> conservan el comportamiento actual.</li></ul>
+<p><strong>Verificación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Unitarias: force sin RBI; fly DP con RBI; reverse force sin RBI.</li><li class="task"><input type="checkbox" disabled> E2E: DP de fly con carrera y RBI.</li></ul>
+<p><strong>Dependencias:</strong> Tarea 5.</p>
+<p><strong>Archivos:</strong> <code>PlayEntry.tsx</code>, <code>src/engines/stats.ts</code>, <code>src/engines/validations.ts</code>, <code>src/lib/fielding.ts</code>.</p>
+<p><strong>Alcance:</strong> M.</p>
+<h4 id="tarea-7-508a-entre-eventos">Tarea 7: 5.08(a) entre eventos</h4>
+<p><strong>Descripción:</strong> Calcular el tercer out sobre la jugada completa y decidir si las carreras cuentan; usar el resultado en <code>computeState</code> y <code>stats</code>.</p>
+<p><strong>Criterios de aceptación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Una apelación que es tercer out por force, bateador antes de primera o no tocar base anula la carrera anterior.</li><li class="task"><input type="checkbox" disabled> El scoreboard, el line score y las estadísticas coinciden.</li><li class="task"><input type="checkbox" disabled> Las carreras limpias usan el conteo corregido.</li><li class="task"><input type="checkbox" disabled> Los eventos viejos conservan su conteo actual.</li></ul>
+<p><strong>Verificación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Unitarias: apelación tercera out; force tercera out; carrera que sí cuenta.</li><li class="task"><input type="checkbox" disabled> E2E: apelación con carrera anulada.</li></ul>
+<p><strong>Dependencias:</strong> Tarea 5.</p>
+<p><strong>Archivos:</strong> <code>src/engines/scoring.ts</code>, <code>src/engines/thirdOut.ts</code>, <code>src/engines/stats.ts</code>, <code>src/lib/playGroups.ts</code>, pruebas.</p>
+<p><strong>Alcance:</strong> L (revisar y dividir si toca más de 5 archivos).</p>
+<h3 id="fase-4-espejo-del-sitio-de-prensa">Fase 4: Espejo del sitio de prensa</h3>
+<h4 id="tarea-8-web-con-la-misma-lógica">Tarea 8: <code>web/</code> con la misma lógica</h4>
+<p><strong>Descripción:</strong> Replicar <code>play_id</code>, <code>out_index</code>, <code>dpKind</code>, crédito por grupo, RBI y 5.08 en el dominio del sitio de prensa.</p>
+<p><strong>Criterios de aceptación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> <code>web/src/domain/scoring.ts</code> y <code>stats.ts</code> leen los campos nuevos.</li><li class="task"><input type="checkbox" disabled> El crédito de DP/TP y el RBI coinciden con la app.</li><li class="task"><input type="checkbox" disabled> <code>web</code> typecheck, tests y build pasan.</li></ul>
+<p><strong>Verificación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> <code>cd web &amp;&amp; npm run typecheck &amp;&amp; npm test &amp;&amp; npm run build</code>.</li></ul>
+<p><strong>Dependencias:</strong> Tareas 5-7.</p>
+<p><strong>Archivos:</strong> <code>web/src/domain/scoring.ts</code>, <code>stats.ts</code>, <code>types.ts</code>, pruebas.</p>
+<p><strong>Alcance:</strong> M.</p>
+<h3 id="fase-5-ui-documentación-y-cierre">Fase 5: UI, documentación y cierre</h3>
+<h4 id="tarea-9-selector-outindex-en-errores">Tarea 9: Selector <code>out_index</code> en errores</h4>
+<p><strong>Descripción:</strong> Agregar el selector de posición del error en el editor de fildeo (BR/apelación).</p>
+<p><strong>Criterios de aceptación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> El selector muestra “Antes del out 1”, “Entre el out 1 y el 2”, …, “Después del out N”.</li><li class="task"><input type="checkbox" disabled> El valor se guarda en <code>out_index</code>.</li><li class="task"><input type="checkbox" disabled> Los errores automáticos sin selector quedan en null y se tratan como conservadores.</li></ul>
+<p><strong>Verificación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> E2E: error entre outs anula DP; error después no.</li></ul>
+<p><strong>Dependencias:</strong> Tareas 2 y 5.</p>
+<p><strong>Archivos:</strong> <code>FieldingEditor.tsx</code>, <code>BrPlayDialog.tsx</code>, <code>src/lib/fielding.ts</code>.</p>
+<p><strong>Alcance:</strong> S.</p>
+<h4 id="tarea-10-documentación-y-versión">Tarea 10: Documentación y versión</h4>
+<p><strong>Descripción:</strong> ADR, glosario, checklist y versión.</p>
+<p><strong>Criterios de aceptación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> ADR 0014 “Crédito de DP/TP por jugada continua”.</li><li class="task"><input type="checkbox" disabled> <code>GLOSSARY.md</code> con jugada continua, force DP y reverse-force DP.</li><li class="task"><input type="checkbox" disabled> <code>docs/checklist-react-gaps.md</code>, <code>docs/pendientes.md</code> y <code>docs/paridad-legacy-react.md</code> actualizados.</li><li class="task"><input type="checkbox" disabled> <code>APP_VERSION</code> actualizada si corresponde.</li></ul>
+<p><strong>Verificación:</strong></p>
+<ul><li class="task"><input type="checkbox" disabled> Revisión de enlaces y <code>git diff --check</code>.</li></ul>
+<p><strong>Dependencias:</strong> Tareas 1-9.</p>
+<p><strong>Archivos:</strong> <code>docs/adr/</code>, <code>GLOSSARY.md</code>, docs, <code>src/config.ts</code>.</p>
+<p><strong>Alcance:</strong> S.</p>
+<h2 id="checkpoints">Checkpoints</h2>
+<h3 id="checkpoint-1-esquema-y-dominio">Checkpoint 1: Esquema y dominio</h3>
+<ul><li class="task"><input type="checkbox" disabled> Migración aplicada.</li><li class="task"><input type="checkbox" disabled> Typecheck y unitarias pasan.</li></ul>
+<h3 id="checkpoint-2-creación-y-vínculo">Checkpoint 2: Creación y vínculo</h3>
+<ul><li class="task"><input type="checkbox" disabled> Un K + PO vinculado se guarda con el mismo <code>play_id</code>.</li><li class="task"><input type="checkbox" disabled> El PBP muestra la continuación.</li></ul>
+<h3 id="checkpoint-3-motor">Checkpoint 3: Motor</h3>
+<ul><li class="task"><input type="checkbox" disabled> DP/TP por grupo y RBI fiel pasan unitarias.</li><li class="task"><input type="checkbox" disabled> 5.08(a) entre eventos pasa unitarias.</li></ul>
+<h3 id="checkpoint-4-espejo-y-cierre">Checkpoint 4: Espejo y cierre</h3>
+<ul><li class="task"><input type="checkbox" disabled> <code>web</code> pasa typecheck, tests y build.</li><li class="task"><input type="checkbox" disabled> <code>npm run verify</code> pasa.</li><li class="task"><input type="checkbox" disabled> E2E nuevos pasan.</li></ul>
+<h2 id="riesgos">Riesgos</h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Riesgo</th><th class="align-left">Impacto</th><th class="align-left">Mitigación</th></tr></thead><tbody><tr><td class="align-left">5.08(a) entre eventos toca <code>computeState</code>, line score y carreras limpias</td><td class="align-left">Alto</td><td class="align-left">Hacerlo en una tarea separada, con pruebas de apelación y force; comparar scoreboard y stats.</td></tr><tr><td class="align-left">El crédito por grupo duplica DP en fielders que aparecen en varios eventos</td><td class="align-left">Medio</td><td class="align-left">Acreditar una vez por jugada con un <code>Set</code> de fielders.</td></tr><tr><td class="align-left">El backfill de <code>play_id</code> en Supabase</td><td class="align-left">Medio</td><td class="align-left">Migración idempotente; verificar nulos; el motor tolera null.</td></tr><tr><td class="align-left">El <code>out_index</code> es ambiguo para errores automáticos</td><td class="align-left">Medio</td><td class="align-left">Default null conservador; selector solo para errores manuales.</td></tr><tr><td class="align-left">Divergencia entre la app y <code>web/</code></td><td class="align-left">Medio</td><td class="align-left">Tarea 8 con pruebas espejo y build.</td></tr><tr><td class="align-left">Un evento viejo sin <code>dpKind</code> cambia su RBI</td><td class="align-left">Bajo</td><td class="align-left">Fallback al comportamiento actual.</td></tr></tbody></table></div>
+<h2 id="preguntas-abiertas">Preguntas abiertas</h2>
+<ul><li>Ninguna de diseño. Queda definir el número de versión al publicar.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/tasks/plan.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/tasks/plan.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

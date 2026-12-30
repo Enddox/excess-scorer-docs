@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selección dedicada de torneo · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El desplegable de torneo de la cabecera ocupaba espacio, escondía la lista en un menú y no daba contexto para elegir entre torneos. Se reemplaza por una página de selección y un botón…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0028-seleccion-de-torneo.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0028 · Decisión de diseño</p>
+    <h1>Selección dedicada de torneo</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0028-seleccion-de-torneo.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>El desplegable de torneo de la cabecera ocupaba espacio, escondía la lista en un menú y no daba contexto para elegir entre torneos. Se reemplaza por una página de selección y un botón único en la cabecera.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Ruta <code>/torneos</code>.</strong> Tabla con todos los torneos ordenados de más reciente a más antiguo por fecha del último juego del torneo. Si un torneo no tiene juegos, se usa <code>end_date</code> y luego <code>start_date</code>. Las columnas son Torneo (con abreviatura y marca LVBP), Categoría, Estado, Último juego, Fechas, Equipos y Juegos.</li><li><strong>Pre página en <code>/</code>.</strong> Al entrar a <code>/</code> sin <code>?t=</code> y sin torneo guardado se muestra la misma selección. Si hay un torneo guardado válido, <code>/</code> lo abre y escribe <code>?t=</code> en la URL. Con <code>?t=</code> válido, ese torneo manda.</li><li><strong>Botón único en la cabecera.</strong> Sustituye al desplegable. Muestra el torneo activo y abre <code>/torneos</code>; en la página de selección muestra <strong>Elegir torneo</strong> con estado activo. El ticker de juegos se oculta en <code>/torneos</code> y cuando no hay torneo elegido.</li><li><strong>Elegir torneo.</strong> Un clic en una fila guarda el torneo en el store persistente y navega a <code>/?t=id</code>, que es el inicio del torneo elegido. La tabla es una sola pieza clicable por fila con el enlace en el nombre.</li><li><strong>Rutas internas sin <code>?t=</code>.</strong> Mantienen la resolución anterior para enlaces directos: usan el torneo guardado o, si no hay, el torneo activo o el primero. La página de selección no modifica el torneo guardado hasta que se elige uno.</li></ul>
+<p><strong>Consecuencias:</strong> la portada funciona como selector en la primera visita, la cabecera queda más simple y la elección de torneo muestra información útil en una tabla consistente con el resto de Prensa. Las pruebas E2E cubren la pre página, el orden por último juego, la persistencia del torneo y el cambio desde una entidad.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0028-seleccion-de-torneo.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0028-seleccion-de-torneo.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

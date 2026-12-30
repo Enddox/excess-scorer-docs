@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EH y órdenes de bateo ampliados — implementación · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Estado: implementado (2026-10-28). Modelo B: de 1 a 5 EH por lado. DH y EH">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/eh-lineups.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>EH y órdenes de bateo ampliados — implementación</h1>
+    <p class="page-sub">Fuente: <code>docs/eh-lineups.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#1-qué-existe-hoy">1. Qué existe hoy</a></li><li><a href="#2-los-tres-modelos-posibles">2. Los tres modelos posibles</a><ul><li><a href="#a-9--dh-sin-eh">A. 9 + DH (sin EH)</a></li><li><a href="#b-eh--bateadores-extra--implementado">B. EH — bateadores extra — implementado</a></li><li><a href="#c-todos-batean--orden-continuo">C. “Todos batean” / orden continuo</a></li></ul></li><li><a href="#3-impacto-técnico">3. Impacto técnico</a><ul><li><a href="#pregame-scorerjsscorerjs--scorerindexhtml--implementado">Pregame (scorer/js/scorer.js + scorer/index.html) — implementado</a></li><li><a href="#scorer-en-vivo-jsappjs">Scorer en vivo (js/app.js)</a></li><li><a href="#stats-y-reportes">Stats y reportes</a></li><li><a href="#importexport-y-realtime">Import/export y realtime</a></li></ul></li><li><a href="#4-dónde-se-guarda-el-modo-resuelto-derivado">4. Dónde se guarda el “modo” (resuelto: derivado)</a></li><li><a href="#5-reglas-y-casos-límite">5. Reglas y casos límite</a></li><li><a href="#6-ruta-implementada-modelo-b-eh">6. Ruta implementada (modelo B: EH)</a></li><li><a href="#7-lo-que-no-cambia">7. Lo que no cambia</a></li></ul></nav><article class="prose">
+<blockquote><p><strong>Estado: implementado (2026-10-28).</strong> Modelo B: de 1 a 5 EH por lado. DH y EH pueden estar activos a la vez: EH agrega turnos extra y DH saca al pitcher del orden. No se agregaron columnas ni tablas: el modo se deriva de las filas y <code>game_lineups.batting_order</code> se amplió a 1..14. “Todos batean” con orden variable y entradas tardías siguen sin implementarse.</p></blockquote>
+<h2 id="1-qué-existe-hoy">1. Qué existe hoy</h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Pieza</th><th class="align-left">Estado actual</th></tr></thead><tbody><tr><td class="align-left"><code>scorer/js/scorer.js</code></td><td class="align-left"><code>BATTING_SLOTS = 9</code>; el Pregame dibuja 9 turnos y suma <code>ehCount</code> (1..5) cuando EH está activo.</td></tr><tr><td class="align-left"><code>game_lineups.batting_order</code></td><td class="align-left"><code>1..14</code> (9 turnos + hasta 5 EH).</td></tr><tr><td class="align-left"><code>uq_lineups_batting_order</code></td><td class="align-left">Único parcial <code>(game_id, side, batting_order) WHERE active AND batting_order IS NOT NULL</code>.</td></tr><tr><td class="align-left">DH</td><td class="align-left">Fila extra con <code>batting_order NULL</code>, <code>position 'P'</code>, <code>role 'defensive'</code> (OBR 5.11).</td></tr><tr><td class="align-left">EH</td><td class="align-left">Filas extra con <code>position 'EH'</code> y <code>role 'EH'</code>; sin DH el pitcher batea en el orden y con DH va en su fila aparte.</td></tr><tr><td class="align-left"><code>game_lineups.position</code></td><td class="align-left">Permite <code>P,C,1B,2B,3B,SS,LF,CF,RF,DH,PH,PR,EH</code>. <strong>No</strong> permite <code>IF</code> ni <code>OF</code>: esas son clasificaciones de roster, no posiciones defensivas.</td></tr><tr><td class="align-left"><code>game_lineups.role</code></td><td class="align-left">Permite <code>starter,DH,PH,PR,EH,defensive</code>.</td></tr><tr><td class="align-left"><code>players.position</code> / <code>tourney_rosters.position</code></td><td class="align-left">Clasificación del jugador: posiciones de campo, <code>IF</code>, <code>OF</code> y <code>DH</code>. <strong>No</strong> permiten <code>EH</code>.</td></tr><tr><td class="align-left"><code>computeState()</code></td><td class="align-left">No mira el orden al bate: deriva inning, outs y bases de <code>game_events</code>.</td></tr><tr><td class="align-left">Scorer en vivo (<code>js/app.js</code>)</td><td class="align-left">El bateador se elige a mano de un <code>&lt;select&gt;</code> con la alineación activa; los turnos 10+ aparecen igual.</td></tr><tr><td class="align-left">Stats (<code>v_batting_game</code>, <code>v_pitching_game</code>, <code>v_fielding_game</code>)</td><td class="align-left">Agrupan por <code>player_id</code>; no asumen 9.</td></tr><tr><td class="align-left">Reportes / import-export</td><td class="align-left">Leen vistas y tablas; no asumen 9.</td></tr></tbody></table></div>
+<p>Conclusión: el esquema tolera las filas 10..14 y <code>position = 'EH'</code>; la UI del Pregame, la validación y el <code>CHECK</code> de <code>batting_order</code> ya quedaron adaptados.</p>
+<h2 id="2-los-tres-modelos-posibles">2. Los tres modelos posibles</h2>
+<h3 id="a-9--dh-sin-eh">A. 9 + DH (sin EH)</h3>
+<ul><li>9 turnos; el pitcher no batea y queda en fila aparte (<code>batting_order NULL</code>).</li><li>OBR 5.11. Es el único modelo cubierto por las reglas oficiales.</li></ul>
+<h3 id="b-eh--bateadores-extra--implementado">B. EH — bateadores extra — implementado</h3>
+<ul><li>9 turnos + de 1 a 5 <code>EH</code> que no juegan a la defensa.</li><li><strong>Puede combinarse con DH</strong>: si DH está activo, el pitcher no batea y queda en fila aparte; los EH siguen siendo turnos extra. Sin DH, el pitcher batea dentro del orden (posición <code>P</code>).</li><li>El EH es un <strong>rol/turno</strong>, no una posición de roster: no se agregó a <code>players.position</code> ni a <code>tourney_rosters.position</code>.</li><li>Encaja en el esquema sin columnas nuevas: 9 + N filas, 9 posiciones de campo únicas y N filas con <code>position 'EH'</code>.</li></ul>
+<h3 id="c-todos-batean--orden-continuo">C. “Todos batean” / orden continuo</h3>
+<ul><li>N = tamaño del roster (10–15+). Los 9 defensivos cambian por inning; todos batean.</li><li>Suele permitir sustituciones libres y entradas tardías al final del orden.</li><li>Requiere decidir qué pasa si un jugador se va (turno omitido vs. out automático).</li><li>En el esquema: N filas, 9 con posición defensiva y N−9 con <code>position NULL</code> o <code>'EH'</code>.</li></ul>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Tema</th><th class="align-left">A. 9 + DH</th><th class="align-left">B. EH (1..5)</th><th class="align-left">C. Todos batean (N)</th></tr></thead><tbody><tr><td class="align-left">Turnos en <code>game_lineups</code></td><td class="align-left">9 (+1 pitcher NULL)</td><td class="align-left">9+N (+1 pitcher NULL si además hay DH)</td><td class="align-left">N</td></tr><tr><td class="align-left">Pitcher batea</td><td class="align-left">No</td><td class="align-left">Sí, salvo con DH</td><td class="align-left">Sí</td></tr><tr><td class="align-left"><code>position 'EH'</code></td><td class="align-left">No</td><td class="align-left">1..5 filas</td><td class="align-left">N−9 filas</td></tr><tr><td class="align-left"><code>batting_order</code> máximo</td><td class="align-left">9</td><td class="align-left">14</td><td class="align-left">N (¿15? ¿20?)</td></tr><tr><td class="align-left">Cambio de <code>CHECK</code></td><td class="align-left">Ninguno</td><td class="align-left">1..14 (hecho)</td><td class="align-left">Sí (ampliar el tope)</td></tr><tr><td class="align-left">Columna nueva</td><td class="align-left">No</td><td class="align-left">No</td><td class="align-left">Probablemente sí (ver §4)</td></tr></tbody></table></div>
+<h2 id="3-impacto-técnico">3. Impacto técnico</h2>
+<h3 id="pregame-scorerjsscorerjs--scorerindexhtml--implementado">Pregame (<code>scorer/js/scorer.js</code> + <code>scorer/index.html</code>) — implementado</h3>
+<ul><li>El lineup mide <code>9 + ehCount</code>; el tope de la UI es 5 EH (<code>MAX_EH</code>).</li><li>Los turnos extra se crean con <code>position 'EH'</code>; <code>EH</code> también se puede elegir en cualquier turno del orden. La validación exige exactamente <code>ehCount</code> filas <code>EH</code>.</li><li><strong>DH y EH son independientes</strong>: activar o desactivar uno no cambia el otro. Con ambos activos, el lineup mide <code>9 + ehCount</code>, el DH ocupa uno de esos turnos y el pitcher va en fila aparte.</li><li>El selector de <strong>pitcher abridor</strong> solo existe con DH; sin DH el pitcher es un turno más (posición <code>P</code>).</li><li>Validaciones: cantidad de turnos, 9 posiciones de campo únicas, cantidad exacta de <code>EH</code>, pitcher dentro del orden solo sin DH, roster suficiente (9 + EH, más 1 si hay DH).</li><li>El borrador local subió a <code>DRAFT_VERSION = 2</code> y guarda <code>eh</code>, <code>ehCount</code> y las filas que existan (tamaño variable, mismo formato).</li></ul>
+<h3 id="scorer-en-vivo-jsappjs">Scorer en vivo (<code>js/app.js</code>)</h3>
+<ul><li>El <code>&lt;select&gt;</code> de bateador y el modal de sustitución listan la alineación activa: un turno 10+ aparece sin cambios.</li><li><code>api.substitute()</code> conserva <code>batting_order</code> del jugador que sale, así que un EH o un turno 12 se sustituye igual que uno de los 9.</li><li><code>computeState()</code> <strong>no cambia</strong>.</li></ul>
+<h3 id="stats-y-reportes">Stats y reportes</h3>
+<ul><li><code>v_batting_game</code> ya devuelve una fila por bateador con PA: un 10.º bateador aparece solo.</li><li>Box score y reportes listan a quien tenga PA; no hay que tocar plantillas.</li><li><code>v_fielding_game</code> no se ve afectada (solo cuenta eventos de fildeo).</li><li>Ojo con “todos batean”: un jugador con 0 PA no aparece en el box score; si el reporte debe mostrar el orden completo, hay que unir <code>game_lineups</code> (cambio de reporte, no de motor).</li></ul>
+<h3 id="importexport-y-realtime">Import/export y realtime</h3>
+<ul><li>Sin cambios: exportan/importan tablas y <code>game_lineups</code> ya soporta N filas.</li></ul>
+<h2 id="4-dónde-se-guarda-el-modo-resuelto-derivado">4. Dónde se guarda el “modo” (resuelto: derivado)</h2>
+<p>El modo se <strong>deriva</strong> de las filas guardadas, sin columnas nuevas:</p>
+<ul><li>9 filas sin pitcher NULL → sin DH.</li><li>9 filas + fila NULL <code>P</code> → con DH.</li><li>10..14 filas con N filas <code>EH</code> → EH con N extra (el pitcher batea si no hay fila NULL <code>P</code>).</li><li>10..14 filas con N filas <code>EH</code> y fila NULL <code>P</code> → DH y EH simultáneos.</li></ul>
+<p>Ventaja: cero columnas nuevas. Limitación: “EH” y “todos batean” solo se distinguen por la cantidad de filas; la base no puede exigir que todo el roster esté en el orden. Para C (“todos batean”) sigue siendo recomendable una columna de modo por lado:</p>
+<pre><code class="language-sql">-- NO creada todavía. Solo propuesta para C.
+ALTER TABLE games
+  ADD COLUMN away_lineup_mode TEXT CHECK (away_lineup_mode IN ('standard','eh','all')),
+  ADD COLUMN home_lineup_mode TEXT CHECK (home_lineup_mode IN ('standard','eh','all'));</code></pre>
+<p><code>'standard'</code> cubre 9 con y sin DH. Alternativa: <code>away_batting_slots SMALLINT</code> / <code>home_batting_slots</code>, pero no distingue EH de “todos batean”.</p>
+<p>Cualquier columna nueva obliga al flujo completo del proyecto: <code>supabase_schema.sql</code> → base viva → <code>js/api.js</code> → UI → pruebas.</p>
+<h2 id="5-reglas-y-casos-límite">5. Reglas y casos límite</h2>
+<p>Decisiones tomadas en la implementación:</p>
+<ol><li>La liga usa <strong>EH de 1 a 5 bateadores extra</strong>, no “todos batean” con N variable. El tope real por equipo es <code>roster - 9</code> sin DH y <code>roster - 10</code> con DH, con máximo 5.</li><li>Sin DH, el pitcher bate siempre: debe ocupar un turno con posición <code>P</code>. Con DH, el pitcher va en fila aparte y no ocupa turno.</li><li>DH y EH <strong>pueden estar activos a la vez</strong>; los toggles son independientes y activar uno no cambia el estado del otro. Al activar DH, si <code>ehCount</code> supera el nuevo tope (<code>roster - 10</code>, máximo 5), se reduce a ese tope y el lineup se achica de inmediato; si está dentro del límite, se conserva.</li><li>Las filas extra nacen como <code>EH</code>, pero <code>EH</code> se puede elegir en cualquier turno; la validación exige exactamente <code>ehCount</code> filas con esa posición.</li><li>Al desactivar EH se eliminan los turnos extra y sus jugadores; la cantidad elegida se recuerda para cuando se vuelva a activar.</li><li>El orden se congela al iniciar: el Pregame solo escribe en <code>game_lineups</code> mientras el juego está <code>scheduled</code>. Cambiarlo después no está soportado.</li><li>Sustituciones y entradas tardías siguen fuera de alcance; se resuelven en el scorer en vivo con los mecanismos existentes, sin cambios por EH.</li></ol>
+<h2 id="6-ruta-implementada-modelo-b-eh">6. Ruta implementada (modelo B: EH)</h2>
+<ol><li>UI: toggles <strong>DH</strong> y <strong>EH</strong> independientes, más el campo <strong>Cantidad</strong> (1..5) en ambos paneles.</li><li><code>scorer/js/scorer.js</code>: lineup de <code>9 + ehCount</code> filas, <code>EH</code> como posición seleccionable y sin transiciones que apaguen el otro modo.</li><li><code>validateDraft()</code>: 9 posiciones de campo únicas, exactamente <code>ehCount</code> filas <code>EH</code>, un <code>P</code> dentro del orden solo sin DH y roster ≥ <code>9 + ehCount</code> (más 1 con DH).</li><li><code>buildEntries()</code> guarda <code>role 'EH'</code> en las filas extra y la fila defensiva del pitcher cuando hay DH.</li><li><code>DRAFT_VERSION = 2</code>; los borradores v1 se descartan solos.</li><li>Migración viva <code>allow_eh_batting_order_1_14</code>: <code>batting_order</code> admite 1..14.</li><li>Pruebas: 10/11 filas, desactivar EH vuelve a 9 sin apagar DH, reapertura hidrata el lineup, inicio real con DH y EH simultáneos y filas <code>role/position 'EH'</code>.</li><li>Sin columnas nuevas, sin tablas nuevas y sin tocar <code>computeState()</code>.</li></ol>
+<p>Para C (“todos batean”) hay que sumar, además: definir el tope (¿15? ¿20?), decidir la columna de modo y resolver las entradas tardías.</p>
+<h2 id="7-lo-que-no-cambia">7. Lo que <strong>no</strong> cambia</h2>
+<ul><li>No se agregó <code>EH</code> a <code>players.position</code> ni a <code>tourney_rosters.position</code>.</li><li>No se agregó <code>lineup_mode</code> ni ninguna columna; el modo se deriva de las filas.</li><li>No se tocaron <code>computeState()</code>, las vistas, <code>stats.js</code> ni el motor de anotación.</li><li>DH sigue funcionando igual: fila defensiva del pitcher con <code>batting_order NULL</code>.</li><li>Con DH y EH activos se combinan ambas reglas: el pitcher no batea y los turnos extra siguen en el orden.</li><li>El scorer en vivo lista los turnos 10+ por <code>batting_order</code> sin cambios.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/eh-lineups.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/eh-lineups.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

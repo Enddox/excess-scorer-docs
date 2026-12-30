@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El ponche con robo fallado como un solo doble play · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El ponche y el robo fallado se registraban en dos eventos: un turno al bate con K y una jugada de corredor con CS. La app contaba los dos outs, pero no acreditaba el doble play porque cada…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0013-ponche-con-robo-fallado.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0013 · Decisión de diseño</p>
+    <h1>El ponche con robo fallado como un solo doble play</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0013-ponche-con-robo-fallado.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>El ponche y el robo fallado se registraban en dos eventos: un turno al bate con <code>K</code> y una jugada de corredor con <code>CS</code>. La app contaba los dos outs, pero no acreditaba el doble play porque cada evento tenía un solo out. En las estadísticas el receptor no sumaba el DP y el corredor quedaba con el CS en un evento aparte. Para el scorer tampoco era cómodo: tenía que cargar el ponche, guardar, cambiar de pantalla y cargar el robo.</p>
+<p><strong>Contexto:</strong> el crédito de doble play en <code>stats.ts</code> sale de la cantidad de outs del evento (<code>outsOnPlay &gt;= 2</code>), así que dos eventos separados nunca lo disparan. El resultado <code>DP</code> es de batazo y no representa un ponche. La secuencia por out del <a href="0012-secuencia-como-fuente-del-fildeo.html">ADR 0012</a> ya permite guardar una secuencia distinta para cada out.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li>Se agregan los resultados <code>K_CS</code> y <code>KL_CS</code> al grupo <strong>Ponches especiales</strong>. Cada uno registra dos outs en un solo evento <code>PA</code>: el bateador por el ponche y el corredor de 1B por el robo fallado en 2B.</li><li>El bateador carga el ponche (<code>SO</code>) y el turno al bate (<code>AB</code>). No se le acredita un <code>GIDP</code>, porque ese stat no existe en el motor: el doble play es de fildeo.</li><li>El corredor de 1B carga el <code>CS</code>, y el receptor suma <code>cCS</code>. El DP se acredita a cada fielder con putout o asistencia en la jugada, igual que en un doble play de batazo (9.11).</li><li>El resultado exige un corredor en 1B y menos de dos outs. Con dos outs el ponche cierra la entrada antes de que el robo termine, así que la validación bloquea el guardado.</li><li>Las secuencias se siembran por out: <code>2</code> para el ponche y <code>2-4</code> para el robo fallado. El scorer puede cambiarlas en el Paso 4 como cualquier otra secuencia.</li><li>El PBP lo narra en una línea y muestra las dos secuencias con su base.</li><li>El sitio de prensa (<code>web/</code>) replica el resultado y el crédito de estadísticas.</li></ul>
+<p><strong>Consecuencias:</strong> el doble play de receptor queda en un solo evento y con el crédito correcto. Si el robo fallado termina en otra base, el scorer corrige la secuencia (<code>2-6</code>, <code>2-5</code>) y el fildeo se recalcula. No se acredita DP si un error interviene entre los outs: el guardado ya suprime el crédito con <code>noDpCredit</code> cuando hay un error en la jugada.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0013-ponche-con-robo-fallado.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0013-ponche-con-robo-fallado.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

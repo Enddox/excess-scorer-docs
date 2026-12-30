@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog v2.0.0 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Commit ef5d716 (fix(ingame): recalcular participantes al borrar y rehacer">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/changelogs/webapp/v2.0.0.html">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <img src="../../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../../changelogs/index.html" aria-current="page"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Changelog · Webapp / scorer</p>
+    <h1>Changelog v2.0.0</h1>
+    <p class="page-sub">Fuente: <code>changelogs/webapp/v2.0.0.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#corrección-de-edición-histórica-del-lineup">Corrección de edición histórica del lineup</a></li><li><a href="#sincronización-scoring-y-pulido-de-kcs">Sincronización, scoring y pulido de KCS</a></li><li><a href="#antecedentes-recientes">Antecedentes recientes</a></li></ul></nav><article class="prose">
+<ul><li>Fecha: 2026-12-15</li><li>Componente: webapp y scorer</li><li>Versión: 2.0.0 (<code>APP_VERSION</code> en <code>src/config.ts</code>)</li></ul>
+<h2 id="corrección-de-edición-histórica-del-lineup">Corrección de edición histórica del lineup</h2>
+<p>Commit <code>ef5d716</code> (<code>fix(ingame): recalcular participantes al borrar y rehacer cambios de lineup</code>).</p>
+<ul><li>Se agregó el cálculo puro <code>remapLaterPlayParticipants</code> en <code>src/engines/lineupTimeline.ts</code>.</li><li>Al eliminar una sustitución o cambio desde el PBP se recalculan bateador por slot de orden al bate y pitcher/receptor por posición defensiva en todas las jugadas posteriores.</li><li>Al guardar un turno histórico se aplica el mismo remapeo, con reparación de cadenas de sustituciones obsoletas.</li><li>Pruebas unitarias y E2E del flujo: cambio equivocado, eliminación en PBP, comprobación del bateador restaurado y recreación del cambio verdadero en un turno histórico.</li><li><code>npm run verify</code>: 427 unitarias, 145 E2E activas, build OK.</li></ul>
+<h2 id="sincronización-scoring-y-pulido-de-kcs">Sincronización, scoring y pulido de K_CS</h2>
+<p>Commit <code>c04f325</code> (<code>feat(sync,scoring): paquete de rama, registro de sync, DH pendiente y pulido K_CS</code>).</p>
+<ul><li>Exportación e importación de rama en un paquete portable, con UI en Sincronización y una nota en Configuración.</li><li>Registro de diagnóstico de sincronización legible (<code>sync_log</code>), con detalle expandible y copia.</li><li>"Terminar DH" queda pendiente en el paso 1 hasta confirmar defensa.</li><li>Pulido de K_CS y robos, incluido el caso de la regla 9.07(d) sin base robada.</li></ul>
+<h2 id="antecedentes-recientes">Antecedentes recientes</h2>
+<p>Otros commits del mismo día en la webapp: <code>3d72861</code> (DP/TP, K_CS y sacrificios), <code>6479d93</code> y <code>606d46d</code> (panel de sincronización), <code>882a3d3</code> (sustituciones del paso 1), <code>d6e1bfe</code> (avance de corredores no forzados) y <code>9c21768</code>, <code>69464a9</code>, <code>3f90496</code>, <code>cd8d1fb</code>, <code>bf16ed3</code> (flujo de edición de jugadas).</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/changelogs/webapp/v2.0.0.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/changelogs/webapp/v2.0.0.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../../pendientes.html">Pendientes</a>
+      <a href="../../changelogs/index.html">Changelogs</a>
+      <a href="../../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

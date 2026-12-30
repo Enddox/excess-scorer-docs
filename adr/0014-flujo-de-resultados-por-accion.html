@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flujo de resultados por acción y categoría · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="La pantalla de jugada agrupaba los resultados por tipo de batazo: Hits, A la base, Outs y Ponches especiales. El legacy, en cambio, preguntaba primero qué pasó en el turno y después qué…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0014-flujo-de-resultados-por-accion.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0014 · Decisión de diseño</p>
+    <h1>Flujo de resultados por acción y categoría</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0014-flujo-de-resultados-por-accion.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>La pantalla de jugada agrupaba los resultados por tipo de batazo: Hits, A la base, Outs y Ponches especiales. El legacy, en cambio, preguntaba primero <strong>qué pasó en el turno</strong> y después <strong>qué produjo la jugada</strong>. El scorer actual podía elegir un resultado sin decidir si la jugada tenía out, carrera o ninguno de los dos, y la validación no lo obligaba a declararlo.</p>
+<p><strong>Contexto:</strong> el flujo legacy está en <code>legacy-vanilla:scorer/js/ingame.js</code>. Tenía cuatro acciones principales (Ball, Strike, Hit into Play, Hit by Pitch), tres categorías para Hit into Play (Out, No Out, Run) y un subtipo para Batter Out (simple, doble play, triple play, toque de sacrificio, elevado de sacrificio, infield fly). La app actual ya modela los resultados, la secuencia por out y el movimiento; no hacía falta recuperar la secuencia única ni los checkboxes de corredores out del legacy.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li>El primer nivel es la <strong>acción</strong>: Ball (<code>BB</code>, <code>IBB</code>), Strike (<code>K</code>, <code>KL</code>, <code>K_WP</code>, <code>K_PB</code>, <code>K_E</code>, <code>K_CS</code>, <code>KL_CS</code>), Hit into Play (<code>Out</code>, <code>No Out</code>, <code>Run</code>), Hit by Pitch (<code>HBP</code> directo) y CI (<code>CI</code> directo).</li><li><strong>CI</strong> no pasa por el Paso 4: el resumen de avances forzados y el error al catcher se muestran en el Paso 3, con guardado directo. Con bases llenas, la advertencia de carrera forzada se confirma en el mismo resumen.</li><li>Hit into Play conserva las categorías del legacy:<ul><li><strong>Out:</strong> Batter Out, Fielder's Choice, Sencillo, Doble, Triple y Error.</li><li><strong>No Out:</strong> Sencillo, Doble, Triple, Error, Fielder's Choice y SAC con error.</li><li><strong>Run:</strong> Sencillo, Doble, Triple, Home Run, Error, SF con bola caída (SFD), SAC con error, SF con error, Fielder's Choice y Batter Out.</li></ul></li><li><strong>Batter Out</strong> abre un subtipo: Out simple (<code>OUT</code>), Doble play (<code>DP</code>), Triple play (<code>TP</code>), Toque de sacrificio (<code>SAC</code>), Infield fly (<code>OUT</code> + IFF), Foul out (<code>FOUL</code>) y, solo en Run, Elevado de sacrificio (<code>SF</code>).</li><li><strong>SF con bola caída (SFD)</strong> es un resultado directo de Run, no un subtipo de Batter Out: guarda <code>SF</code> + <code>meta.sfDropped</code>, el bateador puede quedar safe y se acredita si el corredor habría anotado después de la atrapada (9.08(d)(2)).</li><li><strong>SAC con error</strong> es un resultado directo de No Out o Run; <strong>SF con error</strong> es un resultado directo de Run. Guardan <code>SAC</code>/<code>SF</code> + <code>meta.errorSacBatterSafe</code>, el bateador puede quedar safe y el sacrificio se acredita si se cumplen 9.08(a)/(d).</li><li>Las categorías son <strong>estrictas</strong>: Out exige al menos un out; No Out no admite outs; Run exige al menos una carrera válida después del tercer out. La validación bloquea el guardado con <code>E-CATEGORY-OUT</code>, <code>E-CATEGORY-OUTS</code> o <code>E-NO-RUN</code>.</li><li>La categoría <strong>no se persiste</strong>: al editar se infiere de las carreras y outs del evento (Run si hay carrera válida; Out si hay out; si no, No Out).</li><li>El <strong>Paso 4</strong> actual no cambia: avances, tramos, secuencia por out y movimiento. No vuelven la secuencia única ni los checkboxes de corredores out del legacy.</li><li>Los eventos viejos se abren en el flujo nuevo: <code>GO</code>, <code>FO</code>, <code>LO</code> y <code>POP</code> se muestran como Out simple; <code>FOUL</code> como Foul out; <code>SF</code> en Run.</li></ul>
+<p><strong>Consecuencias:</strong> el scorer elige primero el desenlace de la jugada, como en el legacy, y después el resultado. La categoría ordena la entrada y evita jugadas incoherentes, pero no agrega un campo al evento. El movimiento sigue siendo la fuente de los outs, las carreras y las secuencias por out.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0014-flujo-de-resultados-por-accion.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0014-flujo-de-resultados-por-accion.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

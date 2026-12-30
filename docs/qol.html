@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QoL: mejoras posibles · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Este archivo reúne ideas para mejorar el uso diario de Excess Scorer. QoL significa mejoras de calidad de vida: detalles que no cambian el producto, pero hacen que usarlo cueste menos.">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/qol.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>QoL: mejoras posibles</h1>
+    <p class="page-sub">Fuente: <code>QoL.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#implementado">Implementado</a></li><li><a href="#cómo-leer-la-prioridad">Cómo leer la prioridad</a></li><li><a href="#prioridad-alta">Prioridad alta</a><ul><li><a href="#1-atajos-de-teclado-en-el-in-game">1. Atajos de teclado en el In-Game</a></li></ul></li><li><a href="#prioridad-media">Prioridad media</a><ul><li><a href="#2-chequeo-antes-de-iniciar-el-juego">2. Chequeo antes de iniciar el juego</a></li><li><a href="#3-vista-previa-antes-de-restaurar">3. Vista previa antes de restaurar</a></li><li><a href="#4-duplicar-alineación-del-juego-anterior">4. Duplicar alineación del juego anterior</a></li><li><a href="#5-filtros-y-búsqueda-en-el-pbp">5. Filtros y búsqueda en el PBP</a></li></ul></li><li><a href="#prioridad-baja">Prioridad baja</a><ul><li><a href="#6-recordatorio-de-respaldo">6. Recordatorio de respaldo</a></li><li><a href="#7-última-sincronización-visible">7. Última sincronización visible</a></li><li><a href="#8-modo-tablet">8. Modo tablet</a></li><li><a href="#9-acciones-rápidas-en-listados">9. Acciones rápidas en listados</a></li></ul></li><li><a href="#fuera-de-alcance-por-ahora">Fuera de alcance por ahora</a></li><li><a href="#criterio-para-elegir-la-siguiente">Criterio para elegir la siguiente</a></li></ul></nav><article class="prose">
+<p>Este archivo reúne ideas para mejorar el uso diario de Excess Scorer. QoL significa mejoras de calidad de vida: detalles que no cambian el producto, pero hacen que usarlo cueste menos.</p>
+<p>No es una lista de bugs ni de reglas pendientes; eso vive en <a href="../pendientes.html"><code>docs/pendientes.md</code></a>.</p>
+<h2 id="implementado">Implementado</h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Mejora</th><th class="align-left">Versión</th><th class="align-left">Qué quedó</th></tr></thead><tbody><tr><td class="align-left">Reanudar desde el Dashboard</td><td class="align-left"><code>1.2.5</code></td><td class="align-left">Columna <strong>Acción</strong> en Juegos Recientes: <strong>Reanudar</strong>, <strong>Alinear</strong> o <strong>Ver resumen</strong> según el estado. Abre el scorer en el juego elegido.</td></tr><tr><td class="align-left">Marcador compacto fijo</td><td class="align-left"><code>1.2.6</code></td><td class="align-left">El marcador del In-Game queda visible al hacer scroll. El PBP completo incluye <strong>Ir a la última jugada</strong>.</td></tr></tbody></table></div>
+<h2 id="cómo-leer-la-prioridad">Cómo leer la prioridad</h2>
+<ul><li><strong>Alta:</strong> ahorra tiempo o evita errores en casi todos los juegos.</li><li><strong>Media:</strong> mejora un flujo concreto, pero no bloquea el trabajo.</li><li><strong>Baja:</strong> comodidad o detalle visual.</li></ul>
+<ul><li><strong>Esfuerzo bajo:</strong> un cambio acotado en una vista o un componente.</li><li><strong>Esfuerzo medio:</strong> toca varias vistas o necesita validaciones nuevas.</li><li><strong>Esfuerzo alto:</strong> cambia el modelo de datos o el flujo principal.</li></ul>
+<h2 id="prioridad-alta">Prioridad alta</h2>
+<h3 id="1-atajos-de-teclado-en-el-in-game">1. Atajos de teclado en el In-Game</h3>
+<p>Atajos para las jugadas más frecuentes:</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Tecla</th><th class="align-left">Acción</th></tr></thead><tbody><tr><td class="align-left"><code>1</code></td><td class="align-left">Sencillo</td></tr><tr><td class="align-left"><code>2</code></td><td class="align-left">Doble</td></tr><tr><td class="align-left"><code>3</code></td><td class="align-left">Triple</td></tr><tr><td class="align-left"><code>H</code></td><td class="align-left">Home run</td></tr><tr><td class="align-left"><code>B</code></td><td class="align-left">Base por bolas</td></tr><tr><td class="align-left"><code>K</code></td><td class="align-left">Ponche</td></tr><tr><td class="align-left"><code>O</code></td><td class="align-left">Out</td></tr><tr><td class="align-left"><code>Ctrl+Z</code></td><td class="align-left">Anular última jugada</td></tr><tr><td class="align-left"><code>Enter</code></td><td class="align-left">Guardar jugada</td></tr></tbody></table></div>
+<p>Los atajos deben funcionar solo cuando el foco no está en un campo de texto. También conviene mostrar una ayuda corta con <code>?</code> o desde el menú.</p>
+<p>Impacto: alto. Esfuerzo: medio.</p>
+<h2 id="prioridad-media">Prioridad media</h2>
+<h3 id="2-chequeo-antes-de-iniciar-el-juego">2. Chequeo antes de iniciar el juego</h3>
+<p>Antes de pulsar <strong>Iniciar</strong>, revisar:</p>
+<ul><li>Lineup completo en ambos equipos.</li><li>Pitcher abridor definido.</li><li>DH/EH coherente con la alineación.</li><li>Números de camiseta duplicados.</li><li>Jugadores fuera del roster del torneo.</li></ul>
+<p>Mostrar una lista de problemas y bloquear el inicio hasta corregirlos. Si todo está bien, permitir iniciar con un solo clic.</p>
+<p>Impacto: alto. Esfuerzo: medio.</p>
+<h3 id="3-vista-previa-antes-de-restaurar">3. Vista previa antes de restaurar</h3>
+<p>Antes de <strong>Restaurar esta versión</strong> o <strong>Restaurar Main a esta versión</strong>, mostrar qué va a cambiar:</p>
+<ul><li>Registros que se insertan.</li><li>Registros que se actualizan, con los campos que cambian.</li><li>Registros que se eliminan.</li></ul>
+<p>La confirmación actual avisa, pero no enseña el diff que se aplicará. Una vista previa reduce el riesgo de restaurar por error.</p>
+<p>Impacto: alto. Esfuerzo: medio.</p>
+<h3 id="4-duplicar-alineación-del-juego-anterior">4. Duplicar alineación del juego anterior</h3>
+<p>En Pre-Game, permitir copiar la alineación y la defensa de un juego reciente del mismo equipo.</p>
+<p>Útil en torneos con varios juegos seguidos y rosters estables. Debe permitir revisar antes de confirmar y no copiar jugadores que ya no están en el roster.</p>
+<p>Impacto: medio. Esfuerzo: medio.</p>
+<h3 id="5-filtros-y-búsqueda-en-el-pbp">5. Filtros y búsqueda en el PBP</h3>
+<p>Agregar filtros por inning, bateador y tipo de jugada. También un buscador por texto.</p>
+<p>Sirve para revisar una jugada dudosa, corregir un error o encontrar una jugada específica sin recorrer todo el listado.</p>
+<p>Impacto: medio. Esfuerzo: medio.</p>
+<h2 id="prioridad-baja">Prioridad baja</h2>
+<h3 id="6-recordatorio-de-respaldo">6. Recordatorio de respaldo</h3>
+<p>Mostrar un aviso discreto si pasaron varios días o varios juegos sin exportar un respaldo.</p>
+<p>No debe bloquear el trabajo. Un aviso en Configuración o en el Dashboard es suficiente.</p>
+<p>Impacto: medio. Esfuerzo: bajo.</p>
+<h3 id="7-última-sincronización-visible">7. Última sincronización visible</h3>
+<p>Mostrar la fecha y hora de la última sincronización al pasar el mouse por el estado de conexión.</p>
+<p>También puede aparecer en el modal de sincronización, junto al estado de la rama.</p>
+<p>Impacto: bajo. Esfuerzo: bajo.</p>
+<h3 id="8-modo-tablet">8. Modo tablet</h3>
+<p>Ajustar el In-Game para pantallas táctiles:</p>
+<ul><li>Botones más grandes.</li><li>Menos columnas en las tablas.</li><li>Controles al alcance del pulgar.</li><li>Evitar el scroll horizontal.</li></ul>
+<p>Impacto: medio. Esfuerzo: medio.</p>
+<h3 id="9-acciones-rápidas-en-listados">9. Acciones rápidas en listados</h3>
+<p>En Juegos, Torneos y Equipos, añadir acciones directas según el estado:</p>
+<ul><li>Abrir juego.</li><li>Reanudar juego.</li><li>Ver roster.</li><li>Duplicar torneo.</li><li>Exportar un solo torneo.</li></ul>
+<p>Impacto: medio. Esfuerzo: bajo o medio.</p>
+<h2 id="fuera-de-alcance-por-ahora">Fuera de alcance por ahora</h2>
+<p>Estas ideas cambian el producto y no son mejoras de comodidad:</p>
+<ul><li>Registro de pitcheo lanzamiento por lanzamiento.</li><li>Autenticación y roles para publicación pública.</li><li>“Todos batean” con orden variable.</li><li>Reingreso de jugadores.</li><li>Protestas.</li><li>Más pestañas o más modales en el modal de sincronización.</li></ul>
+<h2 id="criterio-para-elegir-la-siguiente">Criterio para elegir la siguiente</h2>
+<p><strong>Reanudar desde el Dashboard</strong> y el <strong>marcador fijo</strong> ya están en <code>1.2.5</code> y <code>1.2.6</code>. La siguiente mejora con mejor relación impacto/esfuerzo son los <strong>atajos de teclado</strong>.</p>
+<p>Si el objetivo es reducir errores, priorizar <strong>chequeo antes de iniciar</strong> y <strong>vista previa antes de restaurar</strong>.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/QoL.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/QoL.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

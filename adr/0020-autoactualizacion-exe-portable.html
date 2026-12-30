@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoactualización de los .exe portátiles · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Reemplazado por ADR 0022: desde 2.8.0 se distribuye un único ExcessScorer-X.Y.Z.exe x86 con bandeja y autoactualización del paquete completo. Se conserva la regla del promedio para la…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0020-autoactualizacion-exe-portable.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0020 · Decisión de diseño</p>
+    <h1>Autoactualización de los .exe portátiles</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0020-autoactualizacion-exe-portable.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<blockquote><p>Reemplazado por <a href="0022-launcher-unico-portable.html">ADR 0022</a>: desde 2.8.0 se distribuye un único <code>ExcessScorer-X.Y.Z.exe</code> x86 con bandeja y autoactualización del paquete completo. Se conserva la regla del promedio para la versión del paquete.</p></blockquote>
+<p>Los ejecutables portátiles de la app y del sitio de prensa se distribuyen en GitHub Releases junto con los ZIP de 64 y 32 bits. Antes había que descargar el ZIP nuevo y reemplazar los <code>.exe</code> a mano; además, todos los archivos se llamaban igual y no había forma de ver a simple vista qué versión estaba instalada.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Nombre visible.</strong> Cada <code>.exe</code> lleva componente, arquitectura y versión del paquete: <code>ExcessScorer-64bits-2.7.0.exe</code>, <code>ExcessScorer-32bits-2.7.0.exe</code>, <code>ExcessScorer-Prensa-64bits-2.7.0.exe</code> y <code>ExcessScorer-Prensa-32bits-2.7.0.exe</code>. Dentro de los ZIP se usa el mismo nombre; además se publican los cuatro <code>.exe</code> sueltos como assets del release.</li><li><strong>Versión del paquete.</strong> La versión X.Y.Z del paquete es el promedio dígito a dígito de las versiones de app y prensa. Con app 2.5.0 y prensa 2.9.0, el paquete es 2.7.0. Cuando el promedio de un componente queda en medio, se redondea hacia arriba: app 2.5.0 con prensa 2.10.0 da 2.8.0.</li><li><strong>Repo público de actualizaciones.</strong> <code>Enddox/ExcessScorer</code> es privado, así que una consulta anónima a su API devuelve 404. Los assets binarios de cada release se publican también en <code>Enddox/ExcessScorer-Updates</code>, un repositorio público que solo contiene los <code>.exe</code>, los ZIP y el <code>LEEME.txt</code>. El código sigue en el repositorio privado.</li><li><strong>Chequeo al abrir.</strong> Antes de abrir el puerto, cada <code>.exe</code> consulta <code>releases/latest</code> de <code>Enddox/ExcessScorer-Updates</code> con un timeout corto y compara la etiqueta con su versión compilada. Si no hay una versión mayor, sigue el arranque normal.</li><li><strong>Descarga y reemplazo.</strong> Si hay una versión mayor, descarga el <code>.exe</code> suelto que corresponde a su componente y arquitectura, verifica que sea un PE válido y lo guarda junto al ejecutable actual con el nombre versión nuevo. Inicia el nuevo proceso con <code>--replace-old &lt;ruta&gt;</code> y termina el proceso viejo. El proceso nuevo espera a que el anterior se libere, borra el archivo viejo y recién entonces abre el puerto y el navegador.</li><li><strong>Sin red o con error.</strong> Si la consulta, la descarga o el inicio del nuevo <code>.exe</code> fallan, se descarta el archivo temporal y la versión actual abre normalmente. La actualización no bloquea el uso sin internet.</li><li><strong>Compatibilidad.</strong> Los <code>.exe</code> 2.6.2 y anteriores no traen actualizador; la primera vez hay que descargar el paquete 2.7.0. Desde esa versión, las próximas actualizaciones son automáticas.</li></ul>
+<p><strong>Consecuencias:</strong> cada release con autoactualización se publica en <code>Enddox/ExcessScorer-Updates</code> y se replica en <code>Enddox/ExcessScorer</code>; ambos deben incluir los ZIP portátiles y los cuatro <code>.exe</code> sueltos, y el nombre del asset debe coincidir con el que arma el actualizador. Los datos locales siguen en Supabase y en el IndexedDB del navegador; reemplazar el <code>.exe</code> no los toca.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0020-autoactualizacion-exe-portable.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0020-autoactualizacion-exe-portable.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

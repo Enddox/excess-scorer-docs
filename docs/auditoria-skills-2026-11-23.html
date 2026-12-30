@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría con skills de Vercel — 23/11/2026 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Auditoría con skills de Vercel — 23/11/2026">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/auditoria-skills-2026-11-23.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Auditoría con skills de Vercel — 23/11/2026</h1>
+    <p class="page-sub">Fuente: <code>docs/auditoria-skills-2026-11-23.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#alcance">Alcance</a></li><li><a href="#cambios-en-la-webapp-app">Cambios en la webapp (app/)</a></li><li><a href="#cambios-en-la-prensa-web">Cambios en la prensa (web/)</a></li><li><a href="#verificación">Verificación</a></li><li><a href="#debugging">Debugging</a></li><li><a href="#recomendaciones-pendientes">Recomendaciones pendientes</a></li></ul></nav><article class="prose">
+<h2 id="alcance">Alcance</h2>
+<ul><li>Webapp nueva (<code>app/</code>, React + Vite).</li><li>Sitio de prensa (<code>web/</code>, React + Vite).</li><li>Skills instaladas:<ul><li><code>.agents/skills/vercel-react-best-practices</code> (reglas de rendimiento React).</li><li><code>.agents/skills/web-design-guidelines</code> (accesibilidad, formularios, foco, tipografía y UX).</li><li>Registro en <code>skills-lock.json</code>.</li></ul></li></ul>
+<h2 id="cambios-en-la-webapp-app">Cambios en la webapp (<code>app/</code>)</h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Archivo</th><th class="align-left">Cambio</th><th class="align-left">Motivo</th></tr></thead><tbody><tr><td class="align-left"><code>app/src/App.tsx</code></td><td class="align-left">Rutas con <code>React.lazy</code> + <code>Suspense</code>; fallback con <code>role="status"</code></td><td class="align-left">Reducir el bundle inicial y cargar cada vista bajo demanda (regla de bundle).</td></tr><tr><td class="align-left"><code>app/src/components/layout/AppShell.tsx</code></td><td class="align-left">Enlace <strong>Saltar al contenido</strong> y <code>main#contenido</code></td><td class="align-left">Navegación por teclado y lectores de pantalla.</td></tr><tr><td class="align-left"><code>app/src/components/ui/Modal.tsx</code></td><td class="align-left">Foco al abrir, trampa de Tab, Escape, bloqueo de scroll y <code>overscroll-contain</code></td><td class="align-left">Accesibilidad y foco; se separaron los efectos porque <code>onClose</code> cancelaba el foco.</td></tr><tr><td class="align-left"><code>app/src/components/layout/Header.tsx</code></td><td class="align-left"><code>role="status"</code> en el indicador de conexión</td><td class="align-left">Estado anunciado a tecnologías de asistencia.</td></tr><tr><td class="align-left"><code>app/src/index.css</code></td><td class="align-left"><code>touch-action: manipulation</code>, tap highlight, <code>text-wrap: balance</code> y <code>prefers-reduced-motion</code></td><td class="align-left">Táctil, tipografía y movimiento reducido.</td></tr><tr><td class="align-left"><code>app/src/lib/format.ts</code></td><td class="align-left">Fechas con <code>Intl.DateTimeFormat('es-VE')</code></td><td class="align-left">Evitar formatos manuales y problemas de zona horaria.</td></tr><tr><td class="align-left"><code>app/src/pages/InGame.tsx</code></td><td class="align-left">Bateador y pitcher derivados con override, sin <code>useEffect</code></td><td class="align-left">Evitar estado sincronizado por efectos y deriva de estado.</td></tr><tr><td class="align-left"><code>app/src/pages/Settings.tsx</code></td><td class="align-left"><code>localStorage</code> con <code>try/catch</code></td><td class="align-left">Modo privado o almacenamiento bloqueado.</td></tr><tr><td class="align-left"><code>Categories</code>, <code>Games</code>, <code>Players</code>, <code>Teams</code>, <code>Tourneys</code></td><td class="align-left"><code>autoComplete="off"</code> en formularios; sin <code>autoFocus</code></td><td class="align-left">Formularios predecibles y sin teclado automático en móvil.</td></tr><tr><td class="align-left">Páginas con inputs</td><td class="align-left"><code>focus:ring</code> → <code>focus-visible:ring</code></td><td class="align-left">Foco visible solo con teclado.</td></tr></tbody></table></div>
+<h2 id="cambios-en-la-prensa-web">Cambios en la prensa (<code>web/</code>)</h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Archivo</th><th class="align-left">Cambio</th><th class="align-left">Motivo</th></tr></thead><tbody><tr><td class="align-left"><code>web/src/lib/format.ts</code></td><td class="align-left">Fechas con <code>Intl</code>; se eliminó <code>date-fns</code></td><td class="align-left">Formatos localizados sin dependencia extra.</td></tr><tr><td class="align-left"><code>web/src/components/ui/icons.tsx</code></td><td class="align-left">Íconos SVG locales</td><td class="align-left">Evitar el barrel de <code>lucide-react</code> (menos módulos y mejor arranque).</td></tr><tr><td class="align-left"><code>web/src/components/layout/Header.tsx</code>, <code>ui/select.tsx</code>, <code>ui/dropdown-menu.tsx</code>, <code>pages/PlayersPage.tsx</code>, <code>baseball/DataTable.tsx</code></td><td class="align-left">Importan los íconos locales</td><td class="align-left">Misma razón.</td></tr><tr><td class="align-left"><code>web/src/components/baseball/PlayerAvatar.tsx</code></td><td class="align-left"><code>width</code>, <code>height</code>, <code>decoding="async"</code> en la foto</td><td class="align-left">Evitar CLS y decodificación bloqueante.</td></tr><tr><td class="align-left"><code>web/src/components/ui/select.tsx</code></td><td class="align-left"><code>focus-visible</code> en el trigger</td><td class="align-left">Foco consistente con teclado.</td></tr><tr><td class="align-left"><code>web/src/index.css</code></td><td class="align-left">Mismas reglas táctiles, tipográficas y de movimiento reducido</td><td class="align-left">Consistencia con la webapp.</td></tr><tr><td class="align-left"><code>web/package.json</code></td><td class="align-left">Se quitaron <code>date-fns</code> y <code>lucide-react</code></td><td class="align-left">Menos dependencias y menos módulos (2959 → 848 módulos en build).</td></tr></tbody></table></div>
+<h2 id="verificación">Verificación</h2>
+<ul><li>Webapp:<ul><li><code>typecheck</code> correcto.</li><li>26 pruebas en verde.</li><li><code>build</code> correcto; el bundle principal bajó de ~694 KB a ~525 KB y las vistas quedaron en chunks separados.</li><li>Smoke de 8 rutas: Dashboard, Torneos, Jugadores, Juegos, Estadísticas, Configuración, Roster, Playoffs y Pre-Game.</li><li>Modal: foco en el diálogo y scroll bloqueado verificados.</li><li>In-Game: bateador/pitcher por defecto y override verificados.</li></ul></li><li>Prensa:<ul><li><code>typecheck</code> correcto.</li><li>21 pruebas en verde.</li><li><code>build</code> correcto.</li><li>Smoke de 9 rutas: Inicio, Equipos, Equipo, Jugadores, Jugador, Juegos, Juego, Posiciones y Estadísticas.</li><li>Fechas: “28 de diciembre de 2012” y “9 dic 2026” sin puntos.</li><li>Tema claro/oscuro verificado; la preferencia se guarda.</li></ul></li><li>Sin errores de consola en las rutas probadas.</li></ul>
+<h2 id="debugging">Debugging</h2>
+<ul><li>El foco del modal no se aplicaba porque el efecto dependía de <code>onClose</code>, que cambia en cada render y cancelaba el <code>requestAnimationFrame</code>. Se separó en dos efectos.</li><li>La dev server de la webapp estaba caída (502 tras el reinicio); se reinició y se repitieron las pruebas.</li><li>El juego de prueba <code>Torneo para probar</code> quedó programado, sin eventos ni lanzamientos.</li></ul>
+<h2 id="recomendaciones-pendientes">Recomendaciones pendientes</h2>
+<ul><li>Sincronizar filtros, pestañas y paginación con la URL (la guía pide que el estado sea enlazable).</li><li>Mostrar errores de formulario junto al campo, no solo en toast.</li><li>Dividir el vendor de la prensa (React, Supabase, Radix) en chunks manuales; hoy el chunk principal ronda 716 KB.</li><li>Virtualizar listas largas cuando las estadísticas superen 50 filas.</li><li>Completar la migración pendiente de la webapp: offline de escritura y sync, importar JSON/ZIP, corrección de jugadas, PBP/lineup inicial, QA de paridad, deploy y merge a <code>main</code>.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/auditoria-skills-2026-11-23.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/auditoria-skills-2026-11-23.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

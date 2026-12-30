@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog v2.1.0 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="tourneys.islvbp activa el formato LVBP con fechas de fase en lvbpconfig.phaseDates y resoluciones oficiales en lvbpconfig.resolutions. El formulario de torneo muestra las fechas de las…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/changelogs/webapp/v2.1.0.html">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <img src="../../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../../changelogs/index.html" aria-current="page"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Changelog · Webapp / scorer</p>
+    <h1>Changelog v2.1.0</h1>
+    <p class="page-sub">Fuente: <code>changelogs/webapp/v2.1.0.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<ul><li>Fecha: 2026-12-16</li><li>Componente: webapp y scorer</li><li>Versión: 2.1.0 (<code>APP_VERSION</code> en <code>src/config.ts</code>)</li><li>Rama: <code>main</code></li></ul>
+<h2 id="modo-lvbp">Modo LVBP</h2>
+<ul><li><code>tourneys.is_lvbp</code> activa el formato LVBP con fechas de fase en <code>lvbp_config.phaseDates</code> y resoluciones oficiales en <code>lvbp_config.resolutions</code>. El formulario de torneo muestra las fechas de las cuatro fases y oculta knockout, límite de tiempo y corredor automático configurable.</li><li><code>src/engines/lvbp.ts</code> calcula posiciones por porcentaje, serie particular y criterios 1.04.1, con bloqueo de empates hasta confirmar una resolución oficial con motivo. Los juegos <code>tiebreak</code> no suman a la tabla.</li><li><code>LvbpPanel</code> en la ruta de playoffs reemplaza el plan genérico: genera la Ronda Eliminatoria de 224 juegos (8 equipos, 56 por equipo, 4 de local y 4 de visitante), la Serie del Comodín de máximo dos juegos en casa del 5.º, el Round Robin de 40 juegos para 5 equipos y la Serie Final al mejor de siete con sedes 2-2-1-1-1, campeón y subcampeón.</li><li><code>games.stage</code> admite <code>wildcard</code>, <code>round_robin</code> y <code>tiebreak</code>; la creación y edición de juegos usa las etapas LVBP y guarda <code>innings_reg</code> para que la doble cartelera de 7 entradas y los juegos de 9 se calculen con la misma reglamentación.</li><li>En juegos LVBP no se ofrece «Tiempo cumplido», el corredor automático queda solo en la Ronda Eliminatoria, el forfeit oficial es 9-0 y un juego empatado no se cierra como finalizado. Se agregó el estado Suspendido con reanudación desde el resumen.</li><li>Estadísticas permite filtrar por fase LVBP y el esquema de Supabase suma <code>is_lvbp</code>, <code>lvbp_config</code> y las nuevas etapas.</li></ul>
+<h3 id="verificación">Verificación</h3>
+<ul><li><code>npm run typecheck</code>: OK.</li><li><code>npm test</code>: 459 passed en 47 archivos.</li><li><code>npm run build</code>: OK.</li><li><code>npm run test:e2e</code>: 141 passed, 4 fallas en <code>mobile-ingame</code> (revisión RBI, walk-off, mover el pase del EH y turno vacante) que se reproducen con <code>src/pages/InGame.tsx</code> en <code>main</code> antes de este cambio.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/changelogs/webapp/v2.1.0.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/changelogs/webapp/v2.1.0.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../../pendientes.html">Pendientes</a>
+      <a href="../../changelogs/index.html">Changelogs</a>
+      <a href="../../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

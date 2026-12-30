@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipos de out, errores automáticos e interferencias en el paso 3 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El movimiento del bateo ahora distingue Forzado, Tag y Apelación, carga el error del responsable en las situaciones que lo exigen y agrega acciones de primer nivel para la apelación y las…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0007-tipos-de-out-errores-e-interferencias.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0007 · Decisión de diseño</p>
+    <h1>Tipos de out, errores automáticos e interferencias en el paso 3</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0007-tipos-de-out-errores-e-interferencias.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>El movimiento del bateo ahora distingue <strong>Forzado</strong>, <strong>Tag</strong> y <strong>Apelación</strong>, carga el error del responsable en las situaciones que lo exigen y agrega acciones de primer nivel para la apelación y las interferencias. Antes, un out genérico se trataba como tag y el tercer out forzado podía dejar contar una carrera; además, la obstrucción, la interferencia, el shift y el foul fly muffled solo avisaban y el scorer tenía que cargar el error a mano.</p>
+<p><strong>Contexto:</strong> 5.08(a) distingue el tercer out forzado, el bateador antes de 1B, la apelación y el tag/estiramiento. 9.12(c) y 9.12(a)(2) cargan error en obstrucción, interferencia, shift y foul fly muffled. 5.09(c) regula la apelación. 6.01(a)(11) y 6.03(a)(3) regulan las interferencias del corredor y del bateador. 9.02(a)(1)(D) no carga turno al bate al bateador premiado por interferencia.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li>El selector de resultado del movimiento ofrece los seis valores (<code>safe</code>, <code>out</code>, <code>scored</code>, <code>forced</code>, <code>tagged</code>, <code>appealed</code>). <code>applyThirdOut</code> usa el tipo elegido: fuerza y apelación anulan todas las carreras de la jugada; el tag/estiramiento es una jugada de tiempo.</li><li>El panel de error automático aparece con FFM, obstrucción, interferencia o shift. El scorer elige al responsable; la app crea la fila de error con el tipo sugerido (<code>dropped</code> para FFM, <code>fielding</code> para las reglas 9.12(c), <code>catching</code> para <code>K_E</code> del catcher). Si no hay una situación clara, no se adivina el tipo.</li><li>La apelación tiene una acción propia en la jugada de corredor. Se registra como un <code>BR</code> con <code>meta.appeal</code> y la base apelada; el diálogo reutiliza el motor de <code>BR</code> y exige confirmar <code>W-BR-APPEAL-TIMING</code>.</li><li>La interferencia del corredor y la del bateador tienen resultados propios y un diálogo que construye las consecuencias: el corredor tocado es out y el bateador va a 1B con la cadena forzada; la interferencia del bateador lo pone out y los corredores vuelven.</li><li>Registrar un corrido independiente conserva el resultado del bateo y solo recalcula los avances. La confirmación de advertencias usa el contenido completo de la jugada, no solo el código.</li></ul>
+<p><strong>Consecuencias:</strong> el marcador y las estadísticas se derivan de los mismos eventos; el error automático es una fila normal de fildeo y el scorer puede ajustar jugador y tipo. La apelación dentro del mismo turno se resuelve con el resultado <code>Apelación</code> del movimiento. La apelación de una jugada anterior que anule retroactivamente carreras por tercer out queda fuera de esta sesión; el out se registra, pero la anulación de la jugada anterior requiere una revisión específica.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0007-tipos-de-out-errores-e-interferencias.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0007-tipos-de-out-errores-e-interferencias.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

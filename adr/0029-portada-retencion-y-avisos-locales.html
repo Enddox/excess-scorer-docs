@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portada de retención y avisos locales en Prensa · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="La portada de Prensa mostraba posiciones, resultados y líderes, pero no tenía un motivo claro para volver ni seguimiento del equipo del usuario. Se añaden bloques de contexto,…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0029-portada-retencion-y-avisos-locales.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0029 · Decisión de diseño</p>
+    <h1>Portada de retención y avisos locales en Prensa</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0029-portada-retencion-y-avisos-locales.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>La portada de Prensa mostraba posiciones, resultados y líderes, pero no tenía un motivo claro para volver ni seguimiento del equipo del usuario. Se añaden bloques de contexto, personalización local y avisos sin backend, sin incluir apuestas ni quinielas.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Ahora mismo.</strong> La portada muestra el juego en vivo con marcador, entrada, outs y última jugada; si no hay vivo, el próximo juego con cuenta regresiva; si tampoco hay, el último resultado. Debajo muestra el progreso del torneo (juegos finalizados sobre totales), un enlace <code>.ics</code> para el próximo juego y acciones para compartir.</li><li><strong>Mi equipo.</strong> Se pueden seguir equipos desde la ficha del equipo o desde la propia portada. <code>favoriteTeams</code> vive en el store persistente de Zustand junto a los jugadores favoritos. La portada muestra próximo juego, último resultado, puesto y racha del equipo seguido.</li><li><strong>Novedades desde la última visita.</strong> En <code>localStorage</code> se guarda por torneo la lista de juegos finalizados vistos y el líder de cada categoría. Al volver, <code>computeVisitDigest</code> calcula resultados nuevos y cambios de líder; la portada muestra un aviso y marca los juegos nuevos con la insignia “Nuevo”.</li><li><strong>Jugador del día.</strong> Se deriva del box score del último juego finalizado o, si hay vivo, del juego en curso: mejor bateador por hits, jonrones, carreras impulsadas y anotadas; mejor lanzador por ponches, entradas y carreras limpias. No se guarda estado calculado.</li><li><strong>Microanimaciones.</strong> El marcador en vivo usa una animación corta al cambiar (<code>score-pop</code>) y las insignias de novedad pulsan. Todo respeta <code>prefers-reduced-motion</code>.</li><li><strong>Avisos locales sin backend.</strong> La campana de la cabecera pide permiso explícito al navegador y registra <code>public/sw.js</code>. <code>useGameNotifications</code> compara el estado de los juegos contra un snapshot local y lanza notificaciones de inicio en vivo y resultado final solo si el juego involucra a un equipo favorito. El sondeo usa <code>REFRESH_MS</code> mientras los avisos están activos. No hay push real con la página cerrada; si se añade backend, se reemplaza el origen del aviso sin cambiar la interfaz.</li><li><strong>Sin apuestas.</strong> La quiniela propuesta en la ronda de ideas queda fuera.</li></ul>
+<p><strong>Consecuencias:</strong> la portada se convierte en un tablero personal y vivo que usa solo datos existentes y almacenamiento local. Los avisos requieren permiso y no funcionan con el sitio cerrado, limitación documentada en README y en el propio botón. Las pruebas cubren cuenta regresiva, <code>.ics</code>, novedades de visita, equipo favorito y activación de avisos con permiso simulado.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0029-portada-retencion-y-avisos-locales.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0029-portada-retencion-y-avisos-locales.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

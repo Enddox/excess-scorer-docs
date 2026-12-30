@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de sincronización · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Excess Scorer guarda todo en tu computadora y usa Supabase como base oficial, que aquí se llama Main. Puedes anotar sin internet y sincronizar cuando tengas conexión.">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/guia-sincronizacion.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Guía de sincronización</h1>
+    <p class="page-sub">Fuente: <code>docs/guia-sincronizacion.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#las-palabras-de-la-pantalla">Las palabras de la pantalla</a></li><li><a href="#la-ruta-rápida">La ruta rápida</a></li><li><a href="#dónde-ves-lo-que-cambiaste">Dónde ves lo que cambiaste</a><ul><li><a href="#cambios-en-tu-copia">Cambios en tu copia</a></li><li><a href="#la-lista-antes-de-fusionar">La lista antes de fusionar</a></li><li><a href="#el-historial">El historial</a></li></ul></li><li><a href="#los-estados">Los estados</a></li><li><a href="#el-trabajo-diario">El trabajo diario</a><ul><li><a href="#1-anota-con-normalidad">1. Anota con normalidad</a></li><li><a href="#2-revisa-antes-de-confirmar">2. Revisa antes de confirmar</a></li><li><a href="#3-confirma-los-cambios">3. Confirma los cambios</a></li><li><a href="#4-envía-al-servidor">4. Envía al servidor</a></li><li><a href="#5-trae-los-cambios-de-main">5. Trae los cambios de Main</a></li><li><a href="#6-resuelve-los-conflictos">6. Resuelve los conflictos</a></li><li><a href="#7-fusiona-a-main">7. Fusiona a Main</a></li></ul></li><li><a href="#deshacer-y-restaurar">Deshacer y restaurar</a><ul><li><a href="#deshacer-una-confirmación-de-tu-copia">Deshacer una confirmación de tu copia</a></li><li><a href="#restaurar-una-versión">Restaurar una versión</a></li><li><a href="#volver-a-main">Volver a Main</a></li></ul></li><li><a href="#respaldos">Respaldos</a></li><li><a href="#errores-comunes">Errores comunes</a><ul><li><a href="#hay-cambios-sin-confirmar">"Hay cambios sin confirmar"</a></li><li><a href="#main-avanzó-desde-tu-último-pull">"Main avanzó desde tu último pull"</a></li><li><a href="#hay-conflictos-con-main">"Hay conflictos con Main"</a></li><li><a href="#no-hay-cambios-para-integrar">"No hay cambios para integrar"</a></li><li><a href="#sin-conexión-con-supabase">"Sin conexión con Supabase"</a></li><li><a href="#sin-conexión-no-se-puede-abrir-esa-versión">"Sin conexión: no se puede abrir esa versión"</a></li></ul></li><li><a href="#preguntas-frecuentes">Preguntas frecuentes</a><ul><li><a href="#necesito-internet-para-anotar">¿Necesito internet para anotar?</a></li><li><a href="#la-app-sincroniza-sola">¿La app sincroniza sola?</a></li><li><a href="#puedo-perder-cambios">¿Puedo perder cambios?</a></li><li><a href="#qué-diferencia-hay-entre-enviar-y-fusionar">¿Qué diferencia hay entre enviar y fusionar?</a></li><li><a href="#qué-pasa-si-dos-personas-editan-el-mismo-dato">¿Qué pasa si dos personas editan el mismo dato?</a></li><li><a href="#puedo-usar-varias-computadoras">¿Puedo usar varias computadoras?</a></li><li><a href="#los-juegos-se-modifican-solos">¿Los juegos se modifican solos?</a></li><li><a href="#por-qué-no-veo-el-botón-de-deshacer">¿Por qué no veo el botón de deshacer?</a></li></ul></li><li><a href="#lista-de-comprobación-antes-de-fusionar">Lista de comprobación antes de fusionar</a></li><li><a href="#para-más-detalle">Para más detalle</a></li></ul></nav><article class="prose">
+<p>Excess Scorer guarda todo en tu computadora y usa Supabase como base oficial, que aquí se llama Main. Puedes anotar sin internet y sincronizar cuando tengas conexión.</p>
+<p>Nada se envía solo. Cada confirmación, envío, traída o fusión necesita que tú lo pidas desde la vista <strong>Sincronización</strong>.</p>
+<h2 id="las-palabras-de-la-pantalla">Las palabras de la pantalla</h2>
+<p>Piensa en Main como la libreta oficial del torneo y en tu copia como tu borrador. Una confirmación es una foto de ese borrador con un nombre.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">En la pantalla</th><th class="align-left">Qué significa</th><th class="align-left">Inglés</th></tr></thead><tbody><tr><td class="align-left">Main</td><td class="align-left">La base oficial que comparten todas las instalaciones.</td><td class="align-left">Main</td></tr><tr><td class="align-left">Tu copia</td><td class="align-left">Los datos de esta computadora. Cada instalación tiene su propia copia.</td><td class="align-left">branch</td></tr><tr><td class="align-left">Pendientes</td><td class="align-left">Cambios que todavía no agrupaste en una confirmación.</td><td class="align-left">uncommitted</td></tr><tr><td class="align-left">Confirmar cambios</td><td class="align-left">Agrupa los pendientes en una confirmación del historial.</td><td class="align-left">commit</td></tr><tr><td class="align-left">Enviar</td><td class="align-left">Sube tus confirmaciones al servidor. Main no cambia.</td><td class="align-left">push</td></tr><tr><td class="align-left">Traer cambios</td><td class="align-left">Descarga lo que cambió en Main y lo compara con tu copia.</td><td class="align-left">pull</td></tr><tr><td class="align-left">Fusionar a Main</td><td class="align-left">Lleva tus confirmaciones a la base oficial.</td><td class="align-left">merge</td></tr><tr><td class="align-left">Historial</td><td class="align-left">Las confirmaciones de Main, de tu copia y las locales.</td><td class="align-left">history</td></tr><tr><td class="align-left">Volver a Main</td><td class="align-left">Descarta lo local y deja tu copia como está Main.</td><td class="align-left">reset</td></tr><tr><td class="align-left">Restaurar</td><td class="align-left">Vuelve al estado de una confirmación anterior creando una nueva.</td><td class="align-left">restore</td></tr><tr><td class="align-left">Deshacer</td><td class="align-left">Crea una confirmación con el cambio inverso.</td><td class="align-left">revert</td></tr></tbody></table></div>
+<h2 id="la-ruta-rápida">La ruta rápida</h2>
+<ol><li>Anota el juego.</li><li>Abre <strong>Sincronización</strong> y revisa <strong>Cambios en tu copia</strong>.</li><li>Pulsa <strong>Confirmar cambios</strong>.</li><li>Pulsa <strong>Traer cambios</strong> y resuelve lo que aparezca.</li><li>Pulsa <strong>Fusionar a Main</strong>, revisa la lista y confirma.</li></ol>
+<h2 id="dónde-ves-lo-que-cambiaste">Dónde ves lo que cambiaste</h2>
+<h3 id="cambios-en-tu-copia">Cambios en tu copia</h3>
+<p>La tarjeta <strong>Cambios en tu copia</strong> está siempre visible, entre el estado y los botones. Muestra cada registro que tocaste, agrupado por tabla.</p>
+<p>Cada fila trae tres datos:</p>
+<ul><li>El nombre del registro, por ejemplo un jugador o un equipo.</li><li>La etiqueta <strong>Nuevo</strong>, <strong>Actualizado</strong> o <strong>Eliminado</strong>.</li><li>La etiqueta <strong>Confirmado</strong> o <strong>Sin confirmar</strong>, según si ya entró en una confirmación.</li></ul>
+<p>El enlace <strong>Ver campos</strong> despliega el detalle: cada campo con su valor anterior y el nuevo. Los cambios de una eliminación muestran el valor que tenía el registro antes de borrarse.</p>
+<p>Cuando no queda nada pendiente, la tarjeta dice <strong>No hay cambios en tu copia</strong>.</p>
+<h3 id="la-lista-antes-de-fusionar">La lista antes de fusionar</h3>
+<p><strong>Fusionar a Main</strong> abre una ventana con la lista exacta de lo que va a pasar a la base oficial, agrupada por tabla.</p>
+<p>Si hay cambios sin confirmar, la ventana lo avisa y el botón de fusión queda bloqueado. Confirma primero y vuelve a abrirla.</p>
+<p>La fusión mueve Main para todos los dispositivos. Lo que ves en esa lista es lo que van a recibir los demás cuando traigan cambios.</p>
+<h3 id="el-historial">El historial</h3>
+<p>Pulsa <strong>Historial</strong> para ver las últimas confirmaciones. Cada fila indica de dónde viene: <strong>Main</strong>, <strong>Rama</strong> o <strong>Local</strong>.</p>
+<p>El botón <strong>Ver cambios</strong> abre el detalle debajo de la misma fila, con las tablas, los registros y los campos que cambiaron. Puedes abrir varias confirmaciones a la vez para compararlas.</p>
+<p>Las confirmaciones de Main que no están en tu copia se piden al servidor. Si no hay conexión, la app muestra <strong>Sin conexión: no se puede abrir esa versión</strong> y el resto del historial sigue funcionando.</p>
+<h2 id="los-estados">Los estados</h2>
+<p>El estado aparece en la tarjeta superior. Al lado hay un botón <strong>?</strong> con el término en inglés y una explicación.</p>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Estado</th><th class="align-left">Qué está pasando</th><th class="align-left">Qué hacer</th></tr></thead><tbody><tr><td class="align-left">Al día</td><td class="align-left">Tu copia coincide con Main y no hay pendientes.</td><td class="align-left">Puedes seguir trabajando.</td></tr><tr><td class="align-left">Adelantado</td><td class="align-left">Tienes cambios o confirmaciones que todavía no están en Main.</td><td class="align-left">Confirma, envía y fusiona cuando termines el bloque.</td></tr><tr><td class="align-left">Atrasado</td><td class="align-left">Main tiene cambios que tu copia todavía no tiene.</td><td class="align-left">Pulsa <strong>Traer cambios</strong> y revisa la propuesta.</td></tr><tr><td class="align-left">Divergido</td><td class="align-left">Tu copia y Main cambiaron cosas distintas.</td><td class="align-left">Trae cambios, resuelve conflictos y fusiona.</td></tr><tr><td class="align-left">Revisión pendiente</td><td class="align-left">Hay conflictos que necesitan una decisión.</td><td class="align-left">Elige una opción en cada conflicto y aplica.</td></tr><tr><td class="align-left">Sin conexión</td><td class="align-left">No hay comunicación con Supabase.</td><td class="align-left">Sigue anotando. Sincroniza cuando vuelva la conexión.</td></tr><tr><td class="align-left">Sincronizando</td><td class="align-left">La app está trabajando.</td><td class="align-left">Espera a que termine.</td></tr><tr><td class="align-left">Error</td><td class="align-left">La última operación falló.</td><td class="align-left">Lee el mensaje y vuelve a intentar.</td></tr></tbody></table></div>
+<h2 id="el-trabajo-diario">El trabajo diario</h2>
+<h3 id="1-anota-con-normalidad">1. Anota con normalidad</h3>
+<p>Los cambios se guardan en tu copia local y aparecen en <strong>Cambios en tu copia</strong> con la etiqueta <strong>Sin confirmar</strong>.</p>
+<h3 id="2-revisa-antes-de-confirmar">2. Revisa antes de confirmar</h3>
+<p>Abre el detalle de cada registro con <strong>Ver campos</strong>. Si algo no debería estar ahí, corrígelo antes de confirmar: una confirmación guarda lo que tengas en ese momento.</p>
+<h3 id="3-confirma-los-cambios">3. Confirma los cambios</h3>
+<p>Pulsa <strong>Confirmar cambios</strong>. La app agrupa los pendientes en una confirmación con un mensaje automático y la agrega al <strong>Historial</strong>.</p>
+<p>El contador <strong>Pendientes</strong> vuelve a cero y el contador <strong>Sin fusionar</strong> sube.</p>
+<h3 id="4-envía-al-servidor">4. Envía al servidor</h3>
+<p>Pulsa <strong>Enviar</strong> para subir las confirmaciones. El contador <strong>Sin enviar</strong> vuelve a cero.</p>
+<p>No es obligatorio para fusionar, porque la fusión envía antes lo que falte. Conviene hacerlo igual: si tu computadora falla, la confirmación ya está en el servidor.</p>
+<h3 id="5-trae-los-cambios-de-main">5. Trae los cambios de Main</h3>
+<p>Pulsa <strong>Traer cambios</strong>. La app compara Main con tu copia y muestra una sección <strong>Conflictos con Main</strong> cuando hay algo que decidir.</p>
+<ul><li>Si no hay cambios nuevos, aparece <strong>Sin conflictos. La copia local quedó al día con Main.</strong></li><li>Si Main trae cambios de otros equipos sin conflicto, aparece <strong>Cambios de Main</strong> con el botón <strong>Aplicar cambios de Main</strong>.</li><li>Si hay conflictos, la app no elige por ti.</li></ul>
+<h3 id="6-resuelve-los-conflictos">6. Resuelve los conflictos</h3>
+<p>Un conflicto aparece cuando otra instalación cambió el mismo dato que tú.</p>
+<p>Cada conflicto ofrece hasta tres opciones:</p>
+<ul><li><strong>Conservar local:</strong> se queda tu valor.</li><li><strong>Usar el remoto:</strong> se queda el valor de Main.</li><li><strong>Combinar:</strong> se usa tu valor en los campos que no chocan y el de Main en los demás, cuando la app puede hacerlo.</li></ul>
+<p>Cuando no quede ningún conflicto sin decisión, pulsa <strong>Aplicar decisiones</strong>.</p>
+<h3 id="7-fusiona-a-main">7. Fusiona a Main</h3>
+<p>Pulsa <strong>Fusionar a Main</strong>. La ventana muestra la lista de lo que se va a integrar y el aviso de que Main avanza para todos.</p>
+<p>La app comprueba tres cosas antes de aplicar:</p>
+<ul><li>Que no queden cambios sin confirmar.</li><li>Que Main no haya avanzado desde tu última traída.</li><li>Que no queden conflictos sin resolver.</li></ul>
+<p>Si todo está bien, los cambios pasan a Main y la tarjeta <strong>Cambios en tu copia</strong> queda vacía. El detalle de lo enviado sigue disponible en el <strong>Historial</strong>.</p>
+<h2 id="deshacer-y-restaurar">Deshacer y restaurar</h2>
+<h3 id="deshacer-una-confirmación-de-tu-copia">Deshacer una confirmación de tu copia</h3>
+<p>En el <strong>Historial</strong>, las confirmaciones de tu copia que no están fusionadas tienen el botón <strong>Deshacer</strong>. Crea una confirmación con el cambio inverso; no borra la original.</p>
+<p>Las confirmaciones ya fusionadas no se pueden deshacer desde ahí. Para volver atrás en Main, restaura una versión anterior.</p>
+<h3 id="restaurar-una-versión">Restaurar una versión</h3>
+<ol><li>Abre el <strong>Historial</strong>.</li><li>Pulsa <strong>Ver cambios</strong> si quieres revisar qué tenía esa versión.</li><li>Pulsa <strong>Restaurar</strong>.</li><li>Confirma.</li></ol>
+<p>En tu copia, la app crea una confirmación nueva con el estado exacto de esa versión. En Main, la restauración afecta a todos los dispositivos.</p>
+<p>La restauración local se rechaza si entre la versión elegida y el presente hay una traída o un <strong>Volver a Main</strong>. Esas confirmaciones no guardan cambios reversibles.</p>
+<h3 id="volver-a-main">Volver a Main</h3>
+<p><strong>Volver a Main</strong> descarta los cambios locales sin fusionar y reemplaza tu copia por la base oficial. No afecta a Main ni a otras instalaciones.</p>
+<p>Úsalo cuando quieras empezar de cero en esta computadora. La acción no se puede deshacer, así que exporta un respaldo antes si tienes dudas.</p>
+<h2 id="respaldos">Respaldos</h2>
+<p>En <strong>Configuración &gt; Datos</strong> puedes exportar todo en JSON o ZIP.</p>
+<p>Importar reemplaza la copia local. También borra el historial de confirmaciones y los cambios sin fusionar. Si hay algo que se va a perder, la confirmación te lo dice antes de continuar.</p>
+<h2 id="errores-comunes">Errores comunes</h2>
+<h3 id="hay-cambios-sin-confirmar">"Hay cambios sin confirmar"</h3>
+<p>La fusión necesita una confirmación previa. Pulsa <strong>Confirmar cambios</strong> y vuelve a abrir la ventana de fusión.</p>
+<h3 id="main-avanzó-desde-tu-último-pull">"Main avanzó desde tu último pull"</h3>
+<p>Otra instalación fusionó después de tu última traída. Pulsa <strong>Traer cambios</strong>, revisa la propuesta y resuelve conflictos. Después reintenta la fusión.</p>
+<h3 id="hay-conflictos-con-main">"Hay conflictos con Main"</h3>
+<p>Pulsa <strong>Traer cambios</strong>, elige una opción en cada conflicto y pulsa <strong>Aplicar decisiones</strong>.</p>
+<h3 id="no-hay-cambios-para-integrar">"No hay cambios para integrar"</h3>
+<p>Tu copia no aporta nada nuevo a Main. Puedes seguir trabajando o pulsar <strong>Volver a Main</strong> para cerrar la rama.</p>
+<h3 id="sin-conexión-con-supabase">"Sin conexión con Supabase"</h3>
+<p>Puedes seguir anotando. La sincronización vuelve a funcionar cuando recuperes la conexión.</p>
+<h3 id="sin-conexión-no-se-puede-abrir-esa-versión">"Sin conexión: no se puede abrir esa versión"</h3>
+<p>Intentaste abrir una confirmación de Main que no está en tu copia y no hay conexión. Vuelve a intentarlo con internet.</p>
+<h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+<h3 id="necesito-internet-para-anotar">¿Necesito internet para anotar?</h3>
+<p>No. Todo se guarda en tu computadora. La conexión solo hace falta para sincronizar.</p>
+<h3 id="la-app-sincroniza-sola">¿La app sincroniza sola?</h3>
+<p>No. Cada envío, traída, fusión o restauración necesita que tú lo confirmes.</p>
+<h3 id="puedo-perder-cambios">¿Puedo perder cambios?</h3>
+<p>Puedes perder el valor local de un campo si eliges <strong>Usar el remoto</strong> en un conflicto, o todo lo local si usas <strong>Volver a Main</strong>. El <strong>Historial</strong> te permite volver a una versión anterior y <strong>Configuración &gt; Datos</strong> te permite exportar un respaldo.</p>
+<h3 id="qué-diferencia-hay-entre-enviar-y-fusionar">¿Qué diferencia hay entre enviar y fusionar?</h3>
+<p>Enviar guarda tus confirmaciones en el servidor, dentro de tu copia. Fusionar lleva esos cambios a Main. Puedes enviar sin fusionar.</p>
+<h3 id="qué-pasa-si-dos-personas-editan-el-mismo-dato">¿Qué pasa si dos personas editan el mismo dato?</h3>
+<p>La app detecta el conflicto y te pide una decisión. No pisa un campo en conflicto sin preguntarte.</p>
+<h3 id="puedo-usar-varias-computadoras">¿Puedo usar varias computadoras?</h3>
+<p>Sí. Cada instalación tiene su propia copia. En una fusionas y en la otra traes los cambios de Main.</p>
+<h3 id="los-juegos-se-modifican-solos">¿Los juegos se modifican solos?</h3>
+<p>No. La sincronización solo mueve los datos que tú cambiaste.</p>
+<h3 id="por-qué-no-veo-el-botón-de-deshacer">¿Por qué no veo el botón de deshacer?</h3>
+<p>Porque esa confirmación ya está fusionada en Main o pertenece a Main. En ese caso puedes restaurar una versión anterior.</p>
+<h2 id="lista-de-comprobación-antes-de-fusionar">Lista de comprobación antes de fusionar</h2>
+<ul><li>Revisé <strong>Cambios en tu copia</strong> y el detalle de cada registro.</li><li>Confirmé todos los pendientes.</li><li>Envié las confirmaciones o sé que la fusión lo hará.</li><li>Traje los cambios de Main y resolví los conflictos.</li><li>Leí la lista de la ventana de fusión.</li><li>Sé que Main avanza para todos los dispositivos.</li></ul>
+<h2 id="para-más-detalle">Para más detalle</h2>
+<p>La explicación técnica del modelo, las tablas y las funciones de Supabase está en <a href="offline-first.html">offline-first.md</a>. El vocabulario del dominio está en <a href="glossary.html">GLOSSARY.md</a> y la descripción general del proyecto en <a href="readme.html">README.md</a>.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/guia-sincronizacion.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/guia-sincronizacion.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

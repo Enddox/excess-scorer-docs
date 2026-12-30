@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versionado de Excess Scorer · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Guía de versionado del proyecto (formato MAJOR.MINOR.PATCH, SemVer).">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/versionado.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Versionado de Excess Scorer</h1>
+    <p class="page-sub">Fuente: <code>docs/versionado.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#formato">Formato</a></li><li><a href="#criterio-del-proyecto">Criterio del proyecto</a></li><li><a href="#fuente-única-de-verdad">Fuente única de verdad</a></li><li><a href="#cómo-publicar-una-versión">Cómo publicar una versión</a></li></ul></nav><article class="prose">
+<p>Guía de versionado del proyecto (formato <strong>MAJOR.MINOR.PATCH</strong>, SemVer).</p>
+<h2 id="formato">Formato</h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Número</th><th class="align-left">Cuándo se incrementa</th></tr></thead><tbody><tr><td class="align-left"><strong>MAJOR</strong></td><td class="align-left">Cambios incompatibles, rediseño global o nueva forma de usar funciones importantes.</td></tr><tr><td class="align-left"><strong>MINOR</strong></td><td class="align-left">Funcionalidades nuevas compatibles (módulos, herramientas, ampliaciones).</td></tr><tr><td class="align-left"><strong>PATCH</strong></td><td class="align-left">Correcciones de errores, ajustes visuales, rendimiento o seguridad.</td></tr></tbody></table></div>
+<p>Reglas:</p>
+<ul><li>Al subir <strong>MAJOR</strong>, MINOR y PATCH vuelven a <code>0</code> (<code>1.4.3 → 2.0.0</code>).</li><li>Al subir <strong>MINOR</strong>, PATCH vuelve a <code>0</code> (<code>1.4.3 → 1.5.0</code>).</li><li>Al subir <strong>PATCH</strong>, solo cambia PATCH (<code>1.4.3 → 1.4.4</code>).</li><li><strong>BUILD</strong> (<code>X.X.X.X</code>) es opcional y solo aplica si hay compilaciones que distinguir. En esta webapp estática no se usa.</li></ul>
+<h2 id="criterio-del-proyecto">Criterio del proyecto</h2>
+<ul><li><code>1.0.0</code> cerró el flujo vanilla: Dashboard, CRUD, estadísticas, reportes, Pre-Game, In-Game y Post-Game.</li><li><code>2.0.0</code> cierra la migración a React 19 + TypeScript. La versión vanilla quedó archivada en la rama <code>legacy-vanilla</code>.</li><li>Las mejoras de accesibilidad, prueba móvil ampliada y E2E de flujos se publican como <code>2.x.y</code> cuando correspondan.</li></ul>
+<h2 id="fuente-única-de-verdad">Fuente única de verdad</h2>
+<ul><li><code>src/config.ts</code> exporta <code>APP_VERSION</code>.</li><li>La UI no repite el número: lo lee de ese módulo.</li><li><code>package.json</code> debe llevar la misma versión.</li><li>Se muestra en:<ul><li>Cabecera principal.</li><li>Tarjeta <strong>Acerca de</strong> en Configuración.</li><li>Vista de Sincronización.</li></ul></li></ul>
+<h2 id="cómo-publicar-una-versión">Cómo publicar una versión</h2>
+<ol><li>Editar <code>APP_VERSION</code> en <code>src/config.ts</code>.</li><li>Actualizar <code>version</code> en <code>package.json</code>.</li><li>Añadir la fila correspondiente en la tabla de <a href="migration.html"><code>MIGRATION.md</code></a>.</li><li>Ejecutar <code>npm run typecheck</code>, <code>npm test</code>, <code>npm run test:e2e</code> y <code>npm run build</code>.</li><li>Verificar que la cabecera, Configuración y Sincronización muestran el número nuevo.</li><li>Commit con el cambio funcional y la versión juntos, y push a <code>origin/main</code>.</li></ol>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/versionado.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/versionado.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

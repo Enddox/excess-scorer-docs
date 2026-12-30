@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avances fijos y desvíos en el movimiento · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El Paso 4 mostraba a todos los corredores con destino, resultado y motivo editables, incluso los avances que el resultado del Paso 3 ya había determinado. El scorer sentía que estaba…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0011-avances-fijos-y-desvios.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0011 · Decisión de diseño</p>
+    <h1>Avances fijos y desvíos en el movimiento</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0011-avances-fijos-y-desvios.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>El Paso 4 mostraba a todos los corredores con destino, resultado y motivo editables, incluso los avances que el resultado del Paso 3 ya había determinado. El scorer sentía que estaba decidiendo dos veces la misma jugada: un sencillo ya dice que el bateador llega safe a 1B, y un boleto ya dice que el bateador va a 1B. Además, la fila del bateador llegaba sin motivo, mientras los corredores traían <code>Play</code>.</p>
+<p><strong>Contexto:</strong> el movimiento no es una jugada posterior. Es la misma jugada continua hasta que la bola muere. El resultado fija el mínimo, pero no puede saber si el bateador estiró el hit y lo pusieron out en 2B, si un corredor llegó a 3B por un tiro, si alguien anotó por un error o si un corredor forzado fue out. Esos hechos cambian outs, carreras, RBI, carreras limpias y LOB, así que hay que registrarlos. Las jugadas posteriores (robo, wild pitch, pickoff, visita, sustitución) son eventos aparte.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><code>calculateRunnerAdvances</code> produce el <strong>plan fijo</strong> del resultado: destinos, resultados y motivo canónico de cada corredor. El motivo depende del resultado: Batazo en los batazos, Base por bolas en BB/IBB, Golpeado en HBP, Interferencia del catcher en CI, Ponche en K/KL, Wild pitch en K_WP, Passed ball en K_PB y Error en K_E.</li><li>Cada fila de <code>game_event_runners</code> guarda <strong><code>legs</code></strong> (JSONB) con los tramos contiguos: <code>[{from, to, reason}]</code>. Un tramo puede cubrir varias bases si el motivo no cambia. El resumen <code>from_base</code>, <code>to_base</code> y <code>outcome</code> se mantiene para el marcador y las estadísticas. Los eventos viejos con <code>legs</code> vacío se leen como un solo tramo.</li><li>El Paso 4 muestra los avances fijos en modo lectura: <strong>“Fijado por el resultado: Safe en 1B · Batazo”</strong>. Al pulsar <strong>Registrar avance real</strong> se abre el editor con el tramo fijado y, si el corredor siguió, un tramo nuevo con su propio motivo. Un botón <strong>Dividir</strong> parte un tramo en una base intermedia cuando necesita dos motivos.</li><li>Un <strong>desvío</strong> es cualquier diferencia con el plan: otro destino, otro resultado, otro motivo, un tramo nuevo o un corredor agregado a mano.</li><li>El modelo es el mismo para <strong>todos los resultados</strong>: hits, outs, BB/IBB/HBP/CI, ROE, FC, dobles/triples plays, sacrificios, ponches especiales e interferencias con resultado propio. No hay una regla especial por tipo de jugada.</li><li>El bateador puede ser out <strong>más allá</strong> de la base del hit (estirar un sencillo y quedar out en 2B). El hit sigue siendo 1B y <code>E-BATTER-DEST</code> solo bloquea el out en la base del hit o antes. <code>W-BATTER-EXTRA</code> sigue avisando cuando llega safe más lejos sin error, tiro u obstrucción.</li><li>Los eventos viejos sin motivo se tratan como Batazo solo si coinciden con el plan; si no, quedan como desvío editable.</li></ul>
+<p><strong>Consecuencias:</strong> el Paso 4 deja de pedir lo ya decidido y se concentra en lo que pasó distinto. Se sigue guardando una fila por corredor, así que el motor de estadísticas no cambia. El PBP narra cada tramo con su motivo (<code>1B→2B (Batazo), 2B→3B (Tiro)</code>) y las carreras limpias revisan todos los motivos, no solo el último. La columna <code>legs</code> se agregó a <code>game_event_runners</code> en Supabase con <code>DEFAULT '[]'</code>.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0011-avances-fijos-y-desvios.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0011-avances-fijos-y-desvios.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

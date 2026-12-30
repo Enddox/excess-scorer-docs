@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría completa de software — 2026-12-16 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Alcance: webapp/scorer, motores de dominio, sincronización local y real contra Main, sitio de prensa y pruebas automatizadas. Los datos temporales usados en sincronización real se…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/auditoria-completa-2026-12-16.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Auditoría completa de software — 2026-12-16</h1>
+    <p class="page-sub">Fuente: <code>docs/auditoria-completa-2026-12-16.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#resultado-general">Resultado general</a></li><li><a href="#hallazgos-corregidos">Hallazgos corregidos</a></li><li><a href="#riesgos-y-pendientes-conocidos">Riesgos y pendientes conocidos</a></li></ul></nav><article class="prose">
+<p>Alcance: webapp/scorer, motores de dominio, sincronización local y real contra Main, sitio de prensa y pruebas automatizadas. Los datos temporales usados en sincronización real se eliminaron por el motor y se verificó en Supabase que no quedaran filas QA.</p>
+<h2 id="resultado-general">Resultado general</h2>
+<ul><li>Webapp: <code>npm run typecheck</code>, <code>npm test</code> (462 pruebas) y <code>npm run build</code> OK.</li><li>Suite E2E raíz: <strong>152 passed, 110 skipped, 0 failed</strong> (262 pruebas).</li><li>Sincronización real opt-in (<code>E2E_SYNC=1</code>, LVBP + conflictos): <strong>2 passed</strong>; Supabase sin residuos QA.</li><li>Sitio de prensa: <code>npm run verify</code> OK (48 unitarias, 30 E2E aprobadas, 2 skipped, build).</li><li>Cobertura nueva: <code>e2e/full-audit.e2e.ts</code> (CRUD, roster, respaldo/importación, estadísticas/Dashboard), recorrido de rutas de prensa en <code>web/e2e/press.e2e.ts</code>, LVBP e2e, sincronización local entre pestañas y sincronización real entre dos instalaciones.</li></ul>
+<h2 id="hallazgos-corregidos">Hallazgos corregidos</h2>
+<ol><li><strong>Modales robaban el foco en cada re-render</strong> (<code>src/components/ui/Modal.tsx</code>): el efecto dependía de <code>onClose</code> inline y restauraba el foco al botón anterior al cambiar el estado del formulario. Ahora solo corre al abrir/cerrar y Escape usa una referencia estable.</li><li><strong>La guardia de doble envío tragaba reintentos rápidos</strong> (<code>src/lib/formGuard.ts</code>): tras un error de validación, corregir un campo y pulsar Guardar dentro de 600 ms se ignoraba. La ventana se limpia con <code>input</code>/<code>change</code>.</li><li><strong>Juegos mostraba guiones en torneo, visitante y local</strong> (<code>src/pages/Games.tsx</code>): las filas locales no traían las relaciones; ahora se cruzan con el núcleo local.</li><li><strong>Carreras de escritura en InGame</strong> (<code>src/pages/InGame.tsx</code>, <code>src/components/ingame/TurnStage.tsx</code>): acciones del header, controles de turno y finalizar walk-off quedan deshabilitadas mientras se guarda; las revisiones de carreras limpias/RBI cierran después del refresco. Esto corrigió las 4 fallas que quedaban en <code>mobile-ingame</code>.</li><li><strong>Round Robin y sincronización LVBP</strong> (2.1.1/2.1.2): la tabla del Round Robin solo incluye a sus cinco participantes; las resoluciones de desempate guardan nombres de equipo para reconocerse entre instalaciones con IDs distintos.</li></ol>
+<h2 id="riesgos-y-pendientes-conocidos">Riesgos y pendientes conocidos</h2>
+<ul><li>Seguridad para publicación pública: siguen vigentes los bloqueos de <code>SECURITY_AUDIT_REPORT.md</code> y <code>docs/pendientes.md</code> §5 (escritura anónima en Supabase, RLS, RPC y vistas). No publicar el sitio hasta cerrarlos.</li><li>Accesibilidad manual con lector de pantalla y juego móvil completo: en pausa por ADR 0003; axe, teclado y pruebas funcionales móviles están cubiertos.</li><li>Limitaciones funcionales declaradas en <code>docs/pendientes.md</code> §4 (sin pitch-by-pitch, sin protestas, doble cambio 5.11 fuera de alcance, entre otras).</li><li>Las reglas administrativas de roster/importados/draft/contratos de LVBP quedan fuera del software por decisión de alcance.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/auditoria-completa-2026-12-16.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/auditoria-completa-2026-12-16.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

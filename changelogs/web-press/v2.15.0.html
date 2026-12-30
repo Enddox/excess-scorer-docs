@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog v2.15.0 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="winProbability.ts, gameMvp.ts y decisions.ts en web/src/domain/, con la misma lógica pura que la webapp.">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/changelogs/web-press/v2.15.0.html">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <img src="../../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../../changelogs/index.html" aria-current="page"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Changelog · Sitio de Prensa</p>
+    <h1>Changelog v2.15.0</h1>
+    <p class="page-sub">Fuente: <code>changelogs/web-press/v2.15.0.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<ul><li>Fecha: 2026-12-28</li><li>Componente: sitio de prensa (<code>web/</code>)</li><li>Versión: 2.15.0 (<code>SITE_VERSION</code> en <code>src/config.ts</code> y <code>package.json</code>)</li><li>Rama: <code>feat/game-wpa-mvp</code></li></ul>
+<h2 id="wpa-mvp-y-decisiones-provisionales-en-prensa">WPA, MVP y decisiones provisionales en Prensa</h2>
+<ul><li><code>winProbability.ts</code>, <code>gameMvp.ts</code> y <code>decisions.ts</code> en <code>web/src/domain/</code>, con la misma lógica pura que la webapp.</li><li>Ficha del juego en vivo: barra de probabilidad de victoria, WPA acumulado por equipo y gráfico de evolución jugada a jugada. En juegos finalizados no se muestra el panel de probabilidad en vivo.</li><li>WPA por jugada en el play-by-play con la probabilidad local resultante.</li><li>Tarjeta de MVP compacta: nombre, equipo y stats, sin desglose ni valor. Las estadísticas en cero se omiten de la línea.</li><li>El box score muestra las decisiones G/P/S y elimina la tarjeta aparte de decisiones de picheo; en vivo las decisiones se marcan como provisionales.</li><li>Etiquetas claras: MVP provisional en vivo, MVP calculado o MVP oficial si <code>games.mvp_player_id</code> existe.</li><li>Box score y estadísticas de Prensa usan la decisión oficial o la automática cuando <code>games</code> no tiene pitcher guardado, también en juegos existentes.</li><li>Portada: barra de probabilidad en vivo dentro del bloque "Ahora mismo" y MVP del último juego en "Jugador del día".</li><li>Box score completo en juegos en vivo y finalizados: <code>boxscoreRoster.ts</code> reconstruye el lineup con eventos y sustituciones y muestra bateadores y pitchers en cero aunque aún no tengan estadísticas.</li><li>Datos solo de lectura: Prensa no escribe en Supabase ni recalcula decisiones por su cuenta.</li></ul>
+<h3 id="verificación">Verificación</h3>
+<ul><li><code>npm run verify</code> en <code>web/</code>: typecheck OK, 76 pruebas unitarias aprobadas, 59 E2E aprobadas (3 skipped) y build OK.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/changelogs/web-press/v2.15.0.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/changelogs/web-press/v2.15.0.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../../pendientes.html">Pendientes</a>
+      <a href="../../changelogs/index.html">Changelogs</a>
+      <a href="../../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

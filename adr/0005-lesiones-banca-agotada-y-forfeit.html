@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesiones, banca agotada y forfeit · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Una lesión que impide continuar retira al jugador en el acto. No es una sustitución normal: el jugador no puede volver (5.10(d)), el sustituto conserva el lugar del lineup y, si…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0005-lesiones-banca-agotada-y-forfeit.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0005 · Decisión de diseño</p>
+    <h1>Lesiones, banca agotada y forfeit</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0005-lesiones-banca-agotada-y-forfeit.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>Una lesión que impide continuar retira al jugador en el acto. No es una sustitución normal: el jugador no puede volver (5.10(d)), el sustituto conserva el lugar del lineup y, si corresponde, el rol de DH/EH (5.11), el pitcher lesionado es la excepción a 5.10(f)/(g) y el bateador que estaba en turno hereda la cuenta, con el ponche de 9.15(b) cargado al lesionado.</p>
+<p><strong>Contexto:</strong> las condiciones de la Copa Navidad no fijan una regla de lesiones, reingreso ni juego con menos de nueve. La app ya aplicaba 5.10(d) y 5.10(g), pero no distinguía una lesión de una sustitución táctica ni tenía un camino para el equipo sin banca. El forfeit existía como estado manual, pero terminaba con el marcador de las jugadas.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li>Botón <strong>Lesión</strong> en el header del In-Game. Solo lista jugadores activos de ambos equipos; la banca no se registra como lesión (Q7).</li><li>El diálogo pide el jugador, el sustituto, la cuenta si el bateador ya comenzó el turno y un detalle opcional. La salida es forzada.</li><li>El evento guarda <code>meta.injury</code> y la sustitución existente (<code>meta.substitution</code> o <code>meta.pinchRunner</code>); no se crea una tabla nueva. El PBP narra la lesión y la excepción.</li><li>El pitcher lesionado no se bloquea por 5.10(f)/(g). El sustituto del DH/EH conserva el rol y el turno; el reemplazo de un corredor mantiene la base.</li><li>La política es por torneo (<code>tourneys.injury_policy</code>):<ul><li><code>strict</code> (default): no hay reingreso; si no puede poner nueve, corresponde forfeit (7.03(b)).</li><li><code>allow_reentry</code>: un jugador ya sustituido puede volver solo por lesión, una vez.</li><li><code>play_short</code>: se continúa con menos de nueve; el turno vacante es out automático (regla local).</li></ul></li><li>Sin banca y sin reingreso: el DH puede salir y el pitcher pasar a batear (5.11); el EH puede quitarse; si el equipo no puede poner nueve, el diálogo guía al forfeit.</li><li>El forfeit lo declara el árbitro. La app registra el motivo, deja constancia en el PBP y aplica el resultado oficial <strong>X-0</strong>, donde X son las entradas reglamentarias del juego. Las jugadas y estadísticas hasta el forfeit se conservan (9.03(e)).</li></ul>
+<p><strong>Consecuencias:</strong> los torneos nuevos quedan en <code>strict</code>; activar <code>allow_reentry</code> o <code>play_short</code> es una decisión local que debe confirmar el organizador. El resultado X-0 se escribe después de la nota de cierre porque el trigger recalcula el marcador desde los eventos. Un equipo con menos de nueve solo puede confirmar defensa si el torneo tiene <code>play_short</code>; la UI lo marca como defensa incompleta.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0005-lesiones-banca-agotada-y-forfeit.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0005-lesiones-banca-agotada-y-forfeit.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

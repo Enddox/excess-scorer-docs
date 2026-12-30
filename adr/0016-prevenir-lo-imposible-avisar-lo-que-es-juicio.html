@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prevenir lo imposible, avisar lo que es juicio · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="La app ya filtraba opciones en el Paso 3 y en el Paso 4, pero la Jugada de corredor seguía mostrando Robo, Wild Pitch y Passed Ball cuando el corredor quedaba out en la misma base. Con un…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0016-prevenir-lo-imposible-avisar-lo-que-es-juicio.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0016 · Decisión de diseño</p>
+    <h1>Prevenir lo imposible, avisar lo que es juicio</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0016-prevenir-lo-imposible-avisar-lo-que-es-juicio.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>La app ya filtraba opciones en el Paso 3 y en el Paso 4, pero la Jugada de corredor seguía mostrando Robo, Wild Pitch y Passed Ball cuando el corredor quedaba out en la misma base. Con un solo control, el scorer podía elegir una combinación que la regla prohíbe. Al mismo tiempo, hay casos que no se pueden resolver con una regla automática porque dependen del criterio del official scorer: carrera limpia o sucia, RBI con error, tercer out, apelación tardía.</p>
+<p><strong>Contexto:</strong> es poka-yoke. En su nivel de prevención, el error no se puede cometer porque la opción no existe. En su nivel de detección, el error se puede cometer pero la app avisa antes de guardar. Aplicar prevención a un juicio quita una decisión que le corresponde al scorer; aplicar solo detección a una regla fija deja pasar combinaciones imposibles.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Lo que la regla prohíbe se previene.</strong> Si una opción no puede ocurrir en el estado actual, no se muestra. Si el proyecto está en modo de prueba de una pantalla, se muestra deshabilitada en gris para ver qué se está descartando (ADR 0009). Ejemplos: un out en la misma base solo ofrece Pickoff u Out; un avance ofrece Robo, WP, PB, Indiferencia o Avance; un robo solo se ofrece a la base siguiente; Safe no se ofrece en la base de origen del corredor; con las bases vacías no se ofrece un out del bateador con carrera ni un FC con carrera; un ponche con 1B ocupada y menos de dos outs no ofrece el tercer strike no atrapado. El <strong>balk</strong> no es un motivo por corredor: es una acción del modal que mueve a todos una base, porque afecta a todos.</li><li><strong>Lo que depende del juicio se avisa.</strong> La opción se muestra, la app explica la regla con una advertencia <code>W-*</code> y el scorer confirma antes de guardar. Nunca se decide un juicio por el scorer. Ejemplos: <code>W-BR-DOUBLE-STEAL</code>, <code>W-RBI-ERROR</code>, <code>W-ER-JUDGMENT</code>, <code>W-BR-APPEAL-TIMING</code>, <code>W-BR-PICKOFF-SAFE</code>.</li><li><strong>El filtro sale del motor de reglas, no de una lista ad hoc.</strong> La visibilidad usa las mismas condiciones que <code>validatePlay</code> y <code>validateBr</code>, en <code>playOptionVisibility</code>, <code>advanceReasonVisibility</code> o en el filtro del diálogo. Cada opción oculta lleva su prueba.</li><li><strong>Un caso raro sigue siendo registrable.</strong> Si el filtro vuelve incómoda una jugada legal, se documenta el camino alterno en el catálogo. Ejemplo: CS con tiro muffled y corredor safe se registra marcando Out, eligiendo Robo fallado y volviendo a Safe.</li></ul>
+<p><strong>Consecuencias:</strong> el scorer no puede guardar combinaciones que la regla prohíbe, y conserva la decisión en los casos de juicio. El costo es mantener la visibilidad sincronizada con las validaciones; si una regla nueva no actualiza su filtro, la UI vuelve a ofrecer algo imposible. Por eso cada regla que agrega o quita una opción se prueba en la UI y en el motor.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0016-prevenir-lo-imposible-avisar-lo-que-es-juicio.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0016-prevenir-lo-imposible-avisar-lo-que-es-juicio.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

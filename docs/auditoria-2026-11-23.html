@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría técnica 2026-11-23 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Auditoría de Excess Scorer 2.0 con las skills instaladas: codebase-design, supabase-postgres-best-practices, playwright-best-practices, web-design-guidelines, vercel-react-best-practices,…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/auditoria-2026-11-23.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Auditoría técnica 2026-11-23</h1>
+    <p class="page-sub">Fuente: <code>docs/auditoria-2026-11-23.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#1-línea-base">1. Línea base</a></li><li><a href="#2-hallazgos">2. Hallazgos</a><ul><li><a href="#seguridad-de-la-base-requiere-decisión">Seguridad de la base (requiere decisión)</a></li><li><a href="#rendimiento-de-la-base-corregido">Rendimiento de la base (corregido)</a></li><li><a href="#documentación-corregido">Documentación (corregido)</a></li><li><a href="#pruebas-corregido">Pruebas (corregido)</a></li><li><a href="#ui-y-accesibilidad">UI y accesibilidad</a></li><li><a href="#arquitectura">Arquitectura</a></li><li><a href="#bug-corregido-en-la-sesión-de-debugging">Bug corregido en la sesión de debugging</a></li></ul></li><li><a href="#3-cambios-aplicados">3. Cambios aplicados</a></li><li><a href="#4-debugging">4. Debugging</a></li><li><a href="#5-mejoras-uxui">5. Mejoras UX/UI</a></li><li><a href="#6-decisiones-pendientes">6. Decisiones pendientes</a></li></ul></nav><article class="prose">
+<p>Auditoría de Excess Scorer 2.0 con las skills instaladas: <code>codebase-design</code>, <code>supabase-postgres-best-practices</code>, <code>playwright-best-practices</code>, <code>web-design-guidelines</code>, <code>vercel-react-best-practices</code>, <code>verification-before-completion</code> y <code>humanizer</code>. El debugging con <code>diagnosing-bugs</code> queda como cierre, después de esta pasada.</p>
+<h2 id="1-línea-base">1. Línea base</h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Comprobación</th><th class="align-left">Resultado</th></tr></thead><tbody><tr><td class="align-left"><code>npm run typecheck</code></td><td class="align-left">Verde</td></tr><tr><td class="align-left"><code>npm test</code></td><td class="align-left">49 pruebas</td></tr><tr><td class="align-left"><code>npm run test:e2e</code></td><td class="align-left">48 pruebas ejecutadas (52 con los casos opt-in y los que se omiten según el proyecto)</td></tr><tr><td class="align-left">Accesibilidad</td><td class="align-left">9 vistas sin violaciones graves con axe; teclado y foco cubiertos por E2E</td></tr><tr><td class="align-left"><code>npm run build</code></td><td class="align-left">Verde</td></tr><tr><td class="align-left">Base de datos</td><td class="align-left">20 tablas, RLS activo en todas, una política por tabla</td></tr><tr><td class="align-left">Realtime</td><td class="align-left">14 tablas publicadas; las tablas <code>sync_*</code> no dependen de realtime</td></tr></tbody></table></div>
+<h2 id="2-hallazgos">2. Hallazgos</h2>
+<h3 id="seguridad-de-la-base-requiere-decisión">Seguridad de la base (requiere decisión)</h3>
+<ol><li><strong>Siete vistas con <code>SECURITY DEFINER</code></strong> (<code>v_game_state</code>, <code>v_pbp</code>, <code>v_linescore</code>, <code>v_batting_game</code>, <code>v_player_team_summary</code>, <code>v_pitching_game</code>, <code>v_fielding_game</code>). El advisor de Supabase las marca como ERROR porque aplican los permisos del creador y no los del usuario que consulta. Recomendación: recrearlas con <code>security_invoker = true</code> y probar la app y el sitio de prensa.</li><li><strong>34 funciones con <code>search_path</code> mutable.</strong> Un <code>search_path</code> fijo evita que un esquema malicioso intercepte nombres. Recomendación: <code>ALTER FUNCTION ... SET search_path = public, extensions, pg_temp</code> en las funciones del motor, revisando antes las que usan extensiones.</li><li><strong>Dos funciones <code>SECURITY DEFINER</code> ejecutables por <code>anon</code>:</strong> <code>reset_identity_sequences</code> y <code>sync_capture_change</code>. Si son internas o de trigger, conviene revocar <code>EXECUTE</code> a <code>anon</code> y <code>authenticated</code>.</li><li><strong>Sin autenticación ni roles.</strong> Las políticas son públicas por diseño. Es una limitación conocida, no un descuido, pero impide publicar la app abierta.</li></ol>
+<p>No apliqué estos cambios porque alteran permisos y necesitan una prueba funcional de la app y de la prensa.</p>
+<h3 id="rendimiento-de-la-base-corregido">Rendimiento de la base (corregido)</h3>
+<ol><li><strong>13 claves foráneas sin índice</strong> (advisor <code>unindexed_foreign_keys</code>): <code>game_events</code> (bateador acreditado, catcher, corredores en 1B/2B/3B), <code>game_substitutions</code> (evento, jugador viejo y nuevo), <code>game_lineups</code> (<code>sub_for</code>), <code>games</code> (pitcher ganador, perdedor y salvador) y <code>game_event_runners</code> (pitcher responsable). Se crearon los 13 índices.</li><li><strong>Índice duplicado en <code>sync_changes</code>:</strong> <code>idx_sync_changes_seq</code> repetía la clave primaria sobre <code>seq</code>. Se eliminó.</li></ol>
+<p>Después de la migración, el advisor de rendimiento ya no reporta claves foráneas sin índice. Quedan 21 avisos de índices sin uso; la mayoría son nuevos y necesitan una ventana de observación antes de decidir nada.</p>
+<h3 id="documentación-corregido">Documentación (corregido)</h3>
+<ol><li><code>docs/pendientes.md</code> seguía en <code>1.6.4</code>, decía que no había pruebas automatizadas y enlazaba a <code>HOWTHISPROJECTWORKS.md</code>, que ya no existe. Se reescribió para <code>2.0.0</code> con el estado real de tests, sync y E2E.</li><li><code>docs/versionado.md</code> apuntaba a <code>js/version.js</code>, <code>scorer/</code> y <code>HOWTHISPROJECTWORKS.md</code>. Se reescribió para <code>src/config.ts</code>, la cabecera, Configuración y Sincronización.</li></ol>
+<h3 id="pruebas-corregido">Pruebas (corregido)</h3>
+<ol><li>El E2E cubría dos pantallas. Ahora recorre las nueve vistas en escritorio y móvil (Pixel 5), la accesibilidad con axe, el teclado, el flujo In-Game completo en móvil, la ventana de fusión y la regresión del historial sin conexión. Total: 52 casos, 48 ejecutados y 4 omitidos; el conflicto real corre aparte con <code>E2E_SYNC=1</code>.</li><li>Se agregó <code>npm run verify</code> para encadenar typecheck, pruebas unitarias, E2E y build.</li></ol>
+<h3 id="ui-y-accesibilidad">UI y accesibilidad</h3>
+<ol><li>Los botones del historial de Sincronización medían 36 px. Se subieron a 40 px para cumplir el mínimo de escritorio.</li><li>Se agregó axe-core sobre las nueve vistas: no quedan violaciones graves ni críticas. Se corrigieron dos hallazgos reales: el input de archivo de Configuración no tenía nombre accesible y el enlace “Saltar al contenido” no movía el foco a <code>main</code> (ahora <code>main</code> tiene <code>tabIndex={-1}</code>). Las pruebas de teclado cubren el salto, el foco del modal y el cierre con Escape.</li><li>Falta la prueba manual con lector de pantalla. La matriz automatizada y el teclado ya están cubiertos.</li></ol>
+<h3 id="arquitectura">Arquitectura</h3>
+<ol><li><code>InGame.tsx</code> quedó en 964 líneas. El marcador, PBP, formulario, movimiento, sustituciones, Non-Pitch, corredor automático y corrección de lineup viven en <code>src/components/ingame/</code>; <code>InGame</code> orquesta las etapas y las correcciones.</li><li>El estado del motor en <code>Sync.tsx</code> ya está tipado en <code>src/types/sync.ts</code> (<code>SyncStatus</code>, <code>WorkingTree</code>, <code>Proposal</code>, <code>HistoryCommit</code>). Quedan <code>any</code> en los <code>catch</code>, que no afectan el contrato.</li><li>El chunk <code>sync</code> bajó de 389 KB a 172 KB (51 KB gzip) al mover <code>@supabase/supabase-js</code> a un chunk asíncrono de 218 KB que se carga al iniciar la copia local.</li></ol>
+<h3 id="bug-corregido-en-la-sesión-de-debugging">Bug corregido en la sesión de debugging</h3>
+<ol><li>Al abrir una confirmación de Main que no está en la copia local y sin conexión, el panel de detalle quedaba vacío. Ahora muestra <strong>“Sin conexión: no se puede abrir esa versión”</strong>. Ver §5.</li></ol>
+<h2 id="3-cambios-aplicados">3. Cambios aplicados</h2>
+<ul><li>Migración <code>fk_indexes_and_dedupe</code>: 13 índices de claves foráneas y eliminación del índice duplicado.</li><li><code>supabase_schema.sql</code> actualizado con los índices y sin el duplicado.</li><li><code>docs/pendientes.md</code> y <code>docs/versionado.md</code> reescritos para 2.0.0.</li><li><code>e2e/routes.e2e.ts</code> con las nueve vistas y proyecto móvil en <code>playwright.config.ts</code>.</li><li>Botones del historial de Sincronización a 40 px.</li><li>Script <code>npm run verify</code>.</li><li>Fix del detalle del historial sin conexión y prueba de regresión en <code>e2e/history-offline.e2e.ts</code>.</li><li>Auditoría de accesibilidad con axe-core (<code>e2e/a11y.e2e.ts</code>) y pruebas de teclado (<code>e2e/keyboard.e2e.ts</code>).</li><li>Flujo In-Game completo en móvil (<code>e2e/mobile-ingame.e2e.ts</code>): siembra local, inicia el juego y registra un sencillo.</li><li>Ventana de fusión con datos locales reales, sin tocar Main (<code>e2e/merge-confirmation.e2e.ts</code>).</li><li>Diff de Sincronización extraído a <code>src/components/sync/ChangeDiff.tsx</code> y estado tipado en <code>src/types/sync.ts</code>.</li><li><code>PlayByPlay</code>, <code>Scoreboard</code>, <code>PlayEntry</code> y <code>SubstitutionDialog</code> extraídos de <code>InGame.tsx</code>; <code>playerName</code> y los grupos de resultados quedaron compartidos.</li><li>El E2E móvil ahora registra un sencillo y una sustitución.</li><li>E2E opt-in de conflicto real entre dos instalaciones (<code>E2E_SYNC=1</code>), con alta, edición en ambos lados, resolución remota y limpieza.</li><li>README y AGENTS actualizados con los comandos nuevos.</li></ul>
+<h2 id="4-debugging">4. Debugging</h2>
+<p><strong>Síntoma:</strong> sin conexión, abrir una confirmación de Main desde el historial dejaba el panel vacío.</p>
+<p><strong>Loop:</strong> <code>e2e/history-offline.e2e.ts</code>. Carga Sincronización, espera la conexión, abre el historial, fuerza modo offline, abre una confirmación de Main y exige el mensaje “Sin conexión: no se puede abrir esa versión”. Antes del fix fallaba; después pasa.</p>
+<p><strong>Causa raíz:</strong> <code>sync.getCommitDetail()</code> devuelve <code>null</code> cuando no hay conexión (<code>src/sync/sync.js:1616</code>). La vista guardaba ese <code>null</code> como si fuera un detalle válido y los dos bloques de render exigían un <code>detail</code> truthy, así que no pintaba nada. El <code>catch</code> solo cubría errores lanzados, no el <code>null</code>.</p>
+<p><strong>Fix:</strong> <code>toggleCommit</code> ahora distingue <code>null</code> y consulta <code>sync.getStatus()</code> para elegir el mensaje: “Sin conexión…” si <code>connected</code> es <code>false</code>, o “No se pudo abrir esa versión” en cualquier otro caso. El <code>catch</code> usa el mismo criterio en lugar de <code>navigator.onLine</code>.</p>
+<p><strong>Verificación:</strong> 48 pruebas E2E ejecutadas, 49 unitarias, typecheck y build en verde.</p>
+<h2 id="5-mejoras-uxui">5. Mejoras UX/UI</h2>
+<p>Aplicadas con <code>ui-ux-pro-max</code> sobre los flujos de uso diario:</p>
+<ul><li><strong>Dashboard:</strong> los enlaces “Alinear” y “Reanudar” apuntaban a <code>/scorer/index.html</code>, una ruta de la versión vanilla que ya no existe. Ahora van a <code>/anotar/:id</code> y <code>/anotar/:id/juego</code>; “Ver resumen” abre el detalle del juego.</li><li><strong>Dashboard:</strong> el error de carga tiene botón <strong>Reintentar</strong> y el estado vacío enlaza a programar un juego.</li><li><strong>Dashboard en móvil:</strong> los juegos recientes se muestran como tarjetas en lugar de una tabla de 720 px.</li><li><strong>Navegación:</strong> el logo y los enlaces de icono tienen nombre accesible; el estado activo se conserva.</li><li><strong>Estados vacíos con acción</strong> en Categorías, Equipos, Torneos, Jugadores y Juegos. Cuando el problema es el filtro, ofrecen <strong>Limpiar filtros</strong>.</li><li><strong>Objetivos táctiles:</strong> las acciones de las tablas y el cierre del modal pasaron de 32/36 px a 40 px; las pestañas de Estadísticas también.</li><li><strong>Tablas:</strong> los contenedores tienen <code>role="region"</code>, etiqueta y foco visible para desplazarse en horizontal con teclado.</li><li><strong>Accesibilidad móvil:</strong> axe corre también en Pixel 5. Se corrigió el nombre accesible del enlace del logo.</li><li><strong>Filtros en la URL:</strong> Jugadores y Juegos guardan búsqueda, equipo, categoría, torneo, grupo y estado en la URL. Se pueden compartir, recargar y recuperar con el botón Atrás.</li><li><strong>Tarjetas móviles:</strong> Jugadores y Juegos muestran tarjetas con sus acciones en pantallas chicas, en lugar de una tabla de 1.000 px o 1.100 px.</li><li><strong>Validación en formularios:</strong> Categorías, Equipos, Torneos, Jugadores y Juegos muestran el error dentro del modal, con <code>role="alert"</code>, en lugar de depender solo de un toast. En Jugadores, el foco va al campo obligatorio que falta.</li><li><strong>Flujo del scorer:</strong> cuatro etapas visibles (defensa, turno, jugada y movimiento), confirmación de defensa con cambio de posiciones, botones de resultado, secuencia de fildeo y revisión editable de avances antes de guardar.</li><li><strong>Paridad con legacy:</strong> corrección de lineup y jugadas, corredor automático de extra innings, <code>K_WP</code>/<code>K_PB</code>/<code>K_E</code>, PH fijo, bloqueo de reingreso y borradores de jugada.</li><li><strong>Enlaces del calendario:</strong> la acción “Reanudar” de Juegos también apuntaba a la ruta vanilla; ahora abre el In-Game React.</li></ul>
+<h2 id="6-decisiones-pendientes">6. Decisiones pendientes</h2>
+<p>El proyecto sigue en uso privado por ahora. El checklist completo para abrir la app al público está en <a href="../pendientes.html"><code>docs/pendientes.md</code></a> §5.</p>
+<ul><li>Cambiar las vistas a <code>security_invoker</code> y fijar el <code>search_path</code> de las funciones.</li><li>Revocar <code>EXECUTE</code> de las dos funciones <code>SECURITY DEFINER</code> si son internas.</li><li>Mantener el E2E opt-in de conflictos y, si se quiere dejar de escribir en Main, moverlo a una rama de Supabase.</li><li>Prueba manual con lector de pantalla. El recorrido está en <a href="accesibilidad-manual.html"><code>accesibilidad-manual.md</code></a>.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/auditoria-2026-11-23.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/auditoria-2026-11-23.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

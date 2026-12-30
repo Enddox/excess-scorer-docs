@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba manual con lector de pantalla · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="La accesibilidad automatizada ya cubre axe, foco y teclado. Esta prueba revisa lo que un lector de pantalla anuncia y el orden en que lo hace. Se hace una vez por release importante y…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/accesibilidad-manual.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>Prueba manual con lector de pantalla</h1>
+    <p class="page-sub">Fuente: <code>docs/accesibilidad-manual.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#preparación">Preparación</a></li><li><a href="#recorrido">Recorrido</a></li><li><a href="#cómo-registrar-el-resultado">Cómo registrar el resultado</a></li><li><a href="#limitaciones">Limitaciones</a></li></ul></nav><article class="prose">
+<p>La accesibilidad automatizada ya cubre axe, foco y teclado. Esta prueba revisa lo que un lector de pantalla anuncia y el orden en que lo hace. Se hace una vez por release importante y antes de abrir la app al público.</p>
+<h2 id="preparación">Preparación</h2>
+<p>En Windows:</p>
+<ol><li>Instalar NVDA desde https://www.nvaccess.org/download/.</li><li>Abrir Chrome y entrar a <code>http://localhost:5174/</code>.</li><li>Activar el visor de voz de NVDA (<code>Herramientas &gt; Visor de voz</code>) para leer lo que se anuncia.</li><li>Recorrer con <code>Tab</code>, <code>Shift+Tab</code>, flechas y <code>Enter</code>. No usar el mouse.</li></ol>
+<p>En macOS o iOS, la alternativa es VoiceOver (<code>Cmd+F5</code> en macOS). No hace falta repetir todo: alcanza con una pasada por las vistas principales.</p>
+<h2 id="recorrido">Recorrido</h2>
+<div class="table-wrap"><table><thead><tr><th class="align-left">Paso</th><th class="align-left">Qué debería anunciar</th><th class="align-left">Resultado</th></tr></thead><tbody><tr><td class="align-left">Primer <code>Tab</code> en cualquier vista</td><td class="align-left">“Saltar al contenido, enlace”. <code>Enter</code> lleva el foco al contenido.</td><td class="align-left"></td></tr><tr><td class="align-left">Cabecera</td><td class="align-left">Logo “Excess Scorer”, nueve enlaces con su nombre y el botón de tema con su estado.</td><td class="align-left"></td></tr><tr><td class="align-left">Navegación</td><td class="align-left">El enlace activo se anuncia como página actual.</td><td class="align-left"></td></tr><tr><td class="align-left">Dashboard</td><td class="align-left">Tarjetas de totales como enlaces, tabla de juegos como región y acciones con su nombre.</td><td class="align-left"></td></tr><tr><td class="align-left">Jugadores</td><td class="align-left">Campo de búsqueda y filtros con etiqueta; estado vacío con su acción.</td><td class="align-left"></td></tr><tr><td class="align-left">Jugadores, modal</td><td class="align-left">El foco entra al diálogo, <code>Tab</code> no sale, <code>Escape</code> cierra y el foco vuelve a “Nuevo jugador”.</td><td class="align-left"></td></tr><tr><td class="align-left">Jugadores, error</td><td class="align-left">Al guardar sin nombre, se anuncia el error y el foco va al campo que falta.</td><td class="align-left"></td></tr><tr><td class="align-left">Juegos</td><td class="align-left">Filtros con etiqueta, tarjetas o tabla según el ancho, acciones “Alinear/Reanudar” con destino.</td><td class="align-left"></td></tr><tr><td class="align-left">Sincronización</td><td class="align-left">Estado, contadores y botones con su explicación al enfocar el <code>?</code>.</td><td class="align-left"></td></tr><tr><td class="align-left">Sincronización, historial</td><td class="align-left">“Ver cambios” anuncia si está expandido; el detalle se lee como lista.</td><td class="align-left"></td></tr><tr><td class="align-left">Sincronización, fusión</td><td class="align-left">La ventana anuncia la lista de cambios y el aviso de que Main avanza para todos.</td><td class="align-left"></td></tr><tr><td class="align-left">Configuración</td><td class="align-left">El botón de importar respaldo se anuncia con su nombre; el input de archivo no aparece como control suelto.</td><td class="align-left"></td></tr><tr><td class="align-left">Pre-Game</td><td class="align-left">Cada turno y posición tiene etiqueta; los errores se leen juntos.</td><td class="align-left"></td></tr><tr><td class="align-left">In-Game</td><td class="align-left">Marcador, bateador y pitcher actuales; el formulario de jugada anuncia resultado, bolas y strikes.</td><td class="align-left"></td></tr><tr><td class="align-left">In-Game, jugada</td><td class="align-left">Al registrar, el PBP anuncia la jugada nueva y el marcador actualizado.</td><td class="align-left"></td></tr><tr><td class="align-left">Tema claro y oscuro</td><td class="align-left">Los textos siguen siendo legibles y los estados no dependen solo del color.</td><td class="align-left"></td></tr></tbody></table></div>
+<h2 id="cómo-registrar-el-resultado">Cómo registrar el resultado</h2>
+<p>Anotar el paso, la versión (<code>src/config.ts</code>), el lector usado y la fecha. Si algo falla, abrir un issue con el texto exacto que anunció el lector y la vista donde ocurrió.</p>
+<h2 id="limitaciones">Limitaciones</h2>
+<ul><li>No se puede automatizar con axe ni con Playwright: requiere una persona escuchando.</li><li>Los tooltips de Sincronización se abren con foco, no con hover; el lector debe anunciar su contenido al enfocar el botón <code>?</code>.</li><li>Los gráficos y el marcador usan color además de texto; si el lector no anuncia el marcador, revisar el <code>aria-label</code> de la sección.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/accesibilidad-manual.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/accesibilidad-manual.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

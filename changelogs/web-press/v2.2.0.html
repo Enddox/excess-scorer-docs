@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog v2.2.0 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Se revisó el portal público contra web/pendientes.md, web/QoL.md, las guías">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/changelogs/web-press/v2.2.0.html">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <img src="../../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../../changelogs/index.html" aria-current="page"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Changelog · Sitio de Prensa</p>
+    <h1>Changelog v2.2.0</h1>
+    <p class="page-sub">Fuente: <code>changelogs/web-press/v2.2.0.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#auditoría-de-web">Auditoría de web/</a><ul><li><a href="#datos-en-vivo-y-navegación">Datos en vivo y navegación</a></li><li><a href="#juego-y-exportación">Juego y exportación</a></li><li><a href="#tablas">Tablas</a></li><li><a href="#jugadores-equipos-y-contenido">Jugadores, equipos y contenido</a></li><li><a href="#accesibilidad-ui-y-rendimiento">Accesibilidad, UI y rendimiento</a></li><li><a href="#pruebas-y-documentación">Pruebas y documentación</a></li><li><a href="#verificación">Verificación</a></li></ul></li></ul></nav><article class="prose">
+<ul><li>Fecha: 2026-12-15</li><li>Componente: sitio de prensa (<code>web/</code>)</li><li>Versión: 2.2.0</li><li>Commit: <code>1ea4ace</code></li></ul>
+<h2 id="auditoría-de-web">Auditoría de <code>web/</code></h2>
+<p>Se revisó el portal público contra <code>web/pendientes.md</code>, <code>web/QoL.md</code>, las guías de interfaz web y las reglas de accesibilidad y rendimiento.</p>
+<h3 id="datos-en-vivo-y-navegación">Datos en vivo y navegación</h3>
+<ul><li>Refresco automático cada 45 s cuando hay un juego <code>in_progress</code>, con pausa cuando la pestaña está oculta y reanudación al volver si ya venció el intervalo.</li><li>Indicador en cabecera "En vivo · actualizado hace X" con <code>aria-live</code> y hora de última actualización en el pie.</li><li>Búsqueda, equipo, tipo, categoría y favoritos de jugadores guardados en la URL; se conserva <code>?t=</code> y se limpian los valores por defecto.</li><li>Pestaña activa del equipo (<code>?tab=</code>) y grupo de posiciones (<code>?grupo=</code>) en la URL.</li><li>Enlaces internos con estado de origen para que "volver" conserve filtros; restauración de posición de scroll en atrás/adelante.</li><li>Botón para copiar enlace y menú para compartir (WhatsApp, X y menú nativo) en juego, equipo, jugador y comparador, con confirmación <code>aria-live</code>.</li></ul>
+<h3 id="juego-y-exportación">Juego y exportación</h3>
+<ul><li>Metadatos por ruta: título, descripción, canonical, Open Graph y Twitter. <code>index.html</code> agrega metadatos base y <code>robots</code> para páginas no indexables.</li><li>El botón Imprimir usa una hoja dedicada: agrega una cabecera de impresión, oculta cabecera, pie, acciones, gráfico y jugada por jugada, y fuerza estilos claros al imprimir.</li><li>Exportación CSV del box score completo: cabecera, line score, bateo, picheo y totales, con BOM UTF-8 y neutralización de fórmulas.</li><li>El box score muestra la decisión de picheo (G/P/S) con etiqueta accesible y leyenda.</li><li>Hora de los juegos marcada como hora local del torneo.</li><li>Juego en vivo con badge animado en tarjetas y cabecera.</li></ul>
+<h3 id="tablas">Tablas</h3>
+<ul><li>Presets de columnas guardados en <code>localStorage</code>: Básico, Ofensiva o Volumen o Fildeo, y Avanzado.</li><li>Filtros numéricos por columna (mínimo y máximo) en todas las columnas numéricas filtrables, con contador de filas filtradas y limpieza.</li><li>Resaltado del líder de la columna ordenada y orden inicial por vista: AVG en bateo, ERA en picheo, FPCT en fildeo.</li><li>Exportación CSV de la tabla visible (columnas visibles y filas filtradas).</li><li>Tarjetas por jugador en móvil con estadísticas esenciales; la tabla completa queda para pantallas grandes.</li><li>Columnas nuevas avanzadas de bateo y picheo (ISO, BABIP, BB%, K%, SB%, RA9, K/BB).</li><li>Foto del jugador en las celdas de nombre cuando <code>photo_url</code> existe.</li></ul>
+<h3 id="jugadores-equipos-y-contenido">Jugadores, equipos y contenido</h3>
+<ul><li>Filtro por categoría además de equipo y tipo.</li><li>Favoritos locales para prensa con botón en la ficha y filtro en Jugadores.</li><li>Ruta <code>/comparar</code> para comparar dos jugadores lado a lado en bateo, picheo y fildeo, con selección en URL y resaltado del mejor valor.</li><li>Enlace "Ver jugadores del equipo" desde la ficha del equipo.</li><li>Roster con foto, edad, batea/lanza y posición.</li><li>Logos de equipo con <code>teams.logo_url</code> y monograma como fallback si falta la columna o falla la imagen.</li><li>Leyenda de abreviaturas accesible desde la cabecera, en el pie y en Posiciones.</li></ul>
+<h3 id="accesibilidad-ui-y-rendimiento">Accesibilidad, UI y rendimiento</h3>
+<ul><li>Los iconos estructurales son SVG propios; ya no se usan emojis en estados vacíos, cabecera, botones, jugada por jugada, orden de tablas ni errores.</li><li>Foco visible en enlaces, botones, pestañas, celdas ordenables y resúmenes; nombres accesibles y estados <code>aria-pressed</code>/<code>aria-expanded</code>.</li><li>Objetivos táctiles de 40 px en escritorio y mínimos de 44 px en puntero táctil; animaciones respetando <code>prefers-reduced-motion</code>.</li><li>Tokens de contraste ajustados en claro y oscuro.</li><li>Error de ruta con mensaje en español y detalle técnico colapsable.</li><li>Code splitting de vendors (React, Supabase, TanStack, Radix) y Recharts cargado solo al mostrar un gráfico con carreras. El chunk inicial queda en ~53 KB gzip y el de juego en ~4 KB gzip más el gráfico diferido.</li><li><code>vercel.json</code> con rewrites, cabeceras de seguridad y caché inmutable para assets.</li><li>Tipos públicos de estadísticas (<code>BattingStats</code>, <code>PitchingStats</code>, <code>FieldingStats</code>) con campos explícitos en lugar de índice <code>any</code>.</li></ul>
+<h3 id="pruebas-y-documentación">Pruebas y documentación</h3>
+<ul><li>Vitest: 12 archivos y 43 pruebas sobre dominio y utilidades, incluidas SEO, CSV, refresco, URL, preferencias de tabla, navegación, compartir y decisiones G/P/S.</li><li>Se agregó Playwright en <code>web/</code>: 8 escenarios en Chromium escritorio y móvil con Supabase simulado (14 ejecuciones activas, 2 omitidas por proyecto), sin datos reales ni escrituras.</li><li>Se añadió <code>npm run verify</code> para typecheck, pruebas, E2E y build.</li><li>README, <code>pendientes.md</code> y <code>QoL.md</code> actualizados con el estado, las decisiones y los límites externos: deploy real en Vercel, endurecimiento de RLS en Supabase, tabla de noticias, palmarés histórico, PWA y pruebas de carga con datasets grandes.</li></ul>
+<h3 id="verificación">Verificación</h3>
+<ul><li><code>npm run typecheck</code>: OK.</li><li><code>npm test</code>: 43 passed.</li><li><code>npm run test:e2e</code>: 14 passed, 2 skipped.</li><li><code>npm run build</code>: OK, sin advertencias de chunks mayores a 500 kB.</li><li><code>npm run lint</code>: sin errores; quedan advertencias previas en <code>scoring.ts</code> y <code>button.tsx</code> y avisos de la API de TanStack Table.</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/changelogs/web-press/v2.2.0.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/changelogs/web-press/v2.2.0.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../../pendientes.html">Pendientes</a>
+      <a href="../../changelogs/index.html">Changelogs</a>
+      <a href="../../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

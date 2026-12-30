@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA de conflictos entre dos instalaciones · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Este flujo prueba un conflicto real de sincronización. Escribe en Main, así que no forma parte de npm run verify y nunca se corre contra un torneo real. Usar el torneo PRUEBA o datos…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/docs/qa-conflictos.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html" aria-current="page"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Documentación</p>
+    <h1>QA de conflictos entre dos instalaciones</h1>
+    <p class="page-sub">Fuente: <code>docs/qa-conflictos.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <nav class="toc" aria-label="En esta página"><p class="toc-title">En esta página</p><ul><li><a href="#preparación">Preparación</a></li><li><a href="#pasos">Pasos</a></li><li><a href="#qué-revisar">Qué revisar</a></li><li><a href="#automatización-opt-in">Automatización opt-in</a></li><li><a href="#por-qué-no-corre-en-verify">Por qué no corre en verify</a></li></ul></nav><article class="prose">
+<p>Este flujo prueba un conflicto real de sincronización. Escribe en Main, así que no forma parte de <code>npm run verify</code> y nunca se corre contra un torneo real. Usar el torneo <strong>PRUEBA</strong> o datos temporales y limpiarlos al terminar.</p>
+<h2 id="preparación">Preparación</h2>
+<ul><li>Dos orígenes distintos para tener copias locales separadas: <code>http://localhost:5174</code> y <code>http://127.0.0.1:5174</code>.</li><li>Ambas pestañas conectadas a la misma base de Supabase.</li><li>Un jugador temporal, por ejemplo “QA Conflicto”.</li></ul>
+<h2 id="pasos">Pasos</h2>
+<ol><li><strong>Instalación A</strong> crea “QA Conflicto”, confirma, envía y fusiona a Main.</li><li><strong>Instalación B</strong> pulsa <strong>Traer cambios</strong> y aplica el cambio. El jugador ya existe en su copia.</li><li><strong>Instalación B</strong> edita el apellido del jugador, confirma y envía. No fusiona.</li><li><strong>Instalación A</strong> edita el mismo apellido con otro valor, confirma, envía y fusiona. Main avanza.</li><li><strong>Instalación B</strong> pulsa <strong>Traer cambios</strong>. Debe aparecer <strong>Conflictos con Main</strong> con el jugador y el campo en disputa.</li><li>En B, elegir <strong>Conservar local</strong>, <strong>Usar el remoto</strong> o <strong>Combinar</strong> y pulsar <strong>Aplicar decisiones</strong>.</li><li>Verificar en B que el valor final es el esperado y que el estado queda <strong>Al día</strong>.</li><li><strong>Limpieza:</strong> en A, eliminar “QA Conflicto”, confirmar, enviar y fusionar. En B, traer cambios y aplicar.</li></ol>
+<h2 id="qué-revisar">Qué revisar</h2>
+<ul><li>El conflicto aparece una sola vez por registro y campo.</li><li>La ventana de fusión de A muestra el cambio antes de enviarlo.</li><li>B no aplica nada hasta elegir una decisión.</li><li>El historial de B registra la traída y el estado final.</li><li>Main queda sin “QA Conflicto” al terminar.</li></ul>
+<h2 id="automatización-opt-in">Automatización opt-in</h2>
+<p>El flujo está automatizado en <code>e2e/conflicts.opt-in.e2e.ts</code>. No corre en <code>npm run verify</code> porque escribe en Main:</p>
+<pre><code class="language-powershell">$env:E2E_SYNC='1'
+npx playwright test e2e/conflicts.opt-in.e2e.ts --project=chromium</code></pre>
+<p>Crea un jugador temporal, provoca el conflicto, elige el remoto y lo elimina al final. Antes de correrlo, exporta un respaldo desde Configuración.</p>
+<p>La alternativa más segura a futuro es una rama de Supabase o un proyecto de pruebas dedicado, para no dejar commits de QA en el historial de Main.</p>
+<h2 id="por-qué-no-corre-en-verify">Por qué no corre en <code>verify</code></h2>
+<p><code>npm run verify</code> debe poder ejecutarse sin tocar Main. Esta prueba crea y borra datos reales, así que queda detrás de <code>E2E_SYNC=1</code> y se ejecuta a mano cuando se cambia el motor de conflictos.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/qa-conflictos.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/qa-conflictos.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

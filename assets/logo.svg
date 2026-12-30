@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" role="img" aria-label="Logo de Excess Scorer y Excess Baseball">
+  <defs>
+    <linearGradient id="badge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2933"/>
+      <stop offset="0.55" stop-color="#151b21"/>
+      <stop offset="1" stop-color="#0b0e11"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe082"/>
+      <stop offset="0.5" stop-color="#ffc400"/>
+      <stop offset="1" stop-color="#b58900"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 2 L59 10 V35 C59 51 46 63 32 70 C18 63 5 51 5 35 V10 Z" fill="url(#badge)" stroke="url(#gold)" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="32" cy="34" r="18" fill="#f3f5f7" stroke="#ffc400" stroke-width="1.6"/>
+  <path d="M18.8 24.5 C25 28.5 27.8 34 27.8 34 C27.8 34 25 39.5 18.8 43.5" fill="none" stroke="#b4232a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M45.2 24.5 C39 28.5 36.2 34 36.2 34 C36.2 34 39 39.5 45.2 43.5" fill="none" stroke="#b4232a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M23 27.5 L26.2 29.6 M20.4 31.2 L23.6 33.2 M20.4 36.8 L23.6 34.8 M23 40.5 L26.2 38.4" stroke="#b4232a" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M41 27.5 L37.8 29.6 M43.6 31.2 L40.4 33.2 M43.6 36.8 L40.4 34.8 M41 40.5 L37.8 38.4" stroke="#b4232a" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M20 51.5 H44" stroke="#ffc400" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M25 55.5 H39" stroke="#ffc400" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+</svg>

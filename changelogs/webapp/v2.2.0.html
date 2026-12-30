@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog v2.2.0 · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Se agregó un gestor global de atajos con prioridades por pantalla y barrera modal: mientras hay un diálogo abierto, los atajos del flujo detrás quedan bloqueados. Las letras y Backspace no…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/changelogs/webapp/v2.2.0.html">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../../index.html">
+    <img src="../../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../../adr/index.html"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../../changelogs/index.html" aria-current="page"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">Changelog · Webapp / scorer</p>
+    <h1>Changelog v2.2.0</h1>
+    <p class="page-sub">Fuente: <code>changelogs/webapp/v2.2.0.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<ul><li>Fecha: 2026-12-17</li><li>Componente: webapp y scorer</li><li>Versión: 2.2.0 (<code>APP_VERSION</code> en <code>src/config.ts</code>)</li><li>Rama: <code>main</code></li></ul>
+<h2 id="atajos-de-teclado-en-el-scorer">Atajos de teclado en el scorer</h2>
+<ul><li>Se agregó un gestor global de atajos con prioridades por pantalla y barrera modal: mientras hay un diálogo abierto, los atajos del flujo detrás quedan bloqueados. Las letras y <code>Backspace</code> no se disparan cuando el foco está en un campo editable o selector.</li><li>Los botones con atajo muestran una pista visible (<code>Iniciar turno - Enter</code>, <code>Out - O</code>, etc.) junto al texto. Las pistas quedan fuera del nombre accesible del botón.</li><li><strong>Paso 1:</strong> <code>Enter</code> confirma la defensa, <code>Backspace</code> vuelve al turno en revisión, <code>D</code> abre Terminar DH y <code>Ctrl+S</code> abre Sustitución.</li><li><strong>Paso 2:</strong> <code>Enter</code> inicia el turno o registra el out vacante, <code>Backspace</code> revisa la defensa, <code>Shift+N</code> abre Non-Pitch, <code>Ctrl+S</code> abre Sustitución y <code>C</code> coloca el corredor automático.</li><li><strong>Paso 3:</strong> <code>X</code>, <code>S</code>, <code>B</code>, <code>H</code>, <code>C</code> y <code>F</code> eligen acción; <code>O</code>, <code>N</code> y <code>R</code> eligen categoría; los hits usan <code>S</code>, <code>D</code>, <code>T</code>, <code>H</code>, <code>E</code>, <code>C</code> y <code>O</code>; los ponches se arman con secuencia desde <code>K</code> (<code>S</code>, <code>L</code>, <code>W</code>, <code>P</code>, <code>E</code>, <code>C</code> o <code>D</code>); los sacrificios usan prefijos <code>F</code> y <code>B</code>; batazo con <code>G</code>, <code>L</code>, <code>F</code>, <code>P</code>, <code>B</code> y <code>0</code>; lugar con <code>1</code> a <code>9</code> y <code>0</code>. <code>Enter</code> continúa al movimiento o guarda, <code>Backspace</code> vuelve al subpaso anterior y <code>Ctrl+Enter</code> confirma advertencias y guarda.</li><li><strong>Paso 4:</strong> <code>1</code>, <code>2</code> y <code>3</code> seleccionan al corredor de esa base y <code>B</code> al bateador; con un corredor seleccionado, <code>1</code> a <code>4</code> lo mueven y abren el procedimiento del resultado. <code>A</code> seguido de base agrega un corredor; <code>↑</code>/<code>↓</code> recorre corredores; en el editor <code>M</code>, <code>R</code>, <code>T</code>, <code>E</code>, <code>Q</code>, <code>D</code>, <code>S</code>, <code>O</code>, <code>C</code>, <code>F</code>, <code>T</code>, <code>A</code>, <code>V</code>, <code>[</code> y <code>]</code> manejan secciones, resultado, tramos y propuesta. <code>Enter</code> guarda y <code>Backspace</code> cierra el editor o vuelve al Paso 3.</li><li><strong>Encabezado:</strong> <code>F2</code> Corregir lineup, <code>F3</code> Lesión, <code>F8</code> Tiempo cumplido, <code>F9</code> Terminar juego, <code>Ctrl+Z</code> Anular última, <code>Ctrl+S</code> Sustitución y <code>R</code> Ver resumen con el juego cerrado.</li><li><strong>Diálogos:</strong> <code>Enter</code> confirma la acción principal y <code>Backspace</code>/<code>Escape</code> cancelan; Lesión agrega <code>D</code>, <code>E</code>, <code>P</code> y <code>F</code>; Non-Pitch agrega <code>V</code>; Jugada de corredor y Apelación usan <code>J</code>, <code>A</code>, <code>B</code>, <code>Delete</code>, selección y movimiento numérico y las teclas del Paso 4. El editor de turno reutiliza las teclas de los pasos 1 a 4.</li><li><strong>Pruebas:</strong> se agregó <code>e2e/scorer-hotkeys.e2e.ts</code> con el recorrido de teclado en escritorio y móvil, las pistas visibles, la secuencia de ponche <code>K</code> + <code>L</code>, la protección de campos editables y la barrera de los diálogos. Se actualizó el selector de guardado en <code>e2e/mobile-ingame.e2e.ts</code> para no depender del texto crudo del botón.</li></ul>
+<h3 id="verificación">Verificación</h3>
+<ul><li><code>npm run typecheck</code>: OK.</li><li><code>npm test</code>: 463 passed en 47 archivos.</li><li><code>npm run build</code>: OK.</li><li><code>npm run test:e2e</code>: 158 passed, 112 skipped, 0 failed (se reejecutó la suite completa tras corregir los dos fallos móviles).</li><li><code>npx playwright test e2e/scorer-hotkeys.e2e.ts</code>: 2 passed (chromium y mobile).</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/changelogs/webapp/v2.2.0.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/changelogs/webapp/v2.2.0.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../../pendientes.html">Pendientes</a>
+      <a href="../../changelogs/index.html">Changelogs</a>
+      <a href="../../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FC como resultado, sin toggle de juicio · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="La elección de fildeo ya era un resultado dentro de A la base, pero además existía el toggle FC: el bateador habría sido out en 1B en los detalles de arbitraje. Eran dos formas de decir lo…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0010-fc-como-resultado.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0010 · Decisión de diseño</p>
+    <h1>FC como resultado, sin toggle de juicio</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0010-fc-como-resultado.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>La elección de fildeo ya era un resultado dentro de <strong>A la base</strong>, pero además existía el toggle <strong>FC: el bateador habría sido out en 1B</strong> en los detalles de arbitraje. Eran dos formas de decir lo mismo: el toggle solo servía para silenciar <code>W-FC-JUDGMENT</code> cuando la defensa intentaba sacar a un corredor y no lo lograba. El scorer podía elegir FC y dejar el juicio apagado, o marcar el juicio sin que el resultado lo respalde.</p>
+<p><strong>Contexto:</strong> 9.05(b) define la elección de fildeo: no es hit, el bateador recibe turno al bate y el out puede ser de un corredor precedente o no existir. 9.05(b)(4) pide el juicio de que el bateador habría sido out en 1B con esfuerzo ordinario cuando no se completa ningún out; si no habría sido out, es hit (9.05(a)(6)). Ese juicio pertenece a la decisión de anotar FC, no a un control aparte.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>FC queda como resultado</strong> en <strong>A la base</strong> (BB, IBB, HBP, CI, ROE, FC), con el comportamiento que ya tenía: el bateador llega safe a 1B, los corredores forzados avanzan y el out de otro corredor se elige en el movimiento.</li><li><strong>Se elimina el toggle <code>fcJudgment</code></strong> de la interfaz, de <code>meta</code>, de las validaciones, del PBP y de la corrección de jugadas. Elegir FC implica el juicio de 9.05(b)(4).</li><li><strong>FC sin out es válida</strong>: no se pide confirmación adicional ni se bloquea el guardado. La ayuda del resultado recuerda que, si el bateador no habría sido out con esfuerzo ordinario, corresponde un hit.</li><li><strong>Se mantienen los bloqueos</strong> <code>E-FC-NO-RUNNER</code> (sin corredor precedente no hay FC) y <code>E-FC-BATTER</code> (el out de una FC no puede ser el bateador).</li><li><strong>FC con error</strong> no necesita un resultado aparte: se elige FC y se carga el error en la sección de fildeo, como cualquier error. La carrera queda sucia y el RBI sigue la regla general de 9.04(a)(3); no hay un código <code>FC_E</code> porque la jugada es FC más error, no un resultado nuevo.</li><li>Los eventos viejos con <code>meta.fcJudgment</code> se ignoran sin romper nada; el PBP ya no narra ese detalle.</li></ul>
+<p><strong>Consecuencias:</strong> un solo lugar para decidir la jugada. Las estadísticas siguen igual: FC cuenta turno al bate y no es hit. El editor de jugadas deja de arrastrar un flag que ya no aporta información.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0010-fc-como-resultado.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0010-fc-como-resultado.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

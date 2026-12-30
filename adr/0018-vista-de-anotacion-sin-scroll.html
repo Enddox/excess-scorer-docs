@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista de anotación sin scroll · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="Durante un juego, el scorer tenía que hacer scroll para ver el marcador, el paso actual y el PBP al mismo tiempo. El header global sticky, el título grande de la página, el marcador en dos…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0018-vista-de-anotacion-sin-scroll.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.8.0 · Prensa 2.16.0</span>
+    <p>Lanzador 2.12.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0018 · Decisión de diseño</p>
+    <h1>Vista de anotación sin scroll</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0018-vista-de-anotacion-sin-scroll.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>Durante un juego, el scorer tenía que hacer scroll para ver el marcador, el paso actual y el PBP al mismo tiempo. El header global sticky, el título grande de la página, el marcador en dos filas y el PBP debajo de la grilla empujaban los controles fuera de la pantalla en cualquier notebook.</p>
+<p><strong>Decisión:</strong></p>
+<ul><li><strong>Escritorio foco.</strong> En <code>/anotar/:id/juego</code>, con ancho de al menos 1024 px y alto de al menos 620 px, se oculta el header global y la página se fija a <code>100dvh</code> sin scroll. La barra superior del scorer concentra el regreso a Juegos, el título, las acciones del encabezado y un botón opcional de pantalla completa.</li><li><strong>Todo a la vista.</strong> El marcador se compacta en una franja horizontal; las decisiones, los pasos y la grilla del scorer se mantienen arriba. La grilla tiene el scorer a la izquierda y el PBP a la derecha a altura completa.</li><li><strong>Un solo scroll interno.</strong> La cronología del PBP es la única lista con scroll propio. La columna del scorer conserva <code>overflow-y: auto</code> solo como resguardo para estados excepcionales; en los flujos normales no aparece scrollbar.</li><li><strong>Densidad responsive.</strong> Desde <code>lg</code> se reducen paddings, alturas y textos auxiliares; la defensa y los resultados usan más columnas. En el Paso 4, la lista de outs y carreras se oculta en escritorio y los avances pasan a chips horizontales; el editor compacta su cabecera y muestra los motivos en más columnas.</li><li><strong>Fallback.</strong> Por debajo de 1024×620 vuelve el layout anterior con header sticky y scroll de página. Celular y tablet mantienen el comportamiento existente.</li></ul>
+<p><strong>Consecuencias:</strong> el layout de In-Game depende del viewport de escritorio y no de una resolución fija. Una pantalla chica deja de entrar en modo foco; las pruebas fijan el mínimo en 1024×768, 1280×720, 1366×620 y 1920×1080. Los textos auxiliares ocultos en escritorio (leyenda de defensa, descripción del editor de turno, ayuda del diamante) siguen disponibles en móvil y en el fallback. El botón de pantalla completa usa la Fullscreen API y no es necesario para que el layout entre.</p>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0018-vista-de-anotacion-sin-scroll.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0018-vista-de-anotacion-sin-scroll.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.0 · Prensa 2.16.0 · Lanzador 2.12.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
