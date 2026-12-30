@@ -15,7 +15,7 @@
 <header class="topbar">
   <a class="brand" href="../index.html">
     <img src="../assets/logo.svg" alt="" width="36" height="40">
-    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.9.3 · Prensa 2.17.2 · Lanzador 2.13.5</small></span>
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.9.4 · Prensa 2.17.2 · Lanzador 2.13.6</small></span>
   </a>
   <form class="top-search" action="../search.html" method="get" role="search">
     <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
@@ -41,8 +41,8 @@
     <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
   </ul>
   <div class="status-card">
-    <span class="badge badge-gold">App 2.9.3 · Prensa 2.17.2</span>
-    <p>Lanzador 2.13.5. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+    <span class="badge badge-gold">App 2.9.4 · Prensa 2.17.2</span>
+    <p>Lanzador 2.13.6. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
   </div>
 </nav>
 <main class="main" id="contenido">
@@ -95,6 +95,7 @@
 <p>Ejemplo: <code>1</code> selecciona al corredor de 1B; <code>2</code> lo mueve a 2B y abre Resultado; <code>S</code> lo deja safe o <code>O</code> lo marca out. Si es out, <code>Q</code> lleva a la secuencia del out.</p>
 <p>Si la base elegida es la misma que ocupa el corredor, se marca out en esa base (pickoff o out en la base) y se abre el mismo procedimiento. Si la base no tiene ocupante cuando se intenta seleccionar, no cambia nada y se muestra un aviso.</p>
 <p>Un tramo extra creado al mover al corredor más allá de la base que fija el resultado, o al dividir un tramo, nace sin motivo. Hasta elegir uno, Guardar/<code>Enter</code>/<code>Ctrl+Enter</code> no guarda y el editor muestra el aviso «Elegí el motivo de este tramo.». El tramo original conserva el motivo del resultado.</p>
+<p>Al elegir con mouse o teclado una opción que completa una sección, el editor avanza a la siguiente sección pendiente: el subtipo de Out lleva a Motivo; Motivo elige Error cuando corresponde; y un out sin secuencia lleva a Secuencia al completar Motivo o la clase de error.</p>
 <div class="table-wrap"><table><thead><tr><th class="align-left">Botón u opción</th><th class="align-left">Manejo</th></tr></thead><tbody><tr><td class="align-left">Cambiar de grupo de motivo</td><td class="align-left"><code>Shift+1</code> … <code>Shift+6</code> según el orden visible de los grupos</td></tr><tr><td class="align-left">Elegir un motivo del grupo activo</td><td class="align-left">La letra visible en cada botón; se aplica directo, sin <code>Enter</code></td></tr><tr><td class="align-left">Motivos: alternativa con foco</td><td class="align-left"><code>Tab</code> / <code>Shift+Tab</code> y <code>Enter</code></td></tr><tr><td class="align-left">Fielder responsable y clase de error</td><td class="align-left"><code>Tab</code> / <code>Shift+Tab</code> y <code>Enter</code></td></tr><tr><td class="align-left">Dividir el tramo en una base</td><td class="align-left"><code>Tab</code> y <code>Enter</code></td></tr><tr><td class="align-left">Botones de outs y carreras de la lista</td><td class="align-left"><code>Tab</code> y <code>Enter</code></td></tr><tr><td class="align-left">Acreditar RBI con error</td><td class="align-left"><code>Tab</code> y <code>Espacio</code></td></tr><tr><td class="align-left">La carrera cruzó antes del tercer out</td><td class="align-left"><code>Tab</code> y <code>Espacio</code></td></tr><tr><td class="align-left">HR dentro del campo</td><td class="align-left"><code>Tab</code> y <code>Espacio</code></td></tr><tr><td class="align-left">El bateador tocó 1B</td><td class="align-left"><code>Tab</code> y <code>Espacio</code></td></tr><tr><td class="align-left">Revisé las advertencias y quiero guardar</td><td class="align-left"><code>Ctrl+Enter</code></td></tr></tbody></table></div>
 <p>Las casillas de juicio quedan sin tecla directa para que no se activen por accidente al anotar rápido.</p>
 <h2 id="encabezado-y-acciones-frecuentes">Encabezado y acciones frecuentes</h2>
@@ -111,7 +112,7 @@
 </article>
   <footer class="page-foot">
     <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/propuesta-hotkeys-scorer.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/propuesta-hotkeys-scorer.md" rel="noopener">Ver fuente Markdown</a></div>
-    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.9.3 · Prensa 2.17.2 · Lanzador 2.13.5. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.9.4 · Prensa 2.17.2 · Lanzador 2.13.6. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
   </footer>
 </main>
 </div>
