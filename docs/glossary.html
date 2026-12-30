@@ -15,7 +15,7 @@
 <header class="topbar">
   <a class="brand" href="../index.html">
     <img src="../assets/logo.svg" alt="" width="36" height="40">
-    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.8.8 · Prensa 2.16.3 · Lanzador 2.12.8</small></span>
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.9.0 · Prensa 2.17.0 · Lanzador 2.13.0</small></span>
   </a>
   <form class="top-search" action="../search.html" method="get" role="search">
     <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
@@ -41,8 +41,8 @@
     <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
   </ul>
   <div class="status-card">
-    <span class="badge badge-gold">App 2.8.8 · Prensa 2.16.3</span>
-    <p>Lanzador 2.12.8. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+    <span class="badge badge-gold">App 2.9.0 · Prensa 2.17.0</span>
+    <p>Lanzador 2.13.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
   </div>
 </nav>
 <main class="main" id="contenido">
@@ -140,8 +140,10 @@
 <p><strong>Probabilidad de victoria</strong>: Estimación porcentual de que gane cada equipo en el estado actual del juego (entrada, media, outs, bases y marcador), derivada del play-by-play. En juego terminado es 100/0 o 50/50 si hay empate.</p>
 <p><strong>WPA</strong> (Win Probability Added): Diferencia de probabilidad de victoria antes y después de una jugada. En la webapp y en Prensa se muestra por jugada y acumulada por equipo y por jugador; el crédito ofensivo va al bateador o corredor y el negativo al pitcher.</p>
 <p><strong>Valor neutral (RE24)</strong>: Carreras esperadas que aporta una jugada según el estado de bases y outs antes y después, sin depender del momento del marcador. Un triple sin carreras impulsadas suma valor porque deja corredor en tercera.</p>
-<p><strong>MVP del juego</strong>: Jugador más valioso de un solo juego según valor neutral más WPA convertido a carreras. Es provisional mientras el juego está en curso y final cuando termina.</p>
-<p><strong>MVP oficial</strong>: MVP guardado por el official scorer en <code>games.mvp_player_id</code>. Si existe y el jugador participó, reemplaza al MVP calculado en la webapp y en Prensa.</p>
+<p><strong>MVP del juego</strong>: Jugador del equipo ganador con mayor aporte estimado a la victoria según valor neutral (RE24) más WPA convertido a carreras. Incluye bateo, corrido, picheo y valor defensivo estimado por eventos registrados. Mientras el juego está en curso es provisional y muestra a ambos equipos; al terminar solo cuenta el equipo ganador. El scorer tiene la última palabra.</p>
+<p><strong>MVP oficial</strong>: MVP guardado por el official scorer en <code>games.mvp_player_id</code>. Si existe y el jugador participó con el equipo ganador, reemplaza al MVP calculado en la webapp y en Prensa, aunque no tenga actividad ofensiva o de picheo.</p>
+<p><strong>Finalistas del MVP y margen mínimo</strong>: Los tres jugadores con mayor valor del equipo ganador. Si la diferencia entre el primero y el segundo es menor a <code>MVP_CLOSE_MARGIN</code>, la UI avisa que el margen es mínimo para que el scorer revise antes de confirmar.</p>
+<p><strong>Valor defensivo estimado</strong>: Parte del valor de una jugada que se mueve del pitcher al fielder o catcher responsable cuando hay error, passed ball, doble play o robo atrapado. Se calcula solo con eventos registrados; no pretende ser UZR ni DRS.</p>
 <p><strong>Decisión oficial de picheo</strong>: Ganador, perdedor o salvamento guardado por el official scorer en <code>games</code>. Si el campo está vacío al terminar el juego, se usa la sugerencia automática de las reglas 9.17 y 9.19.</p>
 <h2 id="lanzador-de-escritorio">Lanzador de escritorio</h2>
 <p><strong>Actualización notificada</strong>: Aviso del Launcher cuando existe una versión pública más nueva. La consulta no descarga ni instala nada; el usuario decide cuándo pulsar <strong>Actualizar a X.Y.Z</strong>. Al actualizar se descarga la última versión, se valida el PE x86 y se reinicia conservando la visibilidad y los sitios cargados. _Avoid_: autoactualización, actualización automática, forzar actualización</p>
@@ -149,7 +151,7 @@
 </article>
   <footer class="page-foot">
     <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/GLOSSARY.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/GLOSSARY.md" rel="noopener">Ver fuente Markdown</a></div>
-    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.8.8 · Prensa 2.16.3 · Lanzador 2.12.8. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.9.0 · Prensa 2.17.0 · Lanzador 2.13.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
   </footer>
 </main>
 </div>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MVP del juego: cobertura, atribución y consenso · Excess Scorer · Excess Baseball</title>
+<meta name="description" content="El MVP de un juego no es una regla oficial de MLB: la regla 9.00 regula las estadísticas del official scorer, no un premio MVP. El motor de src/engines/gameMvp.ts y su copia de Prensa son…">
+<link rel="canonical" href="https://enddox.github.io/excess-scorer-docs/adr/0034-mvp-del-juego-cobertura-defensa-y-consenso.html">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="frame">
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <img src="../assets/logo.svg" alt="" width="36" height="40">
+    <span class="brand-text"><strong>Excess Scorer · Excess Baseball</strong><small>Documentación de trabajo · App 2.9.0 · Prensa 2.17.0 · Lanzador 2.13.0</small></span>
+  </a>
+  <form class="top-search" action="../search.html" method="get" role="search">
+    <input type="search" name="q" placeholder="Buscar en pendientes, ADR, docs, changelogs…" aria-label="Buscar en la documentación">
+  </form>
+  <div class="top-links">
+    <a href="../releases.html">Versiones</a>
+    <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+  </div>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Menú</button>
+</header>
+<div class="shell">
+<nav class="sidebar" id="sidebar" aria-label="Navegación de la documentación">
+  <p class="nav-title">Explorar</p>
+  <ul class="nav-list">
+    <li><a href="../index.html"><span>Inicio</span><small>Portada y accesos</small></a></li><li><a href="../pendientes.html"><span>Pendientes</span><small>QA, backlog y transición</small></a></li><li><a href="../descartado.html"><span>Descartado</span><small>Fuera de alcance y pausas</small></a></li><li><a href="../docs/index.html"><span>Documentación</span><small>Guías y referencias</small></a></li><li><a href="../adr/index.html" aria-current="page"><span>ADRs</span><small>Decisiones de diseño</small></a></li><li><a href="../changelogs/index.html"><span>Changelogs</span><small>Historial de versiones</small></a></li><li><a href="../releases.html"><span>Versiones</span><small>App, prensa y lanzador</small></a></li><li><a href="../search.html"><span>Buscar</span><small>Buscar en la documentación</small></a></li>
+  </ul>
+  <p class="nav-title">Repositorio</p>
+  <ul class="nav-list">
+    <li><a href="https://github.com/Enddox/ExcessScorer" rel="noopener"><span>Repositorio en GitHub</span><small>Código y fuentes</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener"><span>Issues</span><small>Bugs y propuestas</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer/pulls" rel="noopener"><span>Pull requests</span><small>Cambios en revisión</small></a></li>
+    <li><a href="https://github.com/Enddox/ExcessScorer-Updates/releases/latest" rel="noopener"><span>Última release</span><small>Descargar lanzador</small></a></li>
+    <li><a href="https://github.com/Enddox/excess-scorer-docs" rel="noopener"><span>Repo de esta web</span><small>Solo HTML generado</small></a></li>
+  </ul>
+  <div class="status-card">
+    <span class="badge badge-gold">App 2.9.0 · Prensa 2.17.0</span>
+    <p>Lanzador 2.13.0. La app sigue privada y de confianza; el sitio de Prensa es solo lectura.</p>
+  </div>
+</nav>
+<main class="main" id="contenido">
+  <header class="page-head">
+    <p class="eyebrow">ADR-0034 · Decisión de diseño</p>
+    <h1>MVP del juego: cobertura, atribución y consenso</h1>
+    <p class="page-sub">Fuente: <code>docs/adr/0034-mvp-del-juego-cobertura-defensa-y-consenso.md</code> · Se edita por pull request y se regenera con <code>python tools/build_wiki.py</code>.</p>
+  </header>
+  <article class="prose">
+<p>El MVP de un juego no es una regla oficial de MLB: la regla 9.00 regula las estadísticas del official scorer, no un premio MVP. El motor de <code>src/engines/gameMvp.ts</code> y su copia de Prensa son una sugerencia derivada del play-by-play; la decisión final es del scorer en <code>games.mvp_player_id</code>.</p>
+<h2 id="decisiones">Decisiones</h2>
+<ul><li><strong>Definición:</strong> MVP es el jugador del equipo ganador con mayor aporte estimado a la victoria según valor neutral (RE24) más WPA convertido a carreras. El MVP oficial reemplaza la sugerencia y se acepta para cualquier participante del ganador, incluso sin actividad ofensiva o de picheo.</li><li><strong>Cobertura:</strong> todos los participantes del equipo ganador entran al ranking, incluidos relevos defensivos y corredores que no batearon. Los finalistas son los tres jugadores activos con mayor valor; el automático es el primero de ellos.</li><li><strong>Juego en curso:</strong> el ranking provisional muestra a ambos equipos; al terminar se filtra solo al ganador. El marcador oficial del juego manda para definir al ganador cuando el juego terminó.</li><li><strong>Carrera y eventos compuestos:</strong> el valor de un evento de corrido se reparte entre todos los corredores según las bases avanzadas. En <code>K_CS</code> y <code>KL_CS</code> se separa el ponche (bateador) del robo atrapado (corredor).</li><li><strong>Defensa por eventos:</strong> el valor de un error, passed ball, doble play o robo atrapado se mueve parcialmente del pitcher al fielder o catcher responsable. El porcentaje se define con constantes documentadas (<code>DEFENSE_ERROR_SHIFT</code>, <code>DEFENSE_PB_SHIFT</code>, <code>DEFENSE_DP_SHIFT</code>, <code>DEFENSE_CS_SHIFT</code>). Es una estimación basada en eventos registrados, no UZR ni DRS.</li><li><strong>Transparencia:</strong> la UI muestra los componentes (valor neutral, WPA, bateo, corrido, picheo y defensa), la versión del modelo, el rol del jugador y un aviso cuando el margen entre el primero y el segundo es menor a <code>MVP_CLOSE_MARGIN</code>. No hay MVP compartido automático.</li><li><strong>Desempates:</strong> valor total, WPA, valor neutral, bateo más corrido, picheo y finalmente id del jugador. El orden es determinista.</li><li><strong>WPA y RE24:</strong> el modelo sigue siendo una estimación transparente con probabilidades fijas de aparición; las constantes de atribución y el peso de WPA son ajustables y deben calibrarse con backtest de juegos reales.</li><li><strong>Reglas de estadísticas:</strong> RBI, victorias, derrotas y saves no suman al score del MVP; se muestran como contexto. Las reglas 9.16 (carreras responsables), 9.17 (ganador/perdedor) y 9.19 (save) siguen rigiendo las decisiones de picheo.</li></ul>
+<h2 id="consecuencias">Consecuencias</h2>
+<ul><li>Las copias de <code>src/engines/gameMvp.ts</code> y <code>web/src/domain/gameMvp.ts</code> deben permanecer idénticas.</li><li>Las pruebas cubren participantes sin actividad, MVP oficial sin actividad, eventos de corrido con varios corredores, errores, passed balls, <code>K_CS</code>, margen mínimo y consistencia del ranking.</li><li>La versión pública del modelo se expone en <code>GameMvpResult.modelVersion</code> (<code>2026.2</code>).</li></ul>
+</article>
+  <footer class="page-foot">
+    <div class="page-actions"><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/edit/main/docs/adr/0034-mvp-del-juego-cobertura-defensa-y-consenso.md" rel="noopener">Editar en GitHub</a><a class="btn btn-ghost" href="https://github.com/Enddox/ExcessScorer/blob/main/docs/adr/0034-mvp-del-juego-cobertura-defensa-y-consenso.md" rel="noopener">Ver fuente Markdown</a></div>
+    <p>Documentación de <strong>Excess Scorer · Excess Baseball</strong> · App 2.9.0 · Prensa 2.17.0 · Lanzador 2.13.0. Generada desde el repositorio con <code>python tools/build_wiki.py</code> y publicada con GitHub Pages.</p>
+  </footer>
+</main>
+</div>
+<footer class="site-foot">
+  <div class="site-foot-inner">
+    <span>Excess Scorer · scorer de torneos · Excess Baseball · sitio de prensa solo lectura</span>
+    <nav aria-label="Enlaces del repositorio">
+      <a href="https://github.com/Enddox/ExcessScorer" rel="noopener">GitHub</a>
+      <a href="https://github.com/Enddox/ExcessScorer/issues" rel="noopener">Issues</a>
+      <a href="../pendientes.html">Pendientes</a>
+      <a href="../changelogs/index.html">Changelogs</a>
+      <a href="../releases.html">Versiones</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
